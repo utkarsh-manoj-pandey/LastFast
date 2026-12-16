@@ -1,0 +1,309 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1130" height="1010" viewBox="0 0 1130 1010">
+<defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+<path d="M40 0H0V40" fill="none" stroke="#111a2e" stroke-width="1"/></pattern></defs>
+<rect width="1130" height="1010" fill="#0a0f1c"/><rect width="1130" height="1010" fill="url(#grid)"/>
+<text x="40" y="52" font-family="'Helvetica Neue',Arial,'Noto Sans','Noto Sans Devanagari',sans-serif" font-weight="800" font-size="30" letter-spacing="4" fill="#ece7dc">THE NETWORK</text>
+<text x="40" y="78" font-family="'Helvetica Neue',Arial,'Noto Sans','Noto Sans Devanagari',sans-serif" font-size="15" fill="#8f9bb3">Every station is a possible start or end of your night.</text>
+<path d="M180,900 L180,815" fill="none" stroke="#4a6cff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M180,815 L180,690" fill="none" stroke="#4a6cff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M180,690 L180,630" fill="none" stroke="#4a6cff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M180,630 L180,590" fill="none" stroke="#4a6cff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M180,590 L180,520" fill="none" stroke="#4a6cff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M180,520 L180,470" fill="none" stroke="#4a6cff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M180,470 L180,400" fill="none" stroke="#4a6cff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M180,400 L180,310" fill="none" stroke="#4a6cff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M180,310 L180,250" fill="none" stroke="#4a6cff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M180,250 L180,110" fill="none" stroke="#4a6cff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M300,930 L300,750 L250,690" fill="none" stroke="#e53935" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M250,690 L360,610" fill="none" stroke="#e53935" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M360,610 L400,570" fill="none" stroke="#e53935" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M400,570 L520,450" fill="none" stroke="#e53935" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M520,450 L600,380" fill="none" stroke="#e53935" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M600,380 L700,300" fill="none" stroke="#e53935" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M700,300 L750,220" fill="none" stroke="#e53935" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M750,220 L830,90" fill="none" stroke="#e53935" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M700,300 L780,330" fill="none" stroke="#e53935" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M780,330 L850,360" fill="none" stroke="#e53935" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M850,360 L930,420" fill="none" stroke="#e53935" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M930,420 L990,490" fill="none" stroke="#e53935" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M990,490 L990,640" fill="none" stroke="#e53935" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M330,930 L330,720" fill="none" stroke="#22b36b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M330,720 L385,625" fill="none" stroke="#22b36b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M385,625 L440,650" fill="none" stroke="#22b36b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M440,650 L500,680" fill="none" stroke="#22b36b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M500,680 L570,690" fill="none" stroke="#22b36b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M570,690 L640,740" fill="none" stroke="#22b36b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M640,740 L690,785" fill="none" stroke="#22b36b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M690,785 L790,805" fill="none" stroke="#22b36b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M330,720 L275,675" fill="none" stroke="#22b36b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M275,675 L205,630" fill="none" stroke="#22b36b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M205,630 L205,590" fill="none" stroke="#22b36b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M205,590 L205,520" fill="none" stroke="#22b36b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M205,520 L205,470" fill="none" stroke="#22b36b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M520,450 L590,620" fill="none" stroke="#b157e0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M590,620 L570,690" fill="none" stroke="#b157e0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M590,620 L640,740" fill="none" stroke="#b157e0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M640,740 L690,845" fill="none" stroke="#a9c3cf" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 6"/>
+<path d="M690,785 L690,845" fill="none" stroke="#a9c3cf" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 6"/>
+<path d="M690,845 L610,960" fill="none" stroke="#a9c3cf" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 6"/>
+<path d="M180,310 L430,330" fill="none" stroke="#6fc8f0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M430,330 L600,380" fill="none" stroke="#6fc8f0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M600,380 L720,600 L790,805" fill="none" stroke="#6fc8f0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M790,805 L900,900" fill="none" stroke="#6fc8f0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M900,900 L960,970" fill="none" stroke="#6fc8f0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M80,545 L180,520" fill="none" stroke="#f2c230" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M180,520 L400,570" fill="none" stroke="#f2c230" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M440,650 L400,700 L350,745 L275,770 L205,785" fill="none" stroke="#f08a2b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="14 4"/>
+<path d="M930,420 L1010,390" fill="none" stroke="#c9a27e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+<circle cx="180.0" cy="878.8" r="2.6" fill="#0a0f1c" stroke="#4a6cff" stroke-width="1.6"/>
+<circle cx="180.0" cy="857.5" r="2.6" fill="#0a0f1c" stroke="#4a6cff" stroke-width="1.6"/>
+<circle cx="180.0" cy="836.2" r="2.6" fill="#0a0f1c" stroke="#4a6cff" stroke-width="1.6"/>
+<circle cx="180.0" cy="783.8" r="2.6" fill="#0a0f1c" stroke="#4a6cff" stroke-width="1.6"/>
+<circle cx="180.0" cy="752.5" r="2.6" fill="#0a0f1c" stroke="#4a6cff" stroke-width="1.6"/>
+<circle cx="180.0" cy="721.2" r="2.6" fill="#0a0f1c" stroke="#4a6cff" stroke-width="1.6"/>
+<circle cx="180.0" cy="660.0" r="2.6" fill="#0a0f1c" stroke="#4a6cff" stroke-width="1.6"/>
+<circle cx="180.0" cy="572.5" r="2.6" fill="#0a0f1c" stroke="#4a6cff" stroke-width="1.6"/>
+<circle cx="180.0" cy="555.0" r="2.6" fill="#0a0f1c" stroke="#4a6cff" stroke-width="1.6"/>
+<circle cx="180.0" cy="537.5" r="2.6" fill="#0a0f1c" stroke="#4a6cff" stroke-width="1.6"/>
+<circle cx="180.0" cy="503.3" r="2.6" fill="#0a0f1c" stroke="#4a6cff" stroke-width="1.6"/>
+<circle cx="180.0" cy="486.7" r="2.6" fill="#0a0f1c" stroke="#4a6cff" stroke-width="1.6"/>
+<circle cx="180.0" cy="446.7" r="2.6" fill="#0a0f1c" stroke="#4a6cff" stroke-width="1.6"/>
+<circle cx="180.0" cy="423.3" r="2.6" fill="#0a0f1c" stroke="#4a6cff" stroke-width="1.6"/>
+<circle cx="180.0" cy="382.0" r="2.6" fill="#0a0f1c" stroke="#4a6cff" stroke-width="1.6"/>
+<circle cx="180.0" cy="364.0" r="2.6" fill="#0a0f1c" stroke="#4a6cff" stroke-width="1.6"/>
+<circle cx="180.0" cy="346.0" r="2.6" fill="#0a0f1c" stroke="#4a6cff" stroke-width="1.6"/>
+<circle cx="180.0" cy="328.0" r="2.6" fill="#0a0f1c" stroke="#4a6cff" stroke-width="1.6"/>
+<circle cx="180.0" cy="280.0" r="2.6" fill="#0a0f1c" stroke="#4a6cff" stroke-width="1.6"/>
+<circle cx="180.0" cy="232.5" r="2.6" fill="#0a0f1c" stroke="#4a6cff" stroke-width="1.6"/>
+<circle cx="180.0" cy="215.0" r="2.6" fill="#0a0f1c" stroke="#4a6cff" stroke-width="1.6"/>
+<circle cx="180.0" cy="197.5" r="2.6" fill="#0a0f1c" stroke="#4a6cff" stroke-width="1.6"/>
+<circle cx="180.0" cy="180.0" r="2.6" fill="#0a0f1c" stroke="#4a6cff" stroke-width="1.6"/>
+<circle cx="180.0" cy="162.5" r="2.6" fill="#0a0f1c" stroke="#4a6cff" stroke-width="1.6"/>
+<circle cx="180.0" cy="145.0" r="2.6" fill="#0a0f1c" stroke="#4a6cff" stroke-width="1.6"/>
+<circle cx="180.0" cy="127.5" r="2.6" fill="#0a0f1c" stroke="#4a6cff" stroke-width="1.6"/>
+<circle cx="300.0" cy="893.1" r="2.6" fill="#0a0f1c" stroke="#e53935" stroke-width="1.6"/>
+<circle cx="300.0" cy="856.3" r="2.6" fill="#0a0f1c" stroke="#e53935" stroke-width="1.6"/>
+<circle cx="300.0" cy="819.4" r="2.6" fill="#0a0f1c" stroke="#e53935" stroke-width="1.6"/>
+<circle cx="300.0" cy="782.5" r="2.6" fill="#0a0f1c" stroke="#e53935" stroke-width="1.6"/>
+<circle cx="297.2" cy="746.7" r="2.6" fill="#0a0f1c" stroke="#e53935" stroke-width="1.6"/>
+<circle cx="273.6" cy="718.3" r="2.6" fill="#0a0f1c" stroke="#e53935" stroke-width="1.6"/>
+<circle cx="286.7" cy="663.3" r="2.6" fill="#0a0f1c" stroke="#e53935" stroke-width="1.6"/>
+<circle cx="323.3" cy="636.7" r="2.6" fill="#0a0f1c" stroke="#e53935" stroke-width="1.6"/>
+<circle cx="380.0" cy="590.0" r="2.6" fill="#0a0f1c" stroke="#e53935" stroke-width="1.6"/>
+<circle cx="420.0" cy="550.0" r="2.6" fill="#0a0f1c" stroke="#e53935" stroke-width="1.6"/>
+<circle cx="440.0" cy="530.0" r="2.6" fill="#0a0f1c" stroke="#e53935" stroke-width="1.6"/>
+<circle cx="460.0" cy="510.0" r="2.6" fill="#0a0f1c" stroke="#e53935" stroke-width="1.6"/>
+<circle cx="480.0" cy="490.0" r="2.6" fill="#0a0f1c" stroke="#e53935" stroke-width="1.6"/>
+<circle cx="500.0" cy="470.0" r="2.6" fill="#0a0f1c" stroke="#e53935" stroke-width="1.6"/>
+<circle cx="546.7" cy="426.7" r="2.6" fill="#0a0f1c" stroke="#e53935" stroke-width="1.6"/>
+<circle cx="573.3" cy="403.3" r="2.6" fill="#0a0f1c" stroke="#e53935" stroke-width="1.6"/>
+<circle cx="625.0" cy="360.0" r="2.6" fill="#0a0f1c" stroke="#e53935" stroke-width="1.6"/>
+<circle cx="650.0" cy="340.0" r="2.6" fill="#0a0f1c" stroke="#e53935" stroke-width="1.6"/>
+<circle cx="675.0" cy="320.0" r="2.6" fill="#0a0f1c" stroke="#e53935" stroke-width="1.6"/>
+<circle cx="716.7" cy="273.3" r="2.6" fill="#0a0f1c" stroke="#e53935" stroke-width="1.6"/>
+<circle cx="733.3" cy="246.7" r="2.6" fill="#0a0f1c" stroke="#e53935" stroke-width="1.6"/>
+<circle cx="760.0" cy="203.8" r="2.6" fill="#0a0f1c" stroke="#e53935" stroke-width="1.6"/>
+<circle cx="770.0" cy="187.5" r="2.6" fill="#0a0f1c" stroke="#e53935" stroke-width="1.6"/>
+<circle cx="780.0" cy="171.2" r="2.6" fill="#0a0f1c" stroke="#e53935" stroke-width="1.6"/>
+<circle cx="790.0" cy="155.0" r="2.6" fill="#0a0f1c" stroke="#e53935" stroke-width="1.6"/>
+<circle cx="800.0" cy="138.8" r="2.6" fill="#0a0f1c" stroke="#e53935" stroke-width="1.6"/>
+<circle cx="810.0" cy="122.5" r="2.6" fill="#0a0f1c" stroke="#e53935" stroke-width="1.6"/>
+<circle cx="820.0" cy="106.2" r="2.6" fill="#0a0f1c" stroke="#e53935" stroke-width="1.6"/>
+<circle cx="726.7" cy="310.0" r="2.6" fill="#0a0f1c" stroke="#e53935" stroke-width="1.6"/>
+<circle cx="753.3" cy="320.0" r="2.6" fill="#0a0f1c" stroke="#e53935" stroke-width="1.6"/>
+<circle cx="876.7" cy="380.0" r="2.6" fill="#0a0f1c" stroke="#e53935" stroke-width="1.6"/>
+<circle cx="903.3" cy="400.0" r="2.6" fill="#0a0f1c" stroke="#e53935" stroke-width="1.6"/>
+<circle cx="960.0" cy="455.0" r="2.6" fill="#0a0f1c" stroke="#e53935" stroke-width="1.6"/>
+<circle cx="990.0" cy="520.0" r="2.6" fill="#0a0f1c" stroke="#e53935" stroke-width="1.6"/>
+<circle cx="990.0" cy="550.0" r="2.6" fill="#0a0f1c" stroke="#e53935" stroke-width="1.6"/>
+<circle cx="990.0" cy="580.0" r="2.6" fill="#0a0f1c" stroke="#e53935" stroke-width="1.6"/>
+<circle cx="990.0" cy="610.0" r="2.6" fill="#0a0f1c" stroke="#e53935" stroke-width="1.6"/>
+<circle cx="330.0" cy="900.0" r="2.6" fill="#0a0f1c" stroke="#22b36b" stroke-width="1.6"/>
+<circle cx="330.0" cy="870.0" r="2.6" fill="#0a0f1c" stroke="#22b36b" stroke-width="1.6"/>
+<circle cx="330.0" cy="840.0" r="2.6" fill="#0a0f1c" stroke="#22b36b" stroke-width="1.6"/>
+<circle cx="330.0" cy="810.0" r="2.6" fill="#0a0f1c" stroke="#22b36b" stroke-width="1.6"/>
+<circle cx="330.0" cy="780.0" r="2.6" fill="#0a0f1c" stroke="#22b36b" stroke-width="1.6"/>
+<circle cx="330.0" cy="750.0" r="2.6" fill="#0a0f1c" stroke="#22b36b" stroke-width="1.6"/>
+<circle cx="348.3" cy="688.3" r="2.6" fill="#0a0f1c" stroke="#22b36b" stroke-width="1.6"/>
+<circle cx="366.7" cy="656.7" r="2.6" fill="#0a0f1c" stroke="#22b36b" stroke-width="1.6"/>
+<circle cx="412.5" cy="637.5" r="2.6" fill="#0a0f1c" stroke="#22b36b" stroke-width="1.6"/>
+<circle cx="470.0" cy="665.0" r="2.6" fill="#0a0f1c" stroke="#22b36b" stroke-width="1.6"/>
+<circle cx="593.3" cy="706.7" r="2.6" fill="#0a0f1c" stroke="#22b36b" stroke-width="1.6"/>
+<circle cx="616.7" cy="723.3" r="2.6" fill="#0a0f1c" stroke="#22b36b" stroke-width="1.6"/>
+<circle cx="665.0" cy="762.5" r="2.6" fill="#0a0f1c" stroke="#22b36b" stroke-width="1.6"/>
+<circle cx="715.0" cy="790.0" r="2.6" fill="#0a0f1c" stroke="#22b36b" stroke-width="1.6"/>
+<circle cx="740.0" cy="795.0" r="2.6" fill="#0a0f1c" stroke="#22b36b" stroke-width="1.6"/>
+<circle cx="765.0" cy="800.0" r="2.6" fill="#0a0f1c" stroke="#22b36b" stroke-width="1.6"/>
+<circle cx="205.0" cy="572.5" r="2.6" fill="#0a0f1c" stroke="#22b36b" stroke-width="1.6"/>
+<circle cx="205.0" cy="555.0" r="2.6" fill="#0a0f1c" stroke="#22b36b" stroke-width="1.6"/>
+<circle cx="205.0" cy="537.5" r="2.6" fill="#0a0f1c" stroke="#22b36b" stroke-width="1.6"/>
+<circle cx="205.0" cy="503.3" r="2.6" fill="#0a0f1c" stroke="#22b36b" stroke-width="1.6"/>
+<circle cx="205.0" cy="486.7" r="2.6" fill="#0a0f1c" stroke="#22b36b" stroke-width="1.6"/>
+<circle cx="534.0" cy="484.0" r="2.6" fill="#0a0f1c" stroke="#b157e0" stroke-width="1.6"/>
+<circle cx="548.0" cy="518.0" r="2.6" fill="#0a0f1c" stroke="#b157e0" stroke-width="1.6"/>
+<circle cx="562.0" cy="552.0" r="2.6" fill="#0a0f1c" stroke="#b157e0" stroke-width="1.6"/>
+<circle cx="576.0" cy="586.0" r="2.6" fill="#0a0f1c" stroke="#b157e0" stroke-width="1.6"/>
+<circle cx="580.0" cy="655.0" r="2.6" fill="#0a0f1c" stroke="#b157e0" stroke-width="1.6"/>
+<circle cx="615.0" cy="680.0" r="2.6" fill="#0a0f1c" stroke="#b157e0" stroke-width="1.6"/>
+<circle cx="665.0" cy="792.5" r="2.6" fill="#0a0f1c" stroke="#a9c3cf" stroke-width="1.6"/>
+<circle cx="690.0" cy="815.0" r="2.6" fill="#0a0f1c" stroke="#a9c3cf" stroke-width="1.6"/>
+<circle cx="676.7" cy="864.2" r="2.6" fill="#0a0f1c" stroke="#a9c3cf" stroke-width="1.6"/>
+<circle cx="663.3" cy="883.3" r="2.6" fill="#0a0f1c" stroke="#a9c3cf" stroke-width="1.6"/>
+<circle cx="650.0" cy="902.5" r="2.6" fill="#0a0f1c" stroke="#a9c3cf" stroke-width="1.6"/>
+<circle cx="636.7" cy="921.7" r="2.6" fill="#0a0f1c" stroke="#a9c3cf" stroke-width="1.6"/>
+<circle cx="623.3" cy="940.8" r="2.6" fill="#0a0f1c" stroke="#a9c3cf" stroke-width="1.6"/>
+<circle cx="242.5" cy="315.0" r="2.6" fill="#0a0f1c" stroke="#6fc8f0" stroke-width="1.6"/>
+<circle cx="305.0" cy="320.0" r="2.6" fill="#0a0f1c" stroke="#6fc8f0" stroke-width="1.6"/>
+<circle cx="367.5" cy="325.0" r="2.6" fill="#0a0f1c" stroke="#6fc8f0" stroke-width="1.6"/>
+<circle cx="515.0" cy="355.0" r="2.6" fill="#0a0f1c" stroke="#6fc8f0" stroke-width="1.6"/>
+<circle cx="637.3" cy="448.4" r="2.6" fill="#0a0f1c" stroke="#6fc8f0" stroke-width="1.6"/>
+<circle cx="674.6" cy="516.7" r="2.6" fill="#0a0f1c" stroke="#6fc8f0" stroke-width="1.6"/>
+<circle cx="711.9" cy="585.1" r="2.6" fill="#0a0f1c" stroke="#6fc8f0" stroke-width="1.6"/>
+<circle cx="739.7" cy="657.6" r="2.6" fill="#0a0f1c" stroke="#6fc8f0" stroke-width="1.6"/>
+<circle cx="764.8" cy="731.3" r="2.6" fill="#0a0f1c" stroke="#6fc8f0" stroke-width="1.6"/>
+<circle cx="808.3" cy="820.8" r="2.6" fill="#0a0f1c" stroke="#6fc8f0" stroke-width="1.6"/>
+<circle cx="826.7" cy="836.7" r="2.6" fill="#0a0f1c" stroke="#6fc8f0" stroke-width="1.6"/>
+<circle cx="845.0" cy="852.5" r="2.6" fill="#0a0f1c" stroke="#6fc8f0" stroke-width="1.6"/>
+<circle cx="863.3" cy="868.3" r="2.6" fill="#0a0f1c" stroke="#6fc8f0" stroke-width="1.6"/>
+<circle cx="881.7" cy="884.2" r="2.6" fill="#0a0f1c" stroke="#6fc8f0" stroke-width="1.6"/>
+<circle cx="920.0" cy="923.3" r="2.6" fill="#0a0f1c" stroke="#6fc8f0" stroke-width="1.6"/>
+<circle cx="940.0" cy="946.7" r="2.6" fill="#0a0f1c" stroke="#6fc8f0" stroke-width="1.6"/>
+<circle cx="113.3" cy="536.7" r="2.6" fill="#0a0f1c" stroke="#f2c230" stroke-width="1.6"/>
+<circle cx="146.7" cy="528.3" r="2.6" fill="#0a0f1c" stroke="#f2c230" stroke-width="1.6"/>
+<circle cx="204.4" cy="525.6" r="2.6" fill="#0a0f1c" stroke="#f2c230" stroke-width="1.6"/>
+<circle cx="228.9" cy="531.1" r="2.6" fill="#0a0f1c" stroke="#f2c230" stroke-width="1.6"/>
+<circle cx="253.3" cy="536.7" r="2.6" fill="#0a0f1c" stroke="#f2c230" stroke-width="1.6"/>
+<circle cx="277.8" cy="542.2" r="2.6" fill="#0a0f1c" stroke="#f2c230" stroke-width="1.6"/>
+<circle cx="302.2" cy="547.8" r="2.6" fill="#0a0f1c" stroke="#f2c230" stroke-width="1.6"/>
+<circle cx="326.7" cy="553.3" r="2.6" fill="#0a0f1c" stroke="#f2c230" stroke-width="1.6"/>
+<circle cx="351.1" cy="558.9" r="2.6" fill="#0a0f1c" stroke="#f2c230" stroke-width="1.6"/>
+<circle cx="375.6" cy="564.4" r="2.6" fill="#0a0f1c" stroke="#f2c230" stroke-width="1.6"/>
+<circle cx="429.0" cy="663.8" r="2.6" fill="#0a0f1c" stroke="#f08a2b" stroke-width="1.6"/>
+<circle cx="418.0" cy="677.5" r="2.6" fill="#0a0f1c" stroke="#f08a2b" stroke-width="1.6"/>
+<circle cx="407.0" cy="691.3" r="2.6" fill="#0a0f1c" stroke="#f08a2b" stroke-width="1.6"/>
+<circle cx="395.2" cy="704.3" r="2.6" fill="#0a0f1c" stroke="#f08a2b" stroke-width="1.6"/>
+<circle cx="382.1" cy="716.1" r="2.6" fill="#0a0f1c" stroke="#f08a2b" stroke-width="1.6"/>
+<circle cx="369.0" cy="727.9" r="2.6" fill="#0a0f1c" stroke="#f08a2b" stroke-width="1.6"/>
+<circle cx="355.9" cy="739.7" r="2.6" fill="#0a0f1c" stroke="#f08a2b" stroke-width="1.6"/>
+<circle cx="340.8" cy="748.1" r="2.6" fill="#0a0f1c" stroke="#f08a2b" stroke-width="1.6"/>
+<circle cx="324.1" cy="753.6" r="2.6" fill="#0a0f1c" stroke="#f08a2b" stroke-width="1.6"/>
+<circle cx="307.4" cy="759.2" r="2.6" fill="#0a0f1c" stroke="#f08a2b" stroke-width="1.6"/>
+<circle cx="290.7" cy="764.8" r="2.6" fill="#0a0f1c" stroke="#f08a2b" stroke-width="1.6"/>
+<circle cx="273.9" cy="770.2" r="2.6" fill="#0a0f1c" stroke="#f08a2b" stroke-width="1.6"/>
+<circle cx="256.7" cy="773.9" r="2.6" fill="#0a0f1c" stroke="#f08a2b" stroke-width="1.6"/>
+<circle cx="239.5" cy="777.6" r="2.6" fill="#0a0f1c" stroke="#f08a2b" stroke-width="1.6"/>
+<circle cx="222.2" cy="781.3" r="2.6" fill="#0a0f1c" stroke="#f08a2b" stroke-width="1.6"/>
+<circle cx="950.0" cy="412.5" r="2.6" fill="#0a0f1c" stroke="#c9a27e" stroke-width="1.6"/>
+<circle cx="970.0" cy="405.0" r="2.6" fill="#0a0f1c" stroke="#c9a27e" stroke-width="1.6"/>
+<circle cx="990.0" cy="397.5" r="2.6" fill="#0a0f1c" stroke="#c9a27e" stroke-width="1.6"/>
+<line x1="180" y1="690" x2="250" y2="690" stroke="#ece7dc" stroke-width="13" stroke-linecap="round"/><line x1="180" y1="690" x2="250" y2="690" stroke="#0a0f1c" stroke-width="7" stroke-linecap="round"/>
+<line x1="360" y1="610" x2="385" y2="625" stroke="#ece7dc" stroke-width="13" stroke-linecap="round"/><line x1="360" y1="610" x2="385" y2="625" stroke="#0a0f1c" stroke-width="7" stroke-linecap="round"/>
+<line x1="300" y1="930" x2="330" y2="930" stroke="#ece7dc" stroke-width="13" stroke-linecap="round"/><line x1="300" y1="930" x2="330" y2="930" stroke="#0a0f1c" stroke-width="7" stroke-linecap="round"/>
+<line x1="180" y1="630" x2="205" y2="630" stroke="#ece7dc" stroke-width="13" stroke-linecap="round"/><line x1="180" y1="630" x2="205" y2="630" stroke="#0a0f1c" stroke-width="7" stroke-linecap="round"/>
+<line x1="180" y1="590" x2="205" y2="590" stroke="#ece7dc" stroke-width="13" stroke-linecap="round"/><line x1="180" y1="590" x2="205" y2="590" stroke="#0a0f1c" stroke-width="7" stroke-linecap="round"/>
+<line x1="180" y1="520" x2="205" y2="520" stroke="#ece7dc" stroke-width="13" stroke-linecap="round"/><line x1="180" y1="520" x2="205" y2="520" stroke="#0a0f1c" stroke-width="7" stroke-linecap="round"/>
+<line x1="180" y1="470" x2="205" y2="470" stroke="#ece7dc" stroke-width="13" stroke-linecap="round"/><line x1="180" y1="470" x2="205" y2="470" stroke="#0a0f1c" stroke-width="7" stroke-linecap="round"/>
+<circle cx="180" cy="110" r="5" fill="#ece7dc" stroke="#0a0f1c" stroke-width="2"/>
+<text x="168" y="115" text-anchor="end" font-family="'Helvetica Neue',Arial,'Noto Sans','Noto Sans Devanagari',sans-serif" font-size="13" fill="#d5d9e4" paint-order="stroke" stroke="#0a0f1c" stroke-width="4">Dahanu Rd</text>
+<circle cx="180" cy="250" r="5" fill="#ece7dc" stroke="#0a0f1c" stroke-width="2"/>
+<text x="168" y="255" text-anchor="end" font-family="'Helvetica Neue',Arial,'Noto Sans','Noto Sans Devanagari',sans-serif" font-size="13" fill="#d5d9e4" paint-order="stroke" stroke="#0a0f1c" stroke-width="4">Virar</text>
+<circle cx="180" cy="310" r="7" fill="#ece7dc" stroke="#0a0f1c" stroke-width="3"/>
+<text x="168" y="315" text-anchor="end" font-family="'Helvetica Neue',Arial,'Noto Sans','Noto Sans Devanagari',sans-serif" font-size="13" fill="#d5d9e4" paint-order="stroke" stroke="#0a0f1c" stroke-width="4">Vasai Rd</text>
+<circle cx="180" cy="400" r="5" fill="#ece7dc" stroke="#0a0f1c" stroke-width="2"/>
+<text x="168" y="405" text-anchor="end" font-family="'Helvetica Neue',Arial,'Noto Sans','Noto Sans Devanagari',sans-serif" font-size="13" fill="#d5d9e4" paint-order="stroke" stroke="#0a0f1c" stroke-width="4">Borivali</text>
+<circle cx="180" cy="470" r="5" fill="#ece7dc" stroke="#0a0f1c" stroke-width="2"/>
+<text x="168" y="475" text-anchor="end" font-family="'Helvetica Neue',Arial,'Noto Sans','Noto Sans Devanagari',sans-serif" font-size="13" fill="#d5d9e4" paint-order="stroke" stroke="#0a0f1c" stroke-width="4">Goregaon</text>
+<circle cx="180" cy="520" r="5" fill="#ece7dc" stroke="#0a0f1c" stroke-width="2"/>
+<text x="168" y="516" text-anchor="end" font-family="'Helvetica Neue',Arial,'Noto Sans','Noto Sans Devanagari',sans-serif" font-size="13" fill="#d5d9e4" paint-order="stroke" stroke="#0a0f1c" stroke-width="4">Andheri</text>
+<circle cx="180" cy="590" r="5" fill="#ece7dc" stroke="#0a0f1c" stroke-width="2"/>
+<text x="168" y="595" text-anchor="end" font-family="'Helvetica Neue',Arial,'Noto Sans','Noto Sans Devanagari',sans-serif" font-size="13" fill="#d5d9e4" paint-order="stroke" stroke="#0a0f1c" stroke-width="4">Bandra</text>
+<circle cx="180" cy="630" r="5" fill="#ece7dc" stroke="#0a0f1c" stroke-width="2"/>
+<text x="168" y="635" text-anchor="end" font-family="'Helvetica Neue',Arial,'Noto Sans','Noto Sans Devanagari',sans-serif" font-size="13" fill="#d5d9e4" paint-order="stroke" stroke="#0a0f1c" stroke-width="4">Mahim</text>
+<circle cx="180" cy="690" r="5" fill="#ece7dc" stroke="#0a0f1c" stroke-width="2"/>
+<text x="168" y="695" text-anchor="end" font-family="'Helvetica Neue',Arial,'Noto Sans','Noto Sans Devanagari',sans-serif" font-size="13" fill="#d5d9e4" paint-order="stroke" stroke="#0a0f1c" stroke-width="4">Dadar</text>
+<circle cx="180" cy="815" r="5" fill="#ece7dc" stroke="#0a0f1c" stroke-width="2"/>
+<text x="168" y="820" text-anchor="end" font-family="'Helvetica Neue',Arial,'Noto Sans','Noto Sans Devanagari',sans-serif" font-size="13" fill="#d5d9e4" paint-order="stroke" stroke="#0a0f1c" stroke-width="4">Mumbai Central</text>
+<circle cx="180" cy="900" r="5" fill="#ece7dc" stroke="#0a0f1c" stroke-width="2"/>
+<text x="168" y="918" text-anchor="end" font-family="'Helvetica Neue',Arial,'Noto Sans','Noto Sans Devanagari',sans-serif" font-size="13" fill="#d5d9e4" paint-order="stroke" stroke="#0a0f1c" stroke-width="4">Churchgate</text>
+<circle cx="300" cy="930" r="5" fill="#ece7dc" stroke="#0a0f1c" stroke-width="2"/>
+<text x="315" y="956" text-anchor="middle" font-family="'Helvetica Neue',Arial,'Noto Sans','Noto Sans Devanagari',sans-serif" font-size="13" fill="#d5d9e4" paint-order="stroke" stroke="#0a0f1c" stroke-width="4">CSMT</text>
+<circle cx="360" cy="610" r="5" fill="#ece7dc" stroke="#0a0f1c" stroke-width="2"/>
+<text x="350" y="600" text-anchor="end" font-family="'Helvetica Neue',Arial,'Noto Sans','Noto Sans Devanagari',sans-serif" font-size="13" fill="#d5d9e4" paint-order="stroke" stroke="#0a0f1c" stroke-width="4">Kurla</text>
+<circle cx="400" cy="570" r="7" fill="#ece7dc" stroke="#0a0f1c" stroke-width="3"/>
+<text x="412" y="590" text-anchor="start" font-family="'Helvetica Neue',Arial,'Noto Sans','Noto Sans Devanagari',sans-serif" font-size="13" fill="#d5d9e4" paint-order="stroke" stroke="#0a0f1c" stroke-width="4">Ghatkopar</text>
+<circle cx="520" cy="450" r="7" fill="#ece7dc" stroke="#0a0f1c" stroke-width="3"/>
+<text x="508" y="444" text-anchor="end" font-family="'Helvetica Neue',Arial,'Noto Sans','Noto Sans Devanagari',sans-serif" font-size="13" fill="#d5d9e4" paint-order="stroke" stroke="#0a0f1c" stroke-width="4">Thane</text>
+<circle cx="600" cy="380" r="7" fill="#ece7dc" stroke="#0a0f1c" stroke-width="3"/>
+<text x="588" y="372" text-anchor="end" font-family="'Helvetica Neue',Arial,'Noto Sans','Noto Sans Devanagari',sans-serif" font-size="13" fill="#d5d9e4" paint-order="stroke" stroke="#0a0f1c" stroke-width="4">Diva</text>
+<circle cx="700" cy="300" r="7" fill="#ece7dc" stroke="#0a0f1c" stroke-width="3"/>
+<text x="688" y="294" text-anchor="end" font-family="'Helvetica Neue',Arial,'Noto Sans','Noto Sans Devanagari',sans-serif" font-size="13" fill="#d5d9e4" paint-order="stroke" stroke="#0a0f1c" stroke-width="4">Kalyan</text>
+<circle cx="750" cy="220" r="5" fill="#ece7dc" stroke="#0a0f1c" stroke-width="2"/>
+<text x="738" y="220" text-anchor="end" font-family="'Helvetica Neue',Arial,'Noto Sans','Noto Sans Devanagari',sans-serif" font-size="13" fill="#d5d9e4" paint-order="stroke" stroke="#0a0f1c" stroke-width="4">Titwala</text>
+<circle cx="830" cy="90" r="5" fill="#ece7dc" stroke="#0a0f1c" stroke-width="2"/>
+<text x="818" y="95" text-anchor="end" font-family="'Helvetica Neue',Arial,'Noto Sans','Noto Sans Devanagari',sans-serif" font-size="13" fill="#d5d9e4" paint-order="stroke" stroke="#0a0f1c" stroke-width="4">Kasara</text>
+<circle cx="780" cy="330" r="5" fill="#ece7dc" stroke="#0a0f1c" stroke-width="2"/>
+<text x="780" y="352" text-anchor="middle" font-family="'Helvetica Neue',Arial,'Noto Sans','Noto Sans Devanagari',sans-serif" font-size="13" fill="#d5d9e4" paint-order="stroke" stroke="#0a0f1c" stroke-width="4">Ambernath</text>
+<circle cx="850" cy="360" r="5" fill="#ece7dc" stroke="#0a0f1c" stroke-width="2"/>
+<text x="850" y="382" text-anchor="middle" font-family="'Helvetica Neue',Arial,'Noto Sans','Noto Sans Devanagari',sans-serif" font-size="13" fill="#d5d9e4" paint-order="stroke" stroke="#0a0f1c" stroke-width="4">Badlapur</text>
+<circle cx="930" cy="420" r="7" fill="#ece7dc" stroke="#0a0f1c" stroke-width="3"/>
+<text x="918" y="438" text-anchor="end" font-family="'Helvetica Neue',Arial,'Noto Sans','Noto Sans Devanagari',sans-serif" font-size="13" fill="#d5d9e4" paint-order="stroke" stroke="#0a0f1c" stroke-width="4">Neral</text>
+<circle cx="990" cy="490" r="5" fill="#ece7dc" stroke="#0a0f1c" stroke-width="2"/>
+<text x="1002" y="495" text-anchor="start" font-family="'Helvetica Neue',Arial,'Noto Sans','Noto Sans Devanagari',sans-serif" font-size="13" fill="#d5d9e4" paint-order="stroke" stroke="#0a0f1c" stroke-width="4">Karjat</text>
+<circle cx="990" cy="640" r="5" fill="#ece7dc" stroke="#0a0f1c" stroke-width="2"/>
+<text x="1002" y="645" text-anchor="start" font-family="'Helvetica Neue',Arial,'Noto Sans','Noto Sans Devanagari',sans-serif" font-size="13" fill="#d5d9e4" paint-order="stroke" stroke="#0a0f1c" stroke-width="4">Khopoli</text>
+<circle cx="1010" cy="390" r="5" fill="#ece7dc" stroke="#0a0f1c" stroke-width="2"/>
+<text x="1020" y="384" text-anchor="start" font-family="'Helvetica Neue',Arial,'Noto Sans','Noto Sans Devanagari',sans-serif" font-size="13" fill="#d5d9e4" paint-order="stroke" stroke="#0a0f1c" stroke-width="4">Matheran</text>
+<circle cx="330" cy="720" r="7" fill="#ece7dc" stroke="#0a0f1c" stroke-width="3"/>
+<text x="342" y="725" text-anchor="start" font-family="'Helvetica Neue',Arial,'Noto Sans','Noto Sans Devanagari',sans-serif" font-size="13" fill="#d5d9e4" paint-order="stroke" stroke="#0a0f1c" stroke-width="4">Vadala Rd</text>
+<circle cx="440" cy="650" r="7" fill="#ece7dc" stroke="#0a0f1c" stroke-width="3"/>
+<text x="440" y="638" text-anchor="middle" font-family="'Helvetica Neue',Arial,'Noto Sans','Noto Sans Devanagari',sans-serif" font-size="13" fill="#d5d9e4" paint-order="stroke" stroke="#0a0f1c" stroke-width="4">Chembur</text>
+<circle cx="500" cy="680" r="5" fill="#ece7dc" stroke="#0a0f1c" stroke-width="2"/>
+<text x="500" y="700" text-anchor="middle" font-family="'Helvetica Neue',Arial,'Noto Sans','Noto Sans Devanagari',sans-serif" font-size="13" fill="#d5d9e4" paint-order="stroke" stroke="#0a0f1c" stroke-width="4">Mankhurd</text>
+<circle cx="570" cy="690" r="7" fill="#ece7dc" stroke="#0a0f1c" stroke-width="3"/>
+<text x="570" y="712" text-anchor="middle" font-family="'Helvetica Neue',Arial,'Noto Sans','Noto Sans Devanagari',sans-serif" font-size="13" fill="#d5d9e4" paint-order="stroke" stroke="#0a0f1c" stroke-width="4">Vashi</text>
+<circle cx="640" cy="740" r="7" fill="#ece7dc" stroke="#0a0f1c" stroke-width="3"/>
+<text x="628" y="748" text-anchor="end" font-family="'Helvetica Neue',Arial,'Noto Sans','Noto Sans Devanagari',sans-serif" font-size="13" fill="#d5d9e4" paint-order="stroke" stroke="#0a0f1c" stroke-width="4">Nerul</text>
+<circle cx="690" cy="785" r="7" fill="#ece7dc" stroke="#0a0f1c" stroke-width="3"/>
+<text x="702" y="781" text-anchor="start" font-family="'Helvetica Neue',Arial,'Noto Sans','Noto Sans Devanagari',sans-serif" font-size="13" fill="#d5d9e4" paint-order="stroke" stroke="#0a0f1c" stroke-width="4">Belapur</text>
+<circle cx="790" cy="805" r="7" fill="#ece7dc" stroke="#0a0f1c" stroke-width="3"/>
+<text x="804" y="810" text-anchor="start" font-family="'Helvetica Neue',Arial,'Noto Sans','Noto Sans Devanagari',sans-serif" font-size="13" fill="#d5d9e4" paint-order="stroke" stroke="#0a0f1c" stroke-width="4">Panvel</text>
+<circle cx="590" cy="620" r="7" fill="#ece7dc" stroke="#0a0f1c" stroke-width="3"/>
+<text x="602" y="620" text-anchor="start" font-family="'Helvetica Neue',Arial,'Noto Sans','Noto Sans Devanagari',sans-serif" font-size="13" fill="#d5d9e4" paint-order="stroke" stroke="#0a0f1c" stroke-width="4">Turbhe</text>
+<circle cx="690" cy="845" r="7" fill="#ece7dc" stroke="#0a0f1c" stroke-width="3"/>
+<text x="702" y="850" text-anchor="start" font-family="'Helvetica Neue',Arial,'Noto Sans','Noto Sans Devanagari',sans-serif" font-size="13" fill="#d5d9e4" paint-order="stroke" stroke="#0a0f1c" stroke-width="4">Bamandongari</text>
+<circle cx="610" cy="960" r="5" fill="#ece7dc" stroke="#0a0f1c" stroke-width="2"/>
+<text x="598" y="965" text-anchor="end" font-family="'Helvetica Neue',Arial,'Noto Sans','Noto Sans Devanagari',sans-serif" font-size="13" fill="#d5d9e4" paint-order="stroke" stroke="#0a0f1c" stroke-width="4">Uran</text>
+<circle cx="430" cy="330" r="5" fill="#ece7dc" stroke="#0a0f1c" stroke-width="2"/>
+<text x="430" y="318" text-anchor="middle" font-family="'Helvetica Neue',Arial,'Noto Sans','Noto Sans Devanagari',sans-serif" font-size="13" fill="#d5d9e4" paint-order="stroke" stroke="#0a0f1c" stroke-width="4">Bhiwandi</text>
+<circle cx="900" cy="900" r="5" fill="#ece7dc" stroke="#0a0f1c" stroke-width="2"/>
+<text x="912" y="905" text-anchor="start" font-family="'Helvetica Neue',Arial,'Noto Sans','Noto Sans Devanagari',sans-serif" font-size="13" fill="#d5d9e4" paint-order="stroke" stroke="#0a0f1c" stroke-width="4">Pen</text>
+<circle cx="960" cy="970" r="5" fill="#ece7dc" stroke="#0a0f1c" stroke-width="2"/>
+<text x="972" y="975" text-anchor="start" font-family="'Helvetica Neue',Arial,'Noto Sans','Noto Sans Devanagari',sans-serif" font-size="13" fill="#d5d9e4" paint-order="stroke" stroke="#0a0f1c" stroke-width="4">Roha</text>
+<circle cx="80" cy="545" r="5" fill="#ece7dc" stroke="#0a0f1c" stroke-width="2"/>
+<text x="80" y="567" text-anchor="middle" font-family="'Helvetica Neue',Arial,'Noto Sans','Noto Sans Devanagari',sans-serif" font-size="13" fill="#d5d9e4" paint-order="stroke" stroke="#0a0f1c" stroke-width="4">Versova</text>
+<text x="250" y="660" text-anchor="end" font-family="'Helvetica Neue',Arial,'Noto Sans','Noto Sans Devanagari',sans-serif" font-size="11" fill="#8f9bb3" paint-order="stroke" stroke="#0a0f1c" stroke-width="4">King's Circle</text>
+<text x="212" y="808" text-anchor="start" font-family="'Helvetica Neue',Arial,'Noto Sans','Noto Sans Devanagari',sans-serif" font-size="11" fill="#8f9bb3" paint-order="stroke" stroke="#0a0f1c" stroke-width="4">Sant Gadge Maharaj Chowk</text>
+<rect x="882" y="80" width="232" height="286" rx="8" fill="#0d1426" stroke="#1d2842"/>
+<text x="896" y="102" font-family="'DejaVu Sans Mono','Courier New',monospace" font-size="12" letter-spacing="3" fill="#8f9bb3">LINES</text>
+<line x1="896" y1="126" x2="928" y2="126" stroke="#4a6cff" stroke-width="6" stroke-linecap="round" />
+<text x="940" y="131" font-family="'Helvetica Neue',Arial,'Noto Sans','Noto Sans Devanagari',sans-serif" font-size="13" fill="#d5d9e4">Western</text>
+<line x1="896" y1="150" x2="928" y2="150" stroke="#e53935" stroke-width="6" stroke-linecap="round" />
+<text x="940" y="155" font-family="'Helvetica Neue',Arial,'Noto Sans','Noto Sans Devanagari',sans-serif" font-size="13" fill="#d5d9e4">Central (Kasara · Khopoli)</text>
+<line x1="896" y1="174" x2="928" y2="174" stroke="#22b36b" stroke-width="6" stroke-linecap="round" />
+<text x="940" y="179" font-family="'Helvetica Neue',Arial,'Noto Sans','Noto Sans Devanagari',sans-serif" font-size="13" fill="#d5d9e4">Harbour</text>
+<line x1="896" y1="198" x2="928" y2="198" stroke="#b157e0" stroke-width="6" stroke-linecap="round" />
+<text x="940" y="203" font-family="'Helvetica Neue',Arial,'Noto Sans','Noto Sans Devanagari',sans-serif" font-size="13" fill="#d5d9e4">Trans-Harbour</text>
+<line x1="896" y1="222" x2="928" y2="222" stroke="#a9c3cf" stroke-width="6" stroke-linecap="round" stroke-dasharray="10 6"/>
+<text x="940" y="227" font-family="'Helvetica Neue',Arial,'Noto Sans','Noto Sans Devanagari',sans-serif" font-size="13" fill="#d5d9e4">Uran (half-built)</text>
+<line x1="896" y1="246" x2="928" y2="246" stroke="#6fc8f0" stroke-width="4" stroke-linecap="round" />
+<text x="940" y="251" font-family="'Helvetica Neue',Arial,'Noto Sans','Noto Sans Devanagari',sans-serif" font-size="13" fill="#d5d9e4">Indian Rail corridor</text>
+<line x1="896" y1="270" x2="928" y2="270" stroke="#f2c230" stroke-width="4" stroke-linecap="round" />
+<text x="940" y="275" font-family="'Helvetica Neue',Arial,'Noto Sans','Noto Sans Devanagari',sans-serif" font-size="13" fill="#d5d9e4">Metro Line 1 (unlock)</text>
+<line x1="896" y1="294" x2="928" y2="294" stroke="#f08a2b" stroke-width="4" stroke-linecap="round" stroke-dasharray="14 4"/>
+<text x="940" y="299" font-family="'Helvetica Neue',Arial,'Noto Sans','Noto Sans Devanagari',sans-serif" font-size="13" fill="#d5d9e4">Monorail (unlock)</text>
+<line x1="896" y1="318" x2="928" y2="318" stroke="#c9a27e" stroke-width="3" stroke-linecap="round" stroke-dasharray="3 5"/>
+<text x="940" y="323" font-family="'Helvetica Neue',Arial,'Noto Sans','Noto Sans Devanagari',sans-serif" font-size="13" fill="#d5d9e4">Matheran (secret)</text>
+<line x1="896" y1="342" x2="928" y2="342" stroke="#ece7dc" stroke-width="13" stroke-linecap="round"/><line x1="896" y1="342" x2="928" y2="342" stroke="#0a0f1c" stroke-width="7" stroke-linecap="round"/>
+<text x="940" y="347" font-family="'Helvetica Neue',Arial,'Noto Sans','Noto Sans Devanagari',sans-serif" font-size="13" fill="#d5d9e4">Interchange (on foot)</text>
+<text x="40" y="988" font-family="'DejaVu Sans Mono','Courier New',monospace" font-size="12" letter-spacing="2" fill="#5d6884">SCHEMATIC · NOT TO SCALE · ORIGINAL ILLUSTRATION FOR LAST FAST</text>
+</svg>

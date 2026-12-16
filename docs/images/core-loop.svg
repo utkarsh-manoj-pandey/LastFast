@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600">
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8f9bb3"/></marker>
+<marker id="arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ff4040"/></marker>
+<filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1200" height="600" fill="#0a0f1c"/>
+<rect x="60" y="110" width="300" height="130" rx="12" fill="#0f1729" stroke="#4a6cff" stroke-width="2.5" />
+<text x="82" y="150" font-family="'DejaVu Sans Mono','Courier New',monospace" font-weight="700" font-size="20" letter-spacing="2" fill="#4a6cff">1 · RIDE</text>
+<text x="82" y="180" font-family="'Helvetica Neue',Arial,'Noto Sans','Noto Sans Devanagari',sans-serif" font-size="16" fill="#c4cad8">Stay awake.</text>
+<text x="82" y="202" font-family="'Helvetica Neue',Arial,'Noto Sans','Noto Sans Devanagari',sans-serif" font-size="16" fill="#c4cad8">Spot what changed.</text>
+<text x="82" y="224" font-family="'Helvetica Neue',Arial,'Noto Sans','Noto Sans Devanagari',sans-serif" font-size="16" fill="#c4cad8">Avoid what's watching.</text>
+<rect x="450" y="110" width="300" height="130" rx="12" fill="#0f1729" stroke="#f2c230" stroke-width="2.5" />
+<text x="472" y="150" font-family="'DejaVu Sans Mono','Courier New',monospace" font-weight="700" font-size="20" letter-spacing="2" fill="#f2c230">2 · ANNOUNCEMENT</text>
+<text x="472" y="180" font-family="'Helvetica Neue',Arial,'Noto Sans','Noto Sans Devanagari',sans-serif" font-size="16" fill="#c4cad8">“Pudhil station…”</text>
+<text x="472" y="202" font-family="'Helvetica Neue',Arial,'Noto Sans','Noto Sans Devanagari',sans-serif" font-size="16" fill="#c4cad8">Is it telling the truth?</text>
+<rect x="840" y="110" width="300" height="130" rx="12" fill="#0f1729" stroke="#22b36b" stroke-width="2.5" />
+<text x="862" y="150" font-family="'DejaVu Sans Mono','Courier New',monospace" font-weight="700" font-size="20" letter-spacing="2" fill="#22b36b">3 · HALT</text>
+<text x="862" y="180" font-family="'Helvetica Neue',Arial,'Noto Sans','Noto Sans Devanagari',sans-serif" font-size="16" fill="#c4cad8">Stay or get off.</text>
+<text x="862" y="202" font-family="'Helvetica Neue',Arial,'Noto Sans','Noto Sans Devanagari',sans-serif" font-size="16" fill="#c4cad8">Switch coach. Buy chai.</text>
+<rect x="60" y="340" width="300" height="130" rx="12" fill="#0f1729" stroke="#ff4040" stroke-width="2.5" filter="url(#glow)"/>
+<text x="82" y="380" font-family="'DejaVu Sans Mono','Courier New',monospace" font-weight="700" font-size="20" letter-spacing="2" fill="#ff4040">COACH 13</text>
+<text x="82" y="410" font-family="'Helvetica Neue',Arial,'Noto Sans','Noto Sans Devanagari',sans-serif" font-size="16" fill="#c4cad8">Fell asleep or got taken?</text>
+<text x="82" y="432" font-family="'Helvetica Neue',Arial,'Noto Sans','Noto Sans Devanagari',sans-serif" font-size="16" fill="#c4cad8">Find the way out.</text>
+<rect x="450" y="340" width="300" height="130" rx="12" fill="#0f1729" stroke="#b157e0" stroke-width="2.5" />
+<text x="472" y="380" font-family="'DejaVu Sans Mono','Courier New',monospace" font-weight="700" font-size="20" letter-spacing="2" fill="#b157e0">INTERCHANGE</text>
+<text x="472" y="410" font-family="'Helvetica Neue',Arial,'Noto Sans','Noto Sans Devanagari',sans-serif" font-size="16" fill="#c4cad8">Cross the foot over-bridge</text>
+<text x="472" y="432" font-family="'Helvetica Neue',Arial,'Noto Sans','Noto Sans Devanagari',sans-serif" font-size="16" fill="#c4cad8">before your train leaves.</text>
+<rect x="840" y="340" width="300" height="130" rx="12" fill="#0f1729" stroke="#ece7dc" stroke-width="2.5" />
+<text x="862" y="380" font-family="'DejaVu Sans Mono','Courier New',monospace" font-weight="700" font-size="20" letter-spacing="2" fill="#ece7dc">GHAR · HOME</text>
+<text x="862" y="410" font-family="'Helvetica Neue',Arial,'Noto Sans','Noto Sans Devanagari',sans-serif" font-size="16" fill="#c4cad8">Your stop. Right platform.</text>
+<text x="862" y="432" font-family="'Helvetica Neue',Arial,'Noto Sans','Noto Sans Devanagari',sans-serif" font-size="16" fill="#c4cad8">Valid ticket. Follow the dog.</text>
+<path d="M362,175 H446" fill="none" stroke="#8f9bb3" stroke-width="2.5" marker-end="url(#arr)"/>
+<path d="M752,175 H836" fill="none" stroke="#8f9bb3" stroke-width="2.5" marker-end="url(#arr)"/>
+<path d="M990,108 C990,40 210,40 210,106" fill="none" stroke="#8f9bb3" stroke-width="2.5" marker-end="url(#arr)"/><text x="600" y="86" text-anchor="middle" font-family="'DejaVu Sans Mono','Courier New',monospace" font-size="13" fill="#8f9bb3">next station</text>
+<path d="M990,242 V336" fill="none" stroke="#8f9bb3" stroke-width="2.5" marker-end="url(#arr)"/><text x="1040" y="296" text-anchor="middle" font-family="'DejaVu Sans Mono','Courier New',monospace" font-size="13" fill="#8f9bb3">your stop</text>
+<path d="M900,242 L720,336" fill="none" stroke="#8f9bb3" stroke-width="2.5" marker-end="url(#arr)"/><text x="900" y="302" text-anchor="middle" font-family="'DejaVu Sans Mono','Courier New',monospace" font-size="13" fill="#8f9bb3">change trains</text>
+<path d="M540,338 L300,244" fill="none" stroke="#8f9bb3" stroke-width="2.5" marker-end="url(#arr)"/><text x="372" y="312" text-anchor="middle" font-family="'DejaVu Sans Mono','Courier New',monospace" font-size="13" fill="#8f9bb3">board</text>
+<path d="M150,242 V336" fill="none" stroke="#ff4040" stroke-width="2.5" marker-end="url(#arrR)"/><text x="92" y="296" text-anchor="middle" font-family="'DejaVu Sans Mono','Courier New',monospace" font-size="13" fill="#ff4040">Neend 100%</text>
+<path d="M250,338 V244" fill="none" stroke="#ff4040" stroke-width="2.5" marker-end="url(#arrR)"/><text x="286" y="296" text-anchor="middle" font-family="'DejaVu Sans Mono','Courier New',monospace" font-size="13" fill="#ff4040">escape</text>
+<text x="40" y="58" font-family="'Helvetica Neue',Arial,'Noto Sans','Noto Sans Devanagari',sans-serif" font-weight="800" font-size="26" letter-spacing="3" fill="#ece7dc">THE CORE LOOP</text>
+<text x="60" y="528" font-family="'DejaVu Sans Mono','Courier New',monospace" font-size="14" letter-spacing="2" fill="#8f9bb3">NEEND · sleep</text>
+<rect x="60" y="540" width="320" height="12" rx="6" fill="#1a2238"/>
+<rect x="60" y="540" width="198" height="12" rx="6" fill="#7aa2ff"/>
+<text x="440" y="528" font-family="'DejaVu Sans Mono','Courier New',monospace" font-size="14" letter-spacing="2" fill="#8f9bb3">DHADKAN · fear</text>
+<rect x="440" y="540" width="320" height="12" rx="6" fill="#1a2238"/>
+<rect x="440" y="540" width="122" height="12" rx="6" fill="#ff4040"/>
+<text x="820" y="528" font-family="'DejaVu Sans Mono','Courier New',monospace" font-size="14" letter-spacing="2" fill="#8f9bb3">BATTERY</text>
+<rect x="820" y="540" width="320" height="12" rx="6" fill="#1a2238"/>
+<rect x="820" y="540" width="29" height="12" rx="6" fill="#f2c230"/>
+</svg>
