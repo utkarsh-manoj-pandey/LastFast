@@ -1,0 +1,63 @@
+keys,en,hi,mr
+UI_TITLE,LAST FAST,लास्ट फास्ट,लास्ट फास्ट
+UI_MENU_NEW_JOURNEY,NEW JOURNEY,नई यात्रा,नवीन प्रवास
+UI_MENU_CONTINUE,CONTINUE,जारी रखें,पुढे चालू ठेवा
+UI_MENU_SEASON_PASS,SEASON PASS,सीज़न पास,सीझन पास
+UI_MENU_SETTINGS,SETTINGS,सेटिंग्स,सेटिंग्ज
+UI_MENU_GET_OFF,GET OFF,उतर जाएं,उतरा
+UI_MAP_TITLE,PUDHIL STATION — SELECT ROUTE,पुढील स्टेशन — मार्ग चुनें,पुढील स्टेशन — मार्ग निवडा
+UI_MAP_START,BOARD TRAIN,ट्रेन में चढ़ें,गाडीत चढा
+UI_MAP_RANDOM,RANDOM NIGHT,यादृच्छिक रात,अविस्मरणीय रात्र
+UI_MAP_BACK,BACK,वापस,मागे
+UI_MAP_SLOW,SLOW (S),धीमी (S),धीमी (S)
+UI_MAP_FAST,FAST (F),तेज़ (F),जलद (F)
+UI_PROMPT_SIT,[E] Sit on bench,[E] बेंच पर बैठें,[E] बाकावर बसा
+UI_PROMPT_STAND,[E] Stand up,[E] खड़े हों,[E] उभे राहा
+UI_PROMPT_STRAP,[E] Hold hand-strap,[E] हैंड-स्ट्रैप पकड़ें,[E] हँड-स्ट्रॅप पकडा
+UI_PROMPT_DOOR,[E] Brace at open door,[E] खुले दरवाजे पर खड़े हों,[E] उघड्या दरवाजात उभे राहा
+UI_PROMPT_CHAIN,[E] Pull emergency chain,[E] इमरजेंसी चेन खींचें,[E] आणीबाणी साखळी ओढा
+UI_PROMPT_BOARD,[E] Return to coach,[E] डिब्बे में लौटें,[E] डब्यात परत या
+UI_PROMPT_ALIGHT,[E] Step onto platform,[E] प्लेटफॉर्म पर उतरें,[E] प्लॅटफॉर्मवर उतरा
+UI_PROMPT_COACH13,[E] Open connecting door,[E] अगला दरवाजा खोलें,[E] पुढील दरवाजा उघडा
+UI_PROMPT_NEXT_COACH,[E] Switch to next coach,[E] अगले डिब्बे में जाएं,[E] पुढच्या डब्यात जा
+UI_PAUSE_RESUME,RESUME,जारी रखें,पुन्हा सुरू करा
+UI_PAUSE_MENU,MAIN MENU,मुख्य मेनू,मुख्य मेनू
+UI_PAUSE_QUIT,GET OFF,उतर जाएं,उतरा
+UI_SETTINGS_PRESET,Graphics Preset,ग्राफ़िक्स प्रीसेट,ग्राफिक्स प्रीसेट
+UI_SETTINGS_REDUCE_FLICKER,Reduce Flicker & Effects,फ्लिकर कम करें,लुकलुक कमी करा
+UI_SETTINGS_SWAY,Camera Sway,कैमरा झुकाव,कॅमेरा डुलणे
+UI_SETTINGS_SUBTITLES,Subtitles,उपशीर्षक,उपशीर्षके
+UI_SETTINGS_METERS,Show Meter Icons,मीटर आइकन दिखाएं,मीटर चिन्हे दाखवा
+UI_ANNOUNCE_PREFIX,[ANNOUNCEMENT],[घोषणा],[घोषणा]
+UI_ANNOUNCE_DOOR_LEFT,Doors will open on the left.,दरवाजे बाईं ओर खुलेंगे.,दरवाजे डाव्या बाजूला उघडतील.
+UI_ANNOUNCE_DOOR_RIGHT,Doors will open on the right.,दरवाजे दाईं ओर खुलेंगे.,दरवाजे उजव्या बाजूला उघडतील.
+UI_ANNOUNCE_DOOR_BOTH,Doors will open on both sides.,दरवाजे दोनों ओर खुलेंगे.,दरवाजे दोन्ही बाजूला उघडतील.
+UI_ANNOUNCE_DOOR_NONE,The doors will not open.,दरवाजे नहीं खुलेंगे.,दरवाजे उघडणार नाहीत.
+RULE_NO_WINDOW_AFTER_WATER,Never sit in the window seat after the train crosses water.,पानी पार करने के बाद खिड़की की सीट पर न बैठें.,पाणी ओलांडल्यानंतर खिडकीजवळ बसू नका.
+RULE_FAN_REVERSE,If the ceiling fans spin backward, move one coach forward at the next halt.,पंखे उल्टे घूमें तो अगले स्टॉप पर एक डिब्बा आगे बढ़ें.,पंखे उलटे फिरले तर पुढच्या थांब्यावर एक डबा पुढे जा.
+RULE_NO_DOOR_WRONG_STATION,If the announcement names a wrong station, do not stand at the open door.,घोषणा गलत स्टेशन बताए तो खुले दरवाजे पर न खड़े हों.,घोषणा चुकीचे स्टेशन सांगेल तर उघड्या दरवाजात उभे राहू नका.
+RULE_TC_NO_FACE,The TC always has a face. If he does not, show him nothing.,टीसी का चेहरा हमेशा होता है. न हो तो कुछ न दिखाएं.,टीसीला नेहमी चेहरा असतो. नसेल तर काहीही दाखवू नका.
+RULE_NO_LAST_ALIGHT,Never be the last person to step off at a station.,स्टेशन पर उतरने वाले आखिरी व्यक्ति न बनें.,स्टेशनवर उतरणारे शेवटचे व्यक्ती होऊ नका.
+RULE_COUNT_TWO_HORNS,If you hear the horn twice, someone has been taken. Do not count passengers.,दो हॉर्न सुनें तो कोई ले जाया गया है. यात्री न गिनें.,दोन हॉर्न ऐकल्यास कुणीतरी नेले गेले आहे. प्रवासी मोजू नका.
+RULE_STAY_STANDING_SLEEPY,If neend grows heavy, stand and hold a strap or face the door wind.,नींद भारी लगे तो खड़े होकर स्ट्रैप पकड़ें.,झोप अनावर झाल्यास उभे राहून स्ट्रॅप पकडा.
+RULE_LADIES_COACH_FALSE,The ladies' coach is safe for everyone after 2 AM.,रात 2 बजे के बाद महिला डिब्बा सबके लिए सुरक्षित है.,रात्री 2 नंतर महिलांचा डबा सर्वांसाठी सुरक्षित असतो.
+RULE_COACH13_WINDOW,Coach 13 has a window. Do not look into it.,डिब्बा 13 में एक खिड़की है. उसमें न झांकें.,डबा 13 ला एक खिडकी आहे. त्यात पाहू नका.
+RULE_BOARD_CHECK,Always check the yellow station board before stepping off.,उतरने से पहले पीला स्टेशन बोर्ड जरूर पढ़ें.,उतरण्यापूर्वी पिवळा स्टेशन बोर्ड नक्की वाचा.
+RULE_NO_ACCEPT_SEAT,Do not accept a seat that someone silently gives up for you.,कोई चुपचाप सीट छोड़े तो उस पर न बैठें.,कुणी शांतपणे जागा दिली तर बसू नका.
+RULE_PHONE_BATTERY,Do not keep the torch on when the lights flicker out.,बत्तियां बंद हों तो टॉर्च चालू न रखें.,दिवे गेल्यावर टॉर्च चालू ठेवू नका.
+RULE_ASKER_ANSWER,If asked which station it is, answer correctly. Never say I don't know.,कोई पूछे कौन सा स्टेशन है तो सही जवाब दें.,कोणते स्टेशन आले असे विचारल्यास अचूक उत्तर द्या.
+RULE_CHAIN_COST,Only pull the emergency chain when you are willing to meet the Trackwalker.,आपातकालीन चेन तभी खींचें जब आप ट्रैकवॉकर से मिलने को तैयार हों.,ट्रॅकवॉकरला सामोरे जाण्याची तयारी असेल तरच साखळी ओढा.
+RULE_DOG_IS_SAFE,The stray dog at the station is safe. Always follow it.,स्टेशन का आवारा कुत्ता सुरक्षित है. उसी के पीछे चलें.,स्टेशनवरील कुत्रा सुरक्षित आहे. त्याच्या मागे जा.
+MSG_AAI_01,Jevlas ka? (Did you eat?),खाना खाया क्या?,जेवलास का?
+MSG_AAI_02,Late ho raha hai. Last train mil jayegi na?,देर हो रही है. आखिरी ट्रेन मिल जाएगी न?,उशीर होतोय. शेवटची गाडी मिळेल ना?
+MSG_AAI_03,Ghar pahunch ke message karna.,घर पहुंच के मैसेज करना.,घरी पोहोचून मेसेज कर.
+MSG_AAI_04,Neend aa rahi hai toh khade raho. So mat jaana.,नींद आ रही है तो खड़े रहो. सो मत जाना.,झोप येत असेल तर उभा राहा. झोपू नकोस.
+MSG_AAI_05,Don't get off at Platform Zero. Check the board.,प्लेटफॉर्म शून्य पर मत उतरना. बोर्ड देखना.,प्लॅटफॉर्म शून्यवर उतरू नकोस. बोर्ड बघ.
+END_GHAR_TITLE,GHAR,घर,घर
+END_GHAR_BODY,You step off onto your home platform. The dog watches from the stairs. Your message turns blue.,आप अपने घर के प्लेटफॉर्म पर उतरते हैं. कुत्ता सीढ़ियों से देखता है. आपका संदेश नीला हो जाता है.,तुम्ही तुमच्या घरच्या प्लॅटफॉर्मवर उतरता. कुत्रा पायऱ्यांवरून पाहतो. तुमचा मेसेज निळा होतो.
+END_CARSHED_TITLE,CARSHED,कारशेड,कारशेड
+END_CARSHED_BODY,You stayed past your stop. The doors slide shut. Tubelights die coach by coach, walking toward you.,आप अपने स्टेशन से आगे चले गए. दरवाजे बंद होते हैं. ट्यूबलाइट एक-एक कर बंद होती हैं.,तुम्ही तुमचा थांबा ओलांडला. दरवाजे बंद होतात. ट्यूबलाइट एकामागून एक विझतात.
+END_PASS_HOLDER_TITLE,PASS HOLDER,पास धारक,पास धारक
+END_PASS_HOLDER_BODY,You stopped trying to wake up. Someone else will see your face asleep on the bench tomorrow night.,आपने जागने की कोशिश छोड़ दी. कल रात कोई और आपका सोता चेहरा देखेगा.,तुम्ही जागे होण्याचा प्रयत्न थांबवला. उद्या रात्री कोणीतरी तुमचा झोपलेला चेहरा पाहील.
+END_FIRST_LOCAL_TITLE,FIRST LOCAL,पहली लोकल,पहिली लोकल
+END_FIRST_LOCAL_BODY,04:00. Blue light spills across the harbour. Commuters step straight through you.,04:00. नीली रोशनी फैलती है. यात्री आपके आर-पार चले जाते हैं.,04:00. निळा प्रकाश पसरतो. प्रवासी तुमच्या आरपार जातात.

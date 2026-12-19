@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "train": {
+    "max_speed_mps": 22.0,
+    "accel_mps2": 0.9,
+    "brake_mps2": 1.0,
+    "halt_s": [20.0, 30.0],
+    "interchange_extra_halt_s": 10.0,
+    "approach_lead_s": 15.0
+  },
+  "segment": {
+    "base_s": 28.0,
+    "per_km_s": 14.0,
+    "min_s": 38.0,
+    "max_s": 120.0
+  },
+  "clock": {
+    "start_min": 34,
+    "dawn_min": 240,
+    "coach13_cost_min": 30,
+    "missed_connection_cost_min": 20,
+    "chain_pull_cost_min": 6
+  },
+  "neend": {
+    "sit_per_s": 0.48,
+    "stand_per_s": 0.08,
+    "strap_per_s": -0.12,
+    "door_per_s": -1.4,
+    "phone_per_s": -0.35,
+    "rhythm_mult": 1.25,
+    "high_dhadkan_per_s": -0.22,
+    "blink_threshold": 40.0,
+    "long_blink_threshold": 70.0,
+    "blink_roll_interval_s": 8.0
+  },
+  "dhadkan": {
+    "calm_decay_per_s": 1.5,
+    "breathe_decay_per_s": 6.5,
+    "breathe_half_cycle_s": 4.0,
+    "breathe_tolerance_s": 0.75,
+    "hallucination_threshold": 80.0,
+    "door_danger_per_s": 0.65
+  },
+  "battery": {
+    "start_percent": 14.0,
+    "screen_per_s": 0.05,
+    "torch_per_s": 0.08,
+    "camera_per_s": 0.12
+  },
+  "player": {
+    "walk_speed": 2.4,
+    "run_speed": 3.8,
+    "crouch_speed": 1.3,
+    "eye_height_stand": 1.62,
+    "eye_height_sit": 1.08,
+    "eye_height_crouch": 0.96,
+    "mouse_sensitivity": 0.0022
+  },
+  "night_rating_thresholds_stops": [5, 12, 24, 34]
+}

@@ -1,0 +1,5760 @@
+{
+  "schema_version": 1,
+  "stations": [
+    {
+      "code": "CCG",
+      "official_code": true,
+      "name": {
+        "en": "Churchgate",
+        "hi": "चर्चगेट",
+        "mr": "चर्चगेट"
+      },
+      "lines": [
+        "WR"
+      ],
+      "km": {
+        "WR": 0.0
+      },
+      "timetable_min": {
+        "WR": 0
+      },
+      "fast_halt": {
+        "WR": true
+      },
+      "interchange": false,
+      "hero": true,
+      "biome": "sea_front",
+      "platform_kit": "terminus",
+      "platforms": 4,
+      "door_side": {
+        "WR_MAIN:up": "left",
+        "WR_MAIN:down": "right"
+      },
+      "fob_layout": "fob_ccg",
+      "tags": [
+        "terminus"
+      ],
+      "verified": false
+    },
+    {
+      "code": "MEL",
+      "official_code": true,
+      "name": {
+        "en": "Marine Lines",
+        "hi": "मरीन लाइन्स",
+        "mr": "मरीन लाईन्स"
+      },
+      "lines": [
+        "WR"
+      ],
+      "km": {
+        "WR": 1.3
+      },
+      "timetable_min": {
+        "WR": 3
+      },
+      "fast_halt": {
+        "WR": false
+      },
+      "interchange": false,
+      "hero": false,
+      "biome": "sea_front",
+      "platform_kit": "open_long",
+      "platforms": 2,
+      "door_side": {
+        "WR_MAIN:up": "left",
+        "WR_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "water"
+      ],
+      "verified": false
+    },
+    {
+      "code": "CYR",
+      "official_code": true,
+      "name": {
+        "en": "Charni Road",
+        "hi": "चरनी रोड",
+        "mr": "चर्नी रोड"
+      },
+      "lines": [
+        "WR"
+      ],
+      "km": {
+        "WR": 2.5
+      },
+      "timetable_min": {
+        "WR": 5
+      },
+      "fast_halt": {
+        "WR": false
+      },
+      "interchange": false,
+      "hero": false,
+      "biome": "sea_front",
+      "platform_kit": "open_long",
+      "platforms": 2,
+      "door_side": {
+        "WR_MAIN:up": "left",
+        "WR_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "water"
+      ],
+      "verified": false
+    },
+    {
+      "code": "GTR",
+      "official_code": true,
+      "name": {
+        "en": "Grant Road",
+        "hi": "ग्रांट रोड",
+        "mr": "ग्रँट रोड"
+      },
+      "lines": [
+        "WR"
+      ],
+      "km": {
+        "WR": 3.8
+      },
+      "timetable_min": {
+        "WR": 8
+      },
+      "fast_halt": {
+        "WR": false
+      },
+      "interchange": false,
+      "hero": false,
+      "biome": "city_dense",
+      "platform_kit": "covered_long",
+      "platforms": 2,
+      "door_side": {
+        "WR_MAIN:up": "left",
+        "WR_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "BCT",
+      "official_code": true,
+      "name": {
+        "en": "Mumbai Central",
+        "hi": "मुंबई सेंट्रल",
+        "mr": "मुंबई सेंट्रल"
+      },
+      "lines": [
+        "WR"
+      ],
+      "km": {
+        "WR": 5.1
+      },
+      "timetable_min": {
+        "WR": 10
+      },
+      "fast_halt": {
+        "WR": true
+      },
+      "interchange": false,
+      "hero": false,
+      "biome": "city_dense",
+      "platform_kit": "covered_long",
+      "platforms": 2,
+      "door_side": {
+        "WR_MAIN:up": "left",
+        "WR_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "hero_like"
+      ],
+      "verified": false
+    },
+    {
+      "code": "MX",
+      "official_code": true,
+      "name": {
+        "en": "Mahalaxmi",
+        "hi": "महालक्ष्मी",
+        "mr": "महालक्ष्मी"
+      },
+      "lines": [
+        "WR"
+      ],
+      "km": {
+        "WR": 6.4
+      },
+      "timetable_min": {
+        "WR": 13
+      },
+      "fast_halt": {
+        "WR": false
+      },
+      "interchange": false,
+      "hero": false,
+      "biome": "mill_district",
+      "platform_kit": "covered_long",
+      "platforms": 2,
+      "door_side": {
+        "WR_MAIN:up": "left",
+        "WR_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "PL",
+      "official_code": true,
+      "name": {
+        "en": "Lower Parel",
+        "hi": "लोअर परेल",
+        "mr": "लोअर परळ"
+      },
+      "lines": [
+        "WR",
+        "MONO"
+      ],
+      "km": {
+        "WR": 7.6,
+        "MONO": 18.3
+      },
+      "timetable_min": {
+        "WR": 16,
+        "MONO": 39
+      },
+      "fast_halt": {
+        "WR": false
+      },
+      "interchange": true,
+      "hero": false,
+      "biome": "mill_district",
+      "platform_kit": "covered_long",
+      "platforms": 2,
+      "door_side": {
+        "WR_MAIN:up": "left",
+        "WR_MAIN:down": "right",
+        "MONO_MAIN:up": "left",
+        "MONO_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "PBHD",
+      "official_code": true,
+      "name": {
+        "en": "Prabhadevi",
+        "hi": "प्रभादेवी",
+        "mr": "प्रभादेवी"
+      },
+      "lines": [
+        "WR"
+      ],
+      "km": {
+        "WR": 8.9
+      },
+      "timetable_min": {
+        "WR": 18
+      },
+      "fast_halt": {
+        "WR": false
+      },
+      "interchange": false,
+      "hero": false,
+      "biome": "mill_district",
+      "platform_kit": "covered_long",
+      "platforms": 2,
+      "door_side": {
+        "WR_MAIN:up": "left",
+        "WR_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "DDR",
+      "official_code": true,
+      "name": {
+        "en": "Dadar",
+        "hi": "दादर",
+        "mr": "दादर"
+      },
+      "lines": [
+        "WR",
+        "CR"
+      ],
+      "km": {
+        "WR": 10.2,
+        "CR": 9.0
+      },
+      "timetable_min": {
+        "WR": 21,
+        "CR": 18
+      },
+      "fast_halt": {
+        "WR": true,
+        "CR": true
+      },
+      "interchange": true,
+      "hero": true,
+      "biome": "city_dense",
+      "platform_kit": "covered_long",
+      "platforms": 4,
+      "door_side": {
+        "WR_MAIN:up": "left",
+        "WR_MAIN:down": "right",
+        "CR_MAIN:up": "left",
+        "CR_MAIN:down": "right"
+      },
+      "fob_layout": "fob_ddr",
+      "tags": [
+        "crowded"
+      ],
+      "verified": false
+    },
+    {
+      "code": "MRU",
+      "official_code": true,
+      "name": {
+        "en": "Matunga Road",
+        "hi": "माटुंगा रोड",
+        "mr": "माटुंगा रोड"
+      },
+      "lines": [
+        "WR"
+      ],
+      "km": {
+        "WR": 12.0
+      },
+      "timetable_min": {
+        "WR": 24
+      },
+      "fast_halt": {
+        "WR": false
+      },
+      "interchange": false,
+      "hero": false,
+      "biome": "city_dense",
+      "platform_kit": "covered_short",
+      "platforms": 2,
+      "door_side": {
+        "WR_MAIN:up": "left",
+        "WR_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "MM",
+      "official_code": true,
+      "name": {
+        "en": "Mahim",
+        "hi": "माहिम",
+        "mr": "माहीम"
+      },
+      "lines": [
+        "WR",
+        "HB"
+      ],
+      "km": {
+        "WR": 13.9,
+        "HB": 13.6
+      },
+      "timetable_min": {
+        "WR": 27,
+        "HB": 25
+      },
+      "fast_halt": {
+        "WR": false
+      },
+      "interchange": true,
+      "hero": false,
+      "biome": "creek_bridge",
+      "platform_kit": "covered_long",
+      "platforms": 2,
+      "door_side": {
+        "WR_MAIN:up": "left",
+        "WR_MAIN:down": "right",
+        "HB_WEST:up": "left",
+        "HB_WEST:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "water"
+      ],
+      "verified": false
+    },
+    {
+      "code": "BA",
+      "official_code": true,
+      "name": {
+        "en": "Bandra",
+        "hi": "बांद्रा",
+        "mr": "वांद्रे"
+      },
+      "lines": [
+        "WR",
+        "HB"
+      ],
+      "km": {
+        "WR": 15.7,
+        "HB": 15.9
+      },
+      "timetable_min": {
+        "WR": 30,
+        "HB": 28
+      },
+      "fast_halt": {
+        "WR": true
+      },
+      "interchange": true,
+      "hero": false,
+      "biome": "creek_bridge",
+      "platform_kit": "covered_long",
+      "platforms": 2,
+      "door_side": {
+        "WR_MAIN:up": "left",
+        "WR_MAIN:down": "right",
+        "HB_WEST:up": "left",
+        "HB_WEST:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "water",
+        "crowded"
+      ],
+      "verified": false
+    },
+    {
+      "code": "KHAR",
+      "official_code": true,
+      "name": {
+        "en": "Khar Road",
+        "hi": "खार रोड",
+        "mr": "खार रोड"
+      },
+      "lines": [
+        "WR",
+        "HB"
+      ],
+      "km": {
+        "WR": 17.5,
+        "HB": 18.2
+      },
+      "timetable_min": {
+        "WR": 33,
+        "HB": 32
+      },
+      "fast_halt": {
+        "WR": false
+      },
+      "interchange": true,
+      "hero": false,
+      "biome": "city_dense",
+      "platform_kit": "covered_long",
+      "platforms": 2,
+      "door_side": {
+        "WR_MAIN:up": "left",
+        "WR_MAIN:down": "right",
+        "HB_WEST:up": "left",
+        "HB_WEST:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "STC",
+      "official_code": true,
+      "name": {
+        "en": "Santacruz",
+        "hi": "सांताक्रूज़",
+        "mr": "सांताक्रूझ"
+      },
+      "lines": [
+        "WR",
+        "HB"
+      ],
+      "km": {
+        "WR": 19.4,
+        "HB": 20.5
+      },
+      "timetable_min": {
+        "WR": 36,
+        "HB": 35
+      },
+      "fast_halt": {
+        "WR": false
+      },
+      "interchange": true,
+      "hero": false,
+      "biome": "city_dense",
+      "platform_kit": "covered_long",
+      "platforms": 2,
+      "door_side": {
+        "WR_MAIN:up": "left",
+        "WR_MAIN:down": "right",
+        "HB_WEST:up": "left",
+        "HB_WEST:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "VLP",
+      "official_code": true,
+      "name": {
+        "en": "Vile Parle",
+        "hi": "विले पार्ले",
+        "mr": "विले पार्ले"
+      },
+      "lines": [
+        "WR",
+        "HB"
+      ],
+      "km": {
+        "WR": 21.2,
+        "HB": 22.8
+      },
+      "timetable_min": {
+        "WR": 39,
+        "HB": 38
+      },
+      "fast_halt": {
+        "WR": false
+      },
+      "interchange": true,
+      "hero": false,
+      "biome": "city_dense",
+      "platform_kit": "covered_long",
+      "platforms": 2,
+      "door_side": {
+        "WR_MAIN:up": "left",
+        "WR_MAIN:down": "right",
+        "HB_WEST:up": "left",
+        "HB_WEST:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "ADH",
+      "official_code": true,
+      "name": {
+        "en": "Andheri",
+        "hi": "अंधेरी",
+        "mr": "अंधेरी"
+      },
+      "lines": [
+        "WR",
+        "HB",
+        "M1"
+      ],
+      "km": {
+        "WR": 23.0,
+        "HB": 25.1,
+        "M1": 3.1
+      },
+      "timetable_min": {
+        "WR": 41,
+        "HB": 42,
+        "M1": 6
+      },
+      "fast_halt": {
+        "WR": true
+      },
+      "interchange": true,
+      "hero": true,
+      "biome": "city_dense",
+      "platform_kit": "covered_long",
+      "platforms": 4,
+      "door_side": {
+        "WR_MAIN:up": "left",
+        "WR_MAIN:down": "right",
+        "HB_WEST:up": "left",
+        "HB_WEST:down": "right",
+        "M1_MAIN:up": "left",
+        "M1_MAIN:down": "right"
+      },
+      "fob_layout": "fob_adh",
+      "tags": [
+        "crowded"
+      ],
+      "verified": false
+    },
+    {
+      "code": "JOS",
+      "official_code": true,
+      "name": {
+        "en": "Jogeshwari",
+        "hi": "जोगेश्वरी",
+        "mr": "जोगेश्वरी"
+      },
+      "lines": [
+        "WR",
+        "HB"
+      ],
+      "km": {
+        "WR": 24.8,
+        "HB": 27.4
+      },
+      "timetable_min": {
+        "WR": 44,
+        "HB": 45
+      },
+      "fast_halt": {
+        "WR": false
+      },
+      "interchange": true,
+      "hero": false,
+      "biome": "city_dense",
+      "platform_kit": "covered_long",
+      "platforms": 2,
+      "door_side": {
+        "WR_MAIN:up": "left",
+        "WR_MAIN:down": "right",
+        "HB_WEST:up": "left",
+        "HB_WEST:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "RMAR",
+      "official_code": true,
+      "name": {
+        "en": "Ram Mandir",
+        "hi": "राम मंदिर",
+        "mr": "राम मंदिर"
+      },
+      "lines": [
+        "WR",
+        "HB"
+      ],
+      "km": {
+        "WR": 26.7,
+        "HB": 29.7
+      },
+      "timetable_min": {
+        "WR": 47,
+        "HB": 49
+      },
+      "fast_halt": {
+        "WR": false
+      },
+      "interchange": true,
+      "hero": false,
+      "biome": "city_dense",
+      "platform_kit": "open_long",
+      "platforms": 2,
+      "door_side": {
+        "WR_MAIN:up": "left",
+        "WR_MAIN:down": "right",
+        "HB_WEST:up": "left",
+        "HB_WEST:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "GMN",
+      "official_code": true,
+      "name": {
+        "en": "Goregaon",
+        "hi": "गोरेगांव",
+        "mr": "गोरेगाव"
+      },
+      "lines": [
+        "WR",
+        "HB"
+      ],
+      "km": {
+        "WR": 28.5,
+        "HB": 32.0
+      },
+      "timetable_min": {
+        "WR": 50,
+        "HB": 52
+      },
+      "fast_halt": {
+        "WR": true
+      },
+      "interchange": true,
+      "hero": false,
+      "biome": "city_dense",
+      "platform_kit": "covered_long",
+      "platforms": 2,
+      "door_side": {
+        "WR_MAIN:up": "left",
+        "WR_MAIN:down": "right",
+        "HB_WEST:up": "left",
+        "HB_WEST:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "MDD",
+      "official_code": true,
+      "name": {
+        "en": "Malad",
+        "hi": "मलाड",
+        "mr": "मालाड"
+      },
+      "lines": [
+        "WR"
+      ],
+      "km": {
+        "WR": 30.3
+      },
+      "timetable_min": {
+        "WR": 53
+      },
+      "fast_halt": {
+        "WR": false
+      },
+      "interchange": false,
+      "hero": false,
+      "biome": "city_dense",
+      "platform_kit": "covered_long",
+      "platforms": 2,
+      "door_side": {
+        "WR_MAIN:up": "left",
+        "WR_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "KILE",
+      "official_code": true,
+      "name": {
+        "en": "Kandivali",
+        "hi": "कांदिवली",
+        "mr": "कांदिवली"
+      },
+      "lines": [
+        "WR"
+      ],
+      "km": {
+        "WR": 32.2
+      },
+      "timetable_min": {
+        "WR": 56
+      },
+      "fast_halt": {
+        "WR": false
+      },
+      "interchange": false,
+      "hero": false,
+      "biome": "city_dense",
+      "platform_kit": "covered_long",
+      "platforms": 2,
+      "door_side": {
+        "WR_MAIN:up": "left",
+        "WR_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "BVI",
+      "official_code": true,
+      "name": {
+        "en": "Borivali",
+        "hi": "बोरीवली",
+        "mr": "बोरीवली"
+      },
+      "lines": [
+        "WR"
+      ],
+      "km": {
+        "WR": 34.0
+      },
+      "timetable_min": {
+        "WR": 59
+      },
+      "fast_halt": {
+        "WR": true
+      },
+      "interchange": false,
+      "hero": false,
+      "biome": "city_dense",
+      "platform_kit": "covered_long",
+      "platforms": 2,
+      "door_side": {
+        "WR_MAIN:up": "left",
+        "WR_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "crowded"
+      ],
+      "verified": false
+    },
+    {
+      "code": "DIC",
+      "official_code": true,
+      "name": {
+        "en": "Dahisar",
+        "hi": "दहिसर",
+        "mr": "दहिसर"
+      },
+      "lines": [
+        "WR"
+      ],
+      "km": {
+        "WR": 37.4
+      },
+      "timetable_min": {
+        "WR": 64
+      },
+      "fast_halt": {
+        "WR": false
+      },
+      "interchange": false,
+      "hero": false,
+      "biome": "city_dense",
+      "platform_kit": "covered_long",
+      "platforms": 2,
+      "door_side": {
+        "WR_MAIN:up": "left",
+        "WR_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "MIRA",
+      "official_code": true,
+      "name": {
+        "en": "Mira Road",
+        "hi": "मीरा रोड",
+        "mr": "मीरा रोड"
+      },
+      "lines": [
+        "WR"
+      ],
+      "km": {
+        "WR": 40.8
+      },
+      "timetable_min": {
+        "WR": 69
+      },
+      "fast_halt": {
+        "WR": false
+      },
+      "interchange": false,
+      "hero": false,
+      "biome": "creek_bridge",
+      "platform_kit": "covered_long",
+      "platforms": 2,
+      "door_side": {
+        "WR_MAIN:up": "left",
+        "WR_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "water"
+      ],
+      "verified": false
+    },
+    {
+      "code": "BYR",
+      "official_code": true,
+      "name": {
+        "en": "Bhayandar",
+        "hi": "भायंदर",
+        "mr": "भाईंदर"
+      },
+      "lines": [
+        "WR"
+      ],
+      "km": {
+        "WR": 44.2
+      },
+      "timetable_min": {
+        "WR": 75
+      },
+      "fast_halt": {
+        "WR": true
+      },
+      "interchange": false,
+      "hero": false,
+      "biome": "creek_bridge",
+      "platform_kit": "covered_long",
+      "platforms": 2,
+      "door_side": {
+        "WR_MAIN:up": "left",
+        "WR_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "water"
+      ],
+      "verified": false
+    },
+    {
+      "code": "NIG",
+      "official_code": true,
+      "name": {
+        "en": "Naigaon",
+        "hi": "नायगांव",
+        "mr": "नायगाव"
+      },
+      "lines": [
+        "WR"
+      ],
+      "km": {
+        "WR": 47.6
+      },
+      "timetable_min": {
+        "WR": 80
+      },
+      "fast_halt": {
+        "WR": false
+      },
+      "interchange": false,
+      "hero": false,
+      "biome": "creek_bridge",
+      "platform_kit": "open_long",
+      "platforms": 2,
+      "door_side": {
+        "WR_MAIN:up": "left",
+        "WR_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "water"
+      ],
+      "verified": false
+    },
+    {
+      "code": "BSR",
+      "official_code": true,
+      "name": {
+        "en": "Vasai Road",
+        "hi": "वसई रोड",
+        "mr": "वसई रोड"
+      },
+      "lines": [
+        "WR",
+        "IR"
+      ],
+      "km": {
+        "WR": 51.0,
+        "IR": 0.0
+      },
+      "timetable_min": {
+        "WR": 85,
+        "IR": 0
+      },
+      "fast_halt": {
+        "WR": true
+      },
+      "interchange": true,
+      "hero": false,
+      "biome": "far_north_fields",
+      "platform_kit": "covered_long",
+      "platforms": 2,
+      "door_side": {
+        "WR_MAIN:up": "left",
+        "WR_MAIN:down": "right",
+        "IR_MAIN:up": "left",
+        "IR_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "NSP",
+      "official_code": true,
+      "name": {
+        "en": "Nallasopara",
+        "hi": "नालासोपारा",
+        "mr": "नालासोपारा"
+      },
+      "lines": [
+        "WR"
+      ],
+      "km": {
+        "WR": 55.5
+      },
+      "timetable_min": {
+        "WR": 90
+      },
+      "fast_halt": {
+        "WR": false
+      },
+      "interchange": false,
+      "hero": false,
+      "biome": "far_north_fields",
+      "platform_kit": "covered_long",
+      "platforms": 2,
+      "door_side": {
+        "WR_MAIN:up": "left",
+        "WR_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "VR",
+      "official_code": true,
+      "name": {
+        "en": "Virar",
+        "hi": "विरार",
+        "mr": "विरार"
+      },
+      "lines": [
+        "WR"
+      ],
+      "km": {
+        "WR": 60.0
+      },
+      "timetable_min": {
+        "WR": 96
+      },
+      "fast_halt": {
+        "WR": true
+      },
+      "interchange": false,
+      "hero": false,
+      "biome": "far_north_fields",
+      "platform_kit": "covered_long",
+      "platforms": 2,
+      "door_side": {
+        "WR_MAIN:up": "left",
+        "WR_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "crowded"
+      ],
+      "verified": false
+    },
+    {
+      "code": "VTN",
+      "official_code": true,
+      "name": {
+        "en": "Vaitarna",
+        "hi": "वैतरणा",
+        "mr": "वैतरणा"
+      },
+      "lines": [
+        "WR"
+      ],
+      "km": {
+        "WR": 68.0
+      },
+      "timetable_min": {
+        "WR": 105
+      },
+      "fast_halt": {
+        "WR": false
+      },
+      "interchange": false,
+      "hero": false,
+      "biome": "creek_bridge",
+      "platform_kit": "open_short",
+      "platforms": 2,
+      "door_side": {
+        "WR_MAIN:up": "left",
+        "WR_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "water",
+        "dark"
+      ],
+      "verified": false
+    },
+    {
+      "code": "SAH",
+      "official_code": true,
+      "name": {
+        "en": "Saphale",
+        "hi": "सफाले",
+        "mr": "सफाळे"
+      },
+      "lines": [
+        "WR"
+      ],
+      "km": {
+        "WR": 76.0
+      },
+      "timetable_min": {
+        "WR": 114
+      },
+      "fast_halt": {
+        "WR": false
+      },
+      "interchange": false,
+      "hero": false,
+      "biome": "far_north_fields",
+      "platform_kit": "open_short",
+      "platforms": 2,
+      "door_side": {
+        "WR_MAIN:up": "left",
+        "WR_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "dark"
+      ],
+      "verified": false
+    },
+    {
+      "code": "KLV",
+      "official_code": true,
+      "name": {
+        "en": "Kelve Road",
+        "hi": "केलवे रोड",
+        "mr": "केळवे रोड"
+      },
+      "lines": [
+        "WR"
+      ],
+      "km": {
+        "WR": 84.0
+      },
+      "timetable_min": {
+        "WR": 124
+      },
+      "fast_halt": {
+        "WR": false
+      },
+      "interchange": false,
+      "hero": false,
+      "biome": "far_north_fields",
+      "platform_kit": "open_short",
+      "platforms": 2,
+      "door_side": {
+        "WR_MAIN:up": "left",
+        "WR_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "dark"
+      ],
+      "verified": false
+    },
+    {
+      "code": "PLG",
+      "official_code": true,
+      "name": {
+        "en": "Palghar",
+        "hi": "पालघर",
+        "mr": "पालघर"
+      },
+      "lines": [
+        "WR"
+      ],
+      "km": {
+        "WR": 92.0
+      },
+      "timetable_min": {
+        "WR": 133
+      },
+      "fast_halt": {
+        "WR": true
+      },
+      "interchange": false,
+      "hero": false,
+      "biome": "far_north_fields",
+      "platform_kit": "covered_short",
+      "platforms": 2,
+      "door_side": {
+        "WR_MAIN:up": "left",
+        "WR_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "UOI",
+      "official_code": true,
+      "name": {
+        "en": "Umroli",
+        "hi": "उमरोली",
+        "mr": "उमरोळी"
+      },
+      "lines": [
+        "WR"
+      ],
+      "km": {
+        "WR": 100.0
+      },
+      "timetable_min": {
+        "WR": 142
+      },
+      "fast_halt": {
+        "WR": false
+      },
+      "interchange": false,
+      "hero": false,
+      "biome": "far_north_fields",
+      "platform_kit": "open_short",
+      "platforms": 2,
+      "door_side": {
+        "WR_MAIN:up": "left",
+        "WR_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "dark"
+      ],
+      "verified": false
+    },
+    {
+      "code": "BOR",
+      "official_code": true,
+      "name": {
+        "en": "Boisar",
+        "hi": "बोईसर",
+        "mr": "बोईसर"
+      },
+      "lines": [
+        "WR"
+      ],
+      "km": {
+        "WR": 108.0
+      },
+      "timetable_min": {
+        "WR": 152
+      },
+      "fast_halt": {
+        "WR": true
+      },
+      "interchange": false,
+      "hero": false,
+      "biome": "far_north_fields",
+      "platform_kit": "covered_short",
+      "platforms": 2,
+      "door_side": {
+        "WR_MAIN:up": "left",
+        "WR_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "VGN",
+      "official_code": true,
+      "name": {
+        "en": "Vangaon",
+        "hi": "वाणगांव",
+        "mr": "वाणगाव"
+      },
+      "lines": [
+        "WR"
+      ],
+      "km": {
+        "WR": 116.0
+      },
+      "timetable_min": {
+        "WR": 161
+      },
+      "fast_halt": {
+        "WR": false
+      },
+      "interchange": false,
+      "hero": false,
+      "biome": "far_north_fields",
+      "platform_kit": "open_short",
+      "platforms": 2,
+      "door_side": {
+        "WR_MAIN:up": "left",
+        "WR_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "dark"
+      ],
+      "verified": false
+    },
+    {
+      "code": "DRD",
+      "official_code": true,
+      "name": {
+        "en": "Dahanu Road",
+        "hi": "डहाणू रोड",
+        "mr": "डहाणू रोड"
+      },
+      "lines": [
+        "WR"
+      ],
+      "km": {
+        "WR": 124.0
+      },
+      "timetable_min": {
+        "WR": 170
+      },
+      "fast_halt": {
+        "WR": true
+      },
+      "interchange": false,
+      "hero": false,
+      "biome": "far_north_fields",
+      "platform_kit": "terminus",
+      "platforms": 2,
+      "door_side": {
+        "WR_MAIN:up": "left",
+        "WR_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "terminus",
+        "dark"
+      ],
+      "verified": false
+    },
+    {
+      "code": "CSMT",
+      "official_code": true,
+      "name": {
+        "en": "CSMT",
+        "hi": "सीएसएमटी",
+        "mr": "सीएसएमटी"
+      },
+      "lines": [
+        "CR",
+        "HB"
+      ],
+      "km": {
+        "CR": 0.0,
+        "HB": 0.0
+      },
+      "timetable_min": {
+        "CR": 0,
+        "HB": 0
+      },
+      "fast_halt": {
+        "CR": true
+      },
+      "interchange": true,
+      "hero": true,
+      "biome": "victorian_terminus",
+      "platform_kit": "terminus",
+      "platforms": 4,
+      "door_side": {
+        "CR_MAIN:up": "left",
+        "CR_MAIN:down": "right",
+        "HB_MAIN:up": "left",
+        "HB_MAIN:down": "left"
+      },
+      "fob_layout": "fob_csmt",
+      "tags": [
+        "terminus",
+        "harbour_start"
+      ],
+      "verified": false
+    },
+    {
+      "code": "MSD",
+      "official_code": true,
+      "name": {
+        "en": "Masjid Bunder",
+        "hi": "मस्जिद बंदर",
+        "mr": "मशीद बंदर"
+      },
+      "lines": [
+        "CR",
+        "HB"
+      ],
+      "km": {
+        "CR": 1.3,
+        "HB": 1.3
+      },
+      "timetable_min": {
+        "CR": 3,
+        "HB": 3
+      },
+      "fast_halt": {
+        "CR": false
+      },
+      "interchange": true,
+      "hero": false,
+      "biome": "harbour_docks",
+      "platform_kit": "covered_short",
+      "platforms": 2,
+      "door_side": {
+        "CR_MAIN:up": "left",
+        "CR_MAIN:down": "right",
+        "HB_MAIN:up": "left",
+        "HB_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "SNRD",
+      "official_code": true,
+      "name": {
+        "en": "Sandhurst Road",
+        "hi": "सैंडहर्स्ट रोड",
+        "mr": "सँडहर्स्ट रोड"
+      },
+      "lines": [
+        "CR",
+        "HB"
+      ],
+      "km": {
+        "CR": 2.6,
+        "HB": 2.6
+      },
+      "timetable_min": {
+        "CR": 5,
+        "HB": 5
+      },
+      "fast_halt": {
+        "CR": false
+      },
+      "interchange": true,
+      "hero": false,
+      "biome": "harbour_docks",
+      "platform_kit": "elevated",
+      "platforms": 2,
+      "door_side": {
+        "CR_MAIN:up": "left",
+        "CR_MAIN:down": "right",
+        "HB_MAIN:up": "left",
+        "HB_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "BY",
+      "official_code": true,
+      "name": {
+        "en": "Byculla",
+        "hi": "भायखला",
+        "mr": "भायखळा"
+      },
+      "lines": [
+        "CR"
+      ],
+      "km": {
+        "CR": 3.9
+      },
+      "timetable_min": {
+        "CR": 8
+      },
+      "fast_halt": {
+        "CR": true
+      },
+      "interchange": false,
+      "hero": false,
+      "biome": "mill_district",
+      "platform_kit": "covered_long",
+      "platforms": 2,
+      "door_side": {
+        "CR_MAIN:up": "left",
+        "CR_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "CHG",
+      "official_code": true,
+      "name": {
+        "en": "Chinchpokli",
+        "hi": "चिंचपोकली",
+        "mr": "चिंचपोकळी"
+      },
+      "lines": [
+        "CR"
+      ],
+      "km": {
+        "CR": 5.1
+      },
+      "timetable_min": {
+        "CR": 10
+      },
+      "fast_halt": {
+        "CR": false
+      },
+      "interchange": false,
+      "hero": false,
+      "biome": "mill_district",
+      "platform_kit": "open_short",
+      "platforms": 2,
+      "door_side": {
+        "CR_MAIN:up": "left",
+        "CR_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "CRD",
+      "official_code": true,
+      "name": {
+        "en": "Currey Road",
+        "hi": "करी रोड",
+        "mr": "करी रोड"
+      },
+      "lines": [
+        "CR"
+      ],
+      "km": {
+        "CR": 6.4
+      },
+      "timetable_min": {
+        "CR": 13
+      },
+      "fast_halt": {
+        "CR": false
+      },
+      "interchange": false,
+      "hero": false,
+      "biome": "mill_district",
+      "platform_kit": "open_short",
+      "platforms": 2,
+      "door_side": {
+        "CR_MAIN:up": "left",
+        "CR_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "PR",
+      "official_code": true,
+      "name": {
+        "en": "Parel",
+        "hi": "परेल",
+        "mr": "परळ"
+      },
+      "lines": [
+        "CR"
+      ],
+      "km": {
+        "CR": 7.7
+      },
+      "timetable_min": {
+        "CR": 15
+      },
+      "fast_halt": {
+        "CR": false
+      },
+      "interchange": false,
+      "hero": false,
+      "biome": "mill_district",
+      "platform_kit": "covered_long",
+      "platforms": 2,
+      "door_side": {
+        "CR_MAIN:up": "left",
+        "CR_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "MTN",
+      "official_code": true,
+      "name": {
+        "en": "Matunga",
+        "hi": "माटुंगा",
+        "mr": "माटुंगा"
+      },
+      "lines": [
+        "CR"
+      ],
+      "km": {
+        "CR": 11.2
+      },
+      "timetable_min": {
+        "CR": 22
+      },
+      "fast_halt": {
+        "CR": false
+      },
+      "interchange": false,
+      "hero": false,
+      "biome": "city_dense",
+      "platform_kit": "covered_short",
+      "platforms": 2,
+      "door_side": {
+        "CR_MAIN:up": "left",
+        "CR_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "SIN",
+      "official_code": true,
+      "name": {
+        "en": "Sion",
+        "hi": "सायन",
+        "mr": "शीव"
+      },
+      "lines": [
+        "CR"
+      ],
+      "km": {
+        "CR": 13.3
+      },
+      "timetable_min": {
+        "CR": 25
+      },
+      "fast_halt": {
+        "CR": false
+      },
+      "interchange": false,
+      "hero": false,
+      "biome": "city_dense",
+      "platform_kit": "covered_long",
+      "platforms": 2,
+      "door_side": {
+        "CR_MAIN:up": "left",
+        "CR_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "CLA",
+      "official_code": true,
+      "name": {
+        "en": "Kurla",
+        "hi": "कुर्ला",
+        "mr": "कुर्ला"
+      },
+      "lines": [
+        "CR",
+        "HB"
+      ],
+      "km": {
+        "CR": 15.5,
+        "HB": 15.5
+      },
+      "timetable_min": {
+        "CR": 29,
+        "HB": 29
+      },
+      "fast_halt": {
+        "CR": true
+      },
+      "interchange": true,
+      "hero": true,
+      "biome": "city_dense",
+      "platform_kit": "covered_long",
+      "platforms": 4,
+      "door_side": {
+        "CR_MAIN:up": "left",
+        "CR_MAIN:down": "right",
+        "HB_MAIN:up": "left",
+        "HB_MAIN:down": "right"
+      },
+      "fob_layout": "fob_cla",
+      "tags": [
+        "crowded"
+      ],
+      "verified": false
+    },
+    {
+      "code": "VVH",
+      "official_code": true,
+      "name": {
+        "en": "Vidyavihar",
+        "hi": "विद्याविहार",
+        "mr": "विद्याविहार"
+      },
+      "lines": [
+        "CR"
+      ],
+      "km": {
+        "CR": 17.7
+      },
+      "timetable_min": {
+        "CR": 33
+      },
+      "fast_halt": {
+        "CR": false
+      },
+      "interchange": false,
+      "hero": false,
+      "biome": "city_dense",
+      "platform_kit": "open_long",
+      "platforms": 2,
+      "door_side": {
+        "CR_MAIN:up": "left",
+        "CR_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "GC",
+      "official_code": true,
+      "name": {
+        "en": "Ghatkopar",
+        "hi": "घाटकोपर",
+        "mr": "घाटकोपर"
+      },
+      "lines": [
+        "CR",
+        "M1"
+      ],
+      "km": {
+        "CR": 19.9,
+        "M1": 11.4
+      },
+      "timetable_min": {
+        "CR": 36,
+        "M1": 21
+      },
+      "fast_halt": {
+        "CR": true
+      },
+      "interchange": true,
+      "hero": false,
+      "biome": "city_dense",
+      "platform_kit": "covered_long",
+      "platforms": 2,
+      "door_side": {
+        "CR_MAIN:up": "left",
+        "CR_MAIN:down": "right",
+        "M1_MAIN:up": "left",
+        "M1_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "crowded"
+      ],
+      "verified": false
+    },
+    {
+      "code": "VK",
+      "official_code": true,
+      "name": {
+        "en": "Vikhroli",
+        "hi": "विखरोली",
+        "mr": "विक्रोळी"
+      },
+      "lines": [
+        "CR"
+      ],
+      "km": {
+        "CR": 22.1
+      },
+      "timetable_min": {
+        "CR": 40
+      },
+      "fast_halt": {
+        "CR": false
+      },
+      "interchange": false,
+      "hero": false,
+      "biome": "city_dense",
+      "platform_kit": "covered_long",
+      "platforms": 2,
+      "door_side": {
+        "CR_MAIN:up": "left",
+        "CR_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "KJMG",
+      "official_code": true,
+      "name": {
+        "en": "Kanjurmarg",
+        "hi": "कांजुरमार्ग",
+        "mr": "कांजूरमार्ग"
+      },
+      "lines": [
+        "CR"
+      ],
+      "km": {
+        "CR": 24.2
+      },
+      "timetable_min": {
+        "CR": 44
+      },
+      "fast_halt": {
+        "CR": false
+      },
+      "interchange": false,
+      "hero": false,
+      "biome": "mangrove_saltpan",
+      "platform_kit": "open_long",
+      "platforms": 2,
+      "door_side": {
+        "CR_MAIN:up": "left",
+        "CR_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "BND",
+      "official_code": true,
+      "name": {
+        "en": "Bhandup",
+        "hi": "भांडुप",
+        "mr": "भांडुप"
+      },
+      "lines": [
+        "CR"
+      ],
+      "km": {
+        "CR": 26.4
+      },
+      "timetable_min": {
+        "CR": 47
+      },
+      "fast_halt": {
+        "CR": false
+      },
+      "interchange": false,
+      "hero": false,
+      "biome": "city_dense",
+      "platform_kit": "covered_long",
+      "platforms": 2,
+      "door_side": {
+        "CR_MAIN:up": "left",
+        "CR_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "NHU",
+      "official_code": true,
+      "name": {
+        "en": "Nahur",
+        "hi": "नाहूर",
+        "mr": "नाहूर"
+      },
+      "lines": [
+        "CR"
+      ],
+      "km": {
+        "CR": 28.6
+      },
+      "timetable_min": {
+        "CR": 51
+      },
+      "fast_halt": {
+        "CR": false
+      },
+      "interchange": false,
+      "hero": false,
+      "biome": "city_dense",
+      "platform_kit": "open_short",
+      "platforms": 2,
+      "door_side": {
+        "CR_MAIN:up": "left",
+        "CR_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "MLND",
+      "official_code": true,
+      "name": {
+        "en": "Mulund",
+        "hi": "मुलुंड",
+        "mr": "मुलुंड"
+      },
+      "lines": [
+        "CR"
+      ],
+      "km": {
+        "CR": 30.8
+      },
+      "timetable_min": {
+        "CR": 54
+      },
+      "fast_halt": {
+        "CR": true
+      },
+      "interchange": false,
+      "hero": false,
+      "biome": "city_dense",
+      "platform_kit": "covered_long",
+      "platforms": 2,
+      "door_side": {
+        "CR_MAIN:up": "left",
+        "CR_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "TNA",
+      "official_code": true,
+      "name": {
+        "en": "Thane",
+        "hi": "ठाणे",
+        "mr": "ठाणे"
+      },
+      "lines": [
+        "CR",
+        "TH"
+      ],
+      "km": {
+        "CR": 33.0,
+        "TH": 0.0
+      },
+      "timetable_min": {
+        "CR": 58,
+        "TH": 0
+      },
+      "fast_halt": {
+        "CR": true
+      },
+      "interchange": true,
+      "hero": true,
+      "biome": "tunnel_hills",
+      "platform_kit": "covered_long",
+      "platforms": 4,
+      "door_side": {
+        "CR_MAIN:up": "left",
+        "CR_MAIN:down": "right",
+        "TH_VASHI:up": "left",
+        "TH_VASHI:down": "right"
+      },
+      "fob_layout": "fob_tna",
+      "tags": [
+        "crowded"
+      ],
+      "verified": false
+    },
+    {
+      "code": "KLVA",
+      "official_code": true,
+      "name": {
+        "en": "Kalwa",
+        "hi": "कलवा",
+        "mr": "कळवा"
+      },
+      "lines": [
+        "CR"
+      ],
+      "km": {
+        "CR": 36.3
+      },
+      "timetable_min": {
+        "CR": 62
+      },
+      "fast_halt": {
+        "CR": false
+      },
+      "interchange": false,
+      "hero": false,
+      "biome": "tunnel_hills",
+      "platform_kit": "open_long",
+      "platforms": 2,
+      "door_side": {
+        "CR_MAIN:up": "left",
+        "CR_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "MBQ",
+      "official_code": true,
+      "name": {
+        "en": "Mumbra",
+        "hi": "मुंब्रा",
+        "mr": "मुंब्रा"
+      },
+      "lines": [
+        "CR"
+      ],
+      "km": {
+        "CR": 39.7
+      },
+      "timetable_min": {
+        "CR": 66
+      },
+      "fast_halt": {
+        "CR": false
+      },
+      "interchange": false,
+      "hero": false,
+      "biome": "tunnel_hills",
+      "platform_kit": "open_long",
+      "platforms": 2,
+      "door_side": {
+        "CR_MAIN:up": "left",
+        "CR_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "tunnel"
+      ],
+      "verified": false
+    },
+    {
+      "code": "DIVA",
+      "official_code": true,
+      "name": {
+        "en": "Diva",
+        "hi": "दिवा",
+        "mr": "दिवा"
+      },
+      "lines": [
+        "CR",
+        "IR"
+      ],
+      "km": {
+        "CR": 43.0,
+        "IR": 33.7
+      },
+      "timetable_min": {
+        "CR": 70,
+        "IR": 50
+      },
+      "fast_halt": {
+        "CR": true
+      },
+      "interchange": true,
+      "hero": false,
+      "biome": "tunnel_hills",
+      "platform_kit": "covered_long",
+      "platforms": 2,
+      "door_side": {
+        "CR_MAIN:up": "left",
+        "CR_MAIN:down": "right",
+        "IR_MAIN:up": "left",
+        "IR_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "KOPR",
+      "official_code": true,
+      "name": {
+        "en": "Kopar",
+        "hi": "कोपर",
+        "mr": "कोपर"
+      },
+      "lines": [
+        "CR",
+        "IR"
+      ],
+      "km": {
+        "CR": 45.5,
+        "IR": 28.1
+      },
+      "timetable_min": {
+        "CR": 74,
+        "IR": 42
+      },
+      "fast_halt": {
+        "CR": false
+      },
+      "interchange": true,
+      "hero": false,
+      "biome": "city_dense",
+      "platform_kit": "open_long",
+      "platforms": 2,
+      "door_side": {
+        "CR_MAIN:up": "left",
+        "CR_MAIN:down": "right",
+        "IR_MAIN:up": "left",
+        "IR_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "DI",
+      "official_code": true,
+      "name": {
+        "en": "Dombivli",
+        "hi": "डोंबिवली",
+        "mr": "डोंबिवली"
+      },
+      "lines": [
+        "CR"
+      ],
+      "km": {
+        "CR": 48.0
+      },
+      "timetable_min": {
+        "CR": 79
+      },
+      "fast_halt": {
+        "CR": true
+      },
+      "interchange": false,
+      "hero": false,
+      "biome": "city_dense",
+      "platform_kit": "covered_long",
+      "platforms": 2,
+      "door_side": {
+        "CR_MAIN:up": "left",
+        "CR_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "crowded"
+      ],
+      "verified": false
+    },
+    {
+      "code": "THK",
+      "official_code": true,
+      "name": {
+        "en": "Thakurli",
+        "hi": "ठाकुर्ली",
+        "mr": "ठाकुर्ली"
+      },
+      "lines": [
+        "CR"
+      ],
+      "km": {
+        "CR": 50.5
+      },
+      "timetable_min": {
+        "CR": 84
+      },
+      "fast_halt": {
+        "CR": false
+      },
+      "interchange": false,
+      "hero": false,
+      "biome": "city_dense",
+      "platform_kit": "open_short",
+      "platforms": 2,
+      "door_side": {
+        "CR_MAIN:up": "left",
+        "CR_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "KYN",
+      "official_code": true,
+      "name": {
+        "en": "Kalyan",
+        "hi": "कल्याण",
+        "mr": "कल्याण"
+      },
+      "lines": [
+        "CR"
+      ],
+      "km": {
+        "CR": 53.0
+      },
+      "timetable_min": {
+        "CR": 88
+      },
+      "fast_halt": {
+        "CR": true
+      },
+      "interchange": true,
+      "hero": true,
+      "biome": "city_dense",
+      "platform_kit": "covered_long",
+      "platforms": 4,
+      "door_side": {
+        "CR_MAIN:up": "left",
+        "CR_MAIN:down": "right",
+        "CR_KASARA:up": "left",
+        "CR_KASARA:down": "right",
+        "CR_KHOPOLI:up": "left",
+        "CR_KHOPOLI:down": "right"
+      },
+      "fob_layout": "fob_kyn",
+      "tags": [
+        "crowded"
+      ],
+      "verified": false
+    },
+    {
+      "code": "SHAD",
+      "official_code": true,
+      "name": {
+        "en": "Shahad",
+        "hi": "शहाड",
+        "mr": "शहाड"
+      },
+      "lines": [
+        "CR"
+      ],
+      "km": {
+        "CR": 59.1
+      },
+      "timetable_min": {
+        "CR": 94
+      },
+      "fast_halt": {
+        "CR": false
+      },
+      "interchange": false,
+      "hero": false,
+      "biome": "midc_industrial",
+      "platform_kit": "open_short",
+      "platforms": 2,
+      "door_side": {
+        "CR_KASARA:up": "left",
+        "CR_KASARA:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "ABY",
+      "official_code": true,
+      "name": {
+        "en": "Ambivli",
+        "hi": "आंबिवली",
+        "mr": "आंबिवली"
+      },
+      "lines": [
+        "CR"
+      ],
+      "km": {
+        "CR": 65.2
+      },
+      "timetable_min": {
+        "CR": 100
+      },
+      "fast_halt": {
+        "CR": false
+      },
+      "interchange": false,
+      "hero": false,
+      "biome": "rural_karjat",
+      "platform_kit": "open_short",
+      "platforms": 2,
+      "door_side": {
+        "CR_KASARA:up": "left",
+        "CR_KASARA:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "TLA",
+      "official_code": true,
+      "name": {
+        "en": "Titwala",
+        "hi": "टिटवाला",
+        "mr": "टिटवाळा"
+      },
+      "lines": [
+        "CR"
+      ],
+      "km": {
+        "CR": 71.3
+      },
+      "timetable_min": {
+        "CR": 106
+      },
+      "fast_halt": {
+        "CR": true
+      },
+      "interchange": false,
+      "hero": false,
+      "biome": "rural_karjat",
+      "platform_kit": "covered_short",
+      "platforms": 2,
+      "door_side": {
+        "CR_KASARA:up": "left",
+        "CR_KASARA:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "KDV",
+      "official_code": true,
+      "name": {
+        "en": "Khadavli",
+        "hi": "खडवली",
+        "mr": "खडवली"
+      },
+      "lines": [
+        "CR"
+      ],
+      "km": {
+        "CR": 77.4
+      },
+      "timetable_min": {
+        "CR": 112
+      },
+      "fast_halt": {
+        "CR": false
+      },
+      "interchange": false,
+      "hero": false,
+      "biome": "ghats_forest",
+      "platform_kit": "open_short",
+      "platforms": 2,
+      "door_side": {
+        "CR_KASARA:up": "left",
+        "CR_KASARA:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "dark"
+      ],
+      "verified": false
+    },
+    {
+      "code": "VSD",
+      "official_code": true,
+      "name": {
+        "en": "Vashind",
+        "hi": "वासिंद",
+        "mr": "वाशिंद"
+      },
+      "lines": [
+        "CR"
+      ],
+      "km": {
+        "CR": 83.5
+      },
+      "timetable_min": {
+        "CR": 118
+      },
+      "fast_halt": {
+        "CR": false
+      },
+      "interchange": false,
+      "hero": false,
+      "biome": "ghats_forest",
+      "platform_kit": "open_short",
+      "platforms": 2,
+      "door_side": {
+        "CR_KASARA:up": "left",
+        "CR_KASARA:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "dark"
+      ],
+      "verified": false
+    },
+    {
+      "code": "ASO",
+      "official_code": true,
+      "name": {
+        "en": "Asangaon",
+        "hi": "आसनगांव",
+        "mr": "आसनगाव"
+      },
+      "lines": [
+        "CR"
+      ],
+      "km": {
+        "CR": 89.5
+      },
+      "timetable_min": {
+        "CR": 125
+      },
+      "fast_halt": {
+        "CR": true
+      },
+      "interchange": false,
+      "hero": false,
+      "biome": "ghats_forest",
+      "platform_kit": "covered_short",
+      "platforms": 2,
+      "door_side": {
+        "CR_KASARA:up": "left",
+        "CR_KASARA:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "dark"
+      ],
+      "verified": false
+    },
+    {
+      "code": "ATG",
+      "official_code": true,
+      "name": {
+        "en": "Atgaon",
+        "hi": "आटगांव",
+        "mr": "आटगाव"
+      },
+      "lines": [
+        "CR"
+      ],
+      "km": {
+        "CR": 95.6
+      },
+      "timetable_min": {
+        "CR": 131
+      },
+      "fast_halt": {
+        "CR": false
+      },
+      "interchange": false,
+      "hero": false,
+      "biome": "ghats_forest",
+      "platform_kit": "open_short",
+      "platforms": 2,
+      "door_side": {
+        "CR_KASARA:up": "left",
+        "CR_KASARA:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "dark"
+      ],
+      "verified": false
+    },
+    {
+      "code": "THS",
+      "official_code": true,
+      "name": {
+        "en": "Thansit",
+        "hi": "थानसीट",
+        "mr": "थानसीट"
+      },
+      "lines": [
+        "CR"
+      ],
+      "km": {
+        "CR": 101.7
+      },
+      "timetable_min": {
+        "CR": 137
+      },
+      "fast_halt": {
+        "CR": false
+      },
+      "interchange": false,
+      "hero": false,
+      "biome": "ghats_forest",
+      "platform_kit": "open_short",
+      "platforms": 2,
+      "door_side": {
+        "CR_KASARA:up": "left",
+        "CR_KASARA:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "dark"
+      ],
+      "verified": false
+    },
+    {
+      "code": "KE",
+      "official_code": true,
+      "name": {
+        "en": "Khardi",
+        "hi": "खर्डी",
+        "mr": "खर्डी"
+      },
+      "lines": [
+        "CR"
+      ],
+      "km": {
+        "CR": 107.8
+      },
+      "timetable_min": {
+        "CR": 143
+      },
+      "fast_halt": {
+        "CR": false
+      },
+      "interchange": false,
+      "hero": false,
+      "biome": "ghats_forest",
+      "platform_kit": "open_short",
+      "platforms": 2,
+      "door_side": {
+        "CR_KASARA:up": "left",
+        "CR_KASARA:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "dark"
+      ],
+      "verified": false
+    },
+    {
+      "code": "OMB",
+      "official_code": true,
+      "name": {
+        "en": "Umbermali",
+        "hi": "उंबरमाली",
+        "mr": "उंबरमाळी"
+      },
+      "lines": [
+        "CR"
+      ],
+      "km": {
+        "CR": 113.9
+      },
+      "timetable_min": {
+        "CR": 149
+      },
+      "fast_halt": {
+        "CR": false
+      },
+      "interchange": false,
+      "hero": false,
+      "biome": "ghats_forest",
+      "platform_kit": "open_short",
+      "platforms": 2,
+      "door_side": {
+        "CR_KASARA:up": "left",
+        "CR_KASARA:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "dark"
+      ],
+      "verified": false
+    },
+    {
+      "code": "KSRA",
+      "official_code": true,
+      "name": {
+        "en": "Kasara",
+        "hi": "कसारा",
+        "mr": "कसारा"
+      },
+      "lines": [
+        "CR"
+      ],
+      "km": {
+        "CR": 120.0
+      },
+      "timetable_min": {
+        "CR": 155
+      },
+      "fast_halt": {
+        "CR": true
+      },
+      "interchange": false,
+      "hero": false,
+      "biome": "ghats_forest",
+      "platform_kit": "terminus",
+      "platforms": 2,
+      "door_side": {
+        "CR_KASARA:up": "left",
+        "CR_KASARA:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "terminus",
+        "dark"
+      ],
+      "verified": false
+    },
+    {
+      "code": "VLDI",
+      "official_code": true,
+      "name": {
+        "en": "Vitthalwadi",
+        "hi": "विठ्ठलवाड़ी",
+        "mr": "विठ्ठलवाडी"
+      },
+      "lines": [
+        "CR"
+      ],
+      "km": {
+        "CR": 57.4
+      },
+      "timetable_min": {
+        "CR": 94
+      },
+      "fast_halt": {
+        "CR": false
+      },
+      "interchange": false,
+      "hero": false,
+      "biome": "city_dense",
+      "platform_kit": "open_short",
+      "platforms": 2,
+      "door_side": {
+        "CR_KHOPOLI:up": "left",
+        "CR_KHOPOLI:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "ULNR",
+      "official_code": true,
+      "name": {
+        "en": "Ulhasnagar",
+        "hi": "उल्हासनगर",
+        "mr": "उल्हासनगर"
+      },
+      "lines": [
+        "CR"
+      ],
+      "km": {
+        "CR": 61.7
+      },
+      "timetable_min": {
+        "CR": 99
+      },
+      "fast_halt": {
+        "CR": false
+      },
+      "interchange": false,
+      "hero": false,
+      "biome": "city_dense",
+      "platform_kit": "covered_short",
+      "platforms": 2,
+      "door_side": {
+        "CR_KHOPOLI:up": "left",
+        "CR_KHOPOLI:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "ABH",
+      "official_code": true,
+      "name": {
+        "en": "Ambernath",
+        "hi": "अंबरनाथ",
+        "mr": "अंबरनाथ"
+      },
+      "lines": [
+        "CR"
+      ],
+      "km": {
+        "CR": 66.1
+      },
+      "timetable_min": {
+        "CR": 105
+      },
+      "fast_halt": {
+        "CR": true
+      },
+      "interchange": false,
+      "hero": false,
+      "biome": "midc_industrial",
+      "platform_kit": "covered_long",
+      "platforms": 2,
+      "door_side": {
+        "CR_KHOPOLI:up": "left",
+        "CR_KHOPOLI:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "BUD",
+      "official_code": true,
+      "name": {
+        "en": "Badlapur",
+        "hi": "बदलापुर",
+        "mr": "बदलापूर"
+      },
+      "lines": [
+        "CR"
+      ],
+      "km": {
+        "CR": 70.4
+      },
+      "timetable_min": {
+        "CR": 111
+      },
+      "fast_halt": {
+        "CR": true
+      },
+      "interchange": false,
+      "hero": false,
+      "biome": "rural_karjat",
+      "platform_kit": "covered_long",
+      "platforms": 2,
+      "door_side": {
+        "CR_KHOPOLI:up": "left",
+        "CR_KHOPOLI:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "VGI",
+      "official_code": true,
+      "name": {
+        "en": "Vangani",
+        "hi": "वांगनी",
+        "mr": "वांगणी"
+      },
+      "lines": [
+        "CR"
+      ],
+      "km": {
+        "CR": 74.8
+      },
+      "timetable_min": {
+        "CR": 117
+      },
+      "fast_halt": {
+        "CR": false
+      },
+      "interchange": false,
+      "hero": false,
+      "biome": "rural_karjat",
+      "platform_kit": "open_short",
+      "platforms": 2,
+      "door_side": {
+        "CR_KHOPOLI:up": "left",
+        "CR_KHOPOLI:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "dark"
+      ],
+      "verified": false
+    },
+    {
+      "code": "SHLU",
+      "official_code": true,
+      "name": {
+        "en": "Shelu",
+        "hi": "शेलू",
+        "mr": "शेलू"
+      },
+      "lines": [
+        "CR"
+      ],
+      "km": {
+        "CR": 79.1
+      },
+      "timetable_min": {
+        "CR": 122
+      },
+      "fast_halt": {
+        "CR": false
+      },
+      "interchange": false,
+      "hero": false,
+      "biome": "rural_karjat",
+      "platform_kit": "open_short",
+      "platforms": 2,
+      "door_side": {
+        "CR_KHOPOLI:up": "left",
+        "CR_KHOPOLI:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "dark"
+      ],
+      "verified": false
+    },
+    {
+      "code": "NRL",
+      "official_code": true,
+      "name": {
+        "en": "Neral",
+        "hi": "नेरळ",
+        "mr": "नेरळ"
+      },
+      "lines": [
+        "CR",
+        "MTH"
+      ],
+      "km": {
+        "CR": 83.5,
+        "MTH": 0.0
+      },
+      "timetable_min": {
+        "CR": 128,
+        "MTH": 0
+      },
+      "fast_halt": {
+        "CR": true
+      },
+      "interchange": true,
+      "hero": false,
+      "biome": "rural_karjat",
+      "platform_kit": "covered_short",
+      "platforms": 2,
+      "door_side": {
+        "CR_KHOPOLI:up": "left",
+        "CR_KHOPOLI:down": "right",
+        "MTH_MAIN:up": "left",
+        "MTH_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "BVS",
+      "official_code": true,
+      "name": {
+        "en": "Bhivpuri Road",
+        "hi": "भिवपुरी रोड",
+        "mr": "भिवपुरी रोड"
+      },
+      "lines": [
+        "CR"
+      ],
+      "km": {
+        "CR": 87.9
+      },
+      "timetable_min": {
+        "CR": 134
+      },
+      "fast_halt": {
+        "CR": false
+      },
+      "interchange": false,
+      "hero": false,
+      "biome": "ghats_forest",
+      "platform_kit": "open_short",
+      "platforms": 2,
+      "door_side": {
+        "CR_KHOPOLI:up": "left",
+        "CR_KHOPOLI:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "dark"
+      ],
+      "verified": false
+    },
+    {
+      "code": "KJT",
+      "official_code": true,
+      "name": {
+        "en": "Karjat",
+        "hi": "कर्जत",
+        "mr": "कर्जत"
+      },
+      "lines": [
+        "CR"
+      ],
+      "km": {
+        "CR": 92.2
+      },
+      "timetable_min": {
+        "CR": 139
+      },
+      "fast_halt": {
+        "CR": true
+      },
+      "interchange": false,
+      "hero": false,
+      "biome": "rural_karjat",
+      "platform_kit": "covered_long",
+      "platforms": 2,
+      "door_side": {
+        "CR_KHOPOLI:up": "left",
+        "CR_KHOPOLI:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "PDI",
+      "official_code": true,
+      "name": {
+        "en": "Palasdhari",
+        "hi": "पळसधरी",
+        "mr": "पळसधरी"
+      },
+      "lines": [
+        "CR"
+      ],
+      "km": {
+        "CR": 96.6
+      },
+      "timetable_min": {
+        "CR": 145
+      },
+      "fast_halt": {
+        "CR": false
+      },
+      "interchange": false,
+      "hero": false,
+      "biome": "ghats_forest",
+      "platform_kit": "open_short",
+      "platforms": 2,
+      "door_side": {
+        "CR_KHOPOLI:up": "left",
+        "CR_KHOPOLI:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "dark"
+      ],
+      "verified": false
+    },
+    {
+      "code": "KLY",
+      "official_code": true,
+      "name": {
+        "en": "Kelavli",
+        "hi": "केलवली",
+        "mr": "केळवली"
+      },
+      "lines": [
+        "CR"
+      ],
+      "km": {
+        "CR": 100.9
+      },
+      "timetable_min": {
+        "CR": 151
+      },
+      "fast_halt": {
+        "CR": false
+      },
+      "interchange": false,
+      "hero": false,
+      "biome": "ghats_forest",
+      "platform_kit": "open_short",
+      "platforms": 2,
+      "door_side": {
+        "CR_KHOPOLI:up": "left",
+        "CR_KHOPOLI:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "dark"
+      ],
+      "verified": false
+    },
+    {
+      "code": "DLV",
+      "official_code": true,
+      "name": {
+        "en": "Dolavli",
+        "hi": "डोलवली",
+        "mr": "डोलवली"
+      },
+      "lines": [
+        "CR"
+      ],
+      "km": {
+        "CR": 105.3
+      },
+      "timetable_min": {
+        "CR": 157
+      },
+      "fast_halt": {
+        "CR": false
+      },
+      "interchange": false,
+      "hero": false,
+      "biome": "ghats_forest",
+      "platform_kit": "open_short",
+      "platforms": 2,
+      "door_side": {
+        "CR_KHOPOLI:up": "left",
+        "CR_KHOPOLI:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "dark"
+      ],
+      "verified": false
+    },
+    {
+      "code": "LWJ",
+      "official_code": true,
+      "name": {
+        "en": "Lowjee",
+        "hi": "लौजी",
+        "mr": "लौजी"
+      },
+      "lines": [
+        "CR"
+      ],
+      "km": {
+        "CR": 109.6
+      },
+      "timetable_min": {
+        "CR": 162
+      },
+      "fast_halt": {
+        "CR": false
+      },
+      "interchange": false,
+      "hero": false,
+      "biome": "ghats_forest",
+      "platform_kit": "open_short",
+      "platforms": 2,
+      "door_side": {
+        "CR_KHOPOLI:up": "left",
+        "CR_KHOPOLI:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "dark"
+      ],
+      "verified": false
+    },
+    {
+      "code": "KHPI",
+      "official_code": true,
+      "name": {
+        "en": "Khopoli",
+        "hi": "खोपोली",
+        "mr": "खोपोली"
+      },
+      "lines": [
+        "CR"
+      ],
+      "km": {
+        "CR": 114.0
+      },
+      "timetable_min": {
+        "CR": 168
+      },
+      "fast_halt": {
+        "CR": true
+      },
+      "interchange": false,
+      "hero": false,
+      "biome": "ghats_forest",
+      "platform_kit": "terminus",
+      "platforms": 2,
+      "door_side": {
+        "CR_KHOPOLI:up": "left",
+        "CR_KHOPOLI:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "terminus",
+        "dark"
+      ],
+      "verified": false
+    },
+    {
+      "code": "DKRD",
+      "official_code": true,
+      "name": {
+        "en": "Dockyard Road",
+        "hi": "डॉकयार्ड रोड",
+        "mr": "डॉकयार्ड रोड"
+      },
+      "lines": [
+        "HB"
+      ],
+      "km": {
+        "HB": 3.9
+      },
+      "timetable_min": {
+        "HB": 8
+      },
+      "fast_halt": {},
+      "interchange": false,
+      "hero": false,
+      "biome": "harbour_docks",
+      "platform_kit": "open_long",
+      "platforms": 2,
+      "door_side": {
+        "HB_MAIN:up": "left",
+        "HB_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "docks"
+      ],
+      "verified": false
+    },
+    {
+      "code": "RRD",
+      "official_code": true,
+      "name": {
+        "en": "Reay Road",
+        "hi": "रे रोड",
+        "mr": "रे रोड"
+      },
+      "lines": [
+        "HB"
+      ],
+      "km": {
+        "HB": 5.1
+      },
+      "timetable_min": {
+        "HB": 10
+      },
+      "fast_halt": {},
+      "interchange": false,
+      "hero": false,
+      "biome": "harbour_docks",
+      "platform_kit": "open_long",
+      "platforms": 2,
+      "door_side": {
+        "HB_MAIN:up": "left",
+        "HB_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "docks"
+      ],
+      "verified": false
+    },
+    {
+      "code": "CTGN",
+      "official_code": true,
+      "name": {
+        "en": "Cotton Green",
+        "hi": "कॉटन ग्रीन",
+        "mr": "कॉटन ग्रीन"
+      },
+      "lines": [
+        "HB"
+      ],
+      "km": {
+        "HB": 6.4
+      },
+      "timetable_min": {
+        "HB": 13
+      },
+      "fast_halt": {},
+      "interchange": false,
+      "hero": false,
+      "biome": "harbour_docks",
+      "platform_kit": "covered_short",
+      "platforms": 2,
+      "door_side": {
+        "HB_MAIN:up": "left",
+        "HB_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "docks"
+      ],
+      "verified": false
+    },
+    {
+      "code": "SVE",
+      "official_code": true,
+      "name": {
+        "en": "Sewri",
+        "hi": "शिवड़ी",
+        "mr": "शिवडी"
+      },
+      "lines": [
+        "HB"
+      ],
+      "km": {
+        "HB": 7.7
+      },
+      "timetable_min": {
+        "HB": 15
+      },
+      "fast_halt": {},
+      "interchange": false,
+      "hero": false,
+      "biome": "harbour_docks",
+      "platform_kit": "open_long",
+      "platforms": 2,
+      "door_side": {
+        "HB_MAIN:up": "left",
+        "HB_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "docks",
+        "water"
+      ],
+      "verified": false
+    },
+    {
+      "code": "VDLR",
+      "official_code": true,
+      "name": {
+        "en": "Vadala Road",
+        "hi": "वडाला रोड",
+        "mr": "वडाळा रोड"
+      },
+      "lines": [
+        "HB"
+      ],
+      "km": {
+        "HB": 9.0
+      },
+      "timetable_min": {
+        "HB": 18
+      },
+      "fast_halt": {},
+      "interchange": true,
+      "hero": false,
+      "biome": "harbour_docks",
+      "platform_kit": "island",
+      "platforms": 2,
+      "door_side": {
+        "HB_MAIN:up": "left",
+        "HB_MAIN:down": "left",
+        "HB_WEST:up": "left",
+        "HB_WEST:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "docks"
+      ],
+      "verified": false
+    },
+    {
+      "code": "GTBN",
+      "official_code": true,
+      "name": {
+        "en": "GTB Nagar",
+        "hi": "जीटीबी नगर",
+        "mr": "जीटीबी नगर"
+      },
+      "lines": [
+        "HB",
+        "MONO"
+      ],
+      "km": {
+        "HB": 11.2,
+        "MONO": 8.5
+      },
+      "timetable_min": {
+        "HB": 22,
+        "MONO": 18
+      },
+      "fast_halt": {},
+      "interchange": true,
+      "hero": false,
+      "biome": "harbour_docks",
+      "platform_kit": "covered_short",
+      "platforms": 2,
+      "door_side": {
+        "HB_MAIN:up": "left",
+        "HB_MAIN:down": "right",
+        "MONO_MAIN:up": "left",
+        "MONO_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "CHF",
+      "official_code": true,
+      "name": {
+        "en": "Chunabhatti",
+        "hi": "चुनाभट्टी",
+        "mr": "चुनाभट्टी"
+      },
+      "lines": [
+        "HB"
+      ],
+      "km": {
+        "HB": 13.3
+      },
+      "timetable_min": {
+        "HB": 25
+      },
+      "fast_halt": {},
+      "interchange": false,
+      "hero": false,
+      "biome": "mangrove_saltpan",
+      "platform_kit": "open_short",
+      "platforms": 2,
+      "door_side": {
+        "HB_MAIN:up": "left",
+        "HB_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "TKNG",
+      "official_code": true,
+      "name": {
+        "en": "Tilak Nagar",
+        "hi": "तिलक नगर",
+        "mr": "टिळक नगर"
+      },
+      "lines": [
+        "HB"
+      ],
+      "km": {
+        "HB": 18.0
+      },
+      "timetable_min": {
+        "HB": 33
+      },
+      "fast_halt": {},
+      "interchange": false,
+      "hero": false,
+      "biome": "city_dense",
+      "platform_kit": "open_short",
+      "platforms": 2,
+      "door_side": {
+        "HB_MAIN:up": "left",
+        "HB_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "CMBR",
+      "official_code": true,
+      "name": {
+        "en": "Chembur",
+        "hi": "चेम्बूर",
+        "mr": "चेंबूर"
+      },
+      "lines": [
+        "HB",
+        "MONO"
+      ],
+      "km": {
+        "HB": 20.5,
+        "MONO": 0.0
+      },
+      "timetable_min": {
+        "HB": 37,
+        "MONO": 0
+      },
+      "fast_halt": {},
+      "interchange": true,
+      "hero": false,
+      "biome": "midc_industrial",
+      "platform_kit": "covered_long",
+      "platforms": 2,
+      "door_side": {
+        "HB_MAIN:up": "left",
+        "HB_MAIN:down": "right",
+        "MONO_MAIN:up": "left",
+        "MONO_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "GV",
+      "official_code": true,
+      "name": {
+        "en": "Govandi",
+        "hi": "गोवंडी",
+        "mr": "गोवंडी"
+      },
+      "lines": [
+        "HB"
+      ],
+      "km": {
+        "HB": 23.0
+      },
+      "timetable_min": {
+        "HB": 40
+      },
+      "fast_halt": {},
+      "interchange": false,
+      "hero": false,
+      "biome": "mangrove_saltpan",
+      "platform_kit": "open_short",
+      "platforms": 2,
+      "door_side": {
+        "HB_MAIN:up": "left",
+        "HB_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "MNKD",
+      "official_code": true,
+      "name": {
+        "en": "Mankhurd",
+        "hi": "मानखुर्द",
+        "mr": "मानखुर्द"
+      },
+      "lines": [
+        "HB"
+      ],
+      "km": {
+        "HB": 25.5
+      },
+      "timetable_min": {
+        "HB": 44
+      },
+      "fast_halt": {},
+      "interchange": false,
+      "hero": false,
+      "biome": "creek_bridge",
+      "platform_kit": "covered_short",
+      "platforms": 2,
+      "door_side": {
+        "HB_MAIN:up": "left",
+        "HB_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "water"
+      ],
+      "verified": false
+    },
+    {
+      "code": "VSH",
+      "official_code": true,
+      "name": {
+        "en": "Vashi",
+        "hi": "वाशी",
+        "mr": "वाशी"
+      },
+      "lines": [
+        "HB",
+        "TH"
+      ],
+      "km": {
+        "HB": 28.0,
+        "TH": 22.0
+      },
+      "timetable_min": {
+        "HB": 48,
+        "TH": 31
+      },
+      "fast_halt": {},
+      "interchange": true,
+      "hero": true,
+      "biome": "navi_mumbai",
+      "platform_kit": "covered_long",
+      "platforms": 4,
+      "door_side": {
+        "HB_MAIN:up": "left",
+        "HB_MAIN:down": "right",
+        "TH_VASHI:up": "left",
+        "TH_VASHI:down": "right"
+      },
+      "fob_layout": "fob_vsh",
+      "tags": [
+        "water"
+      ],
+      "verified": false
+    },
+    {
+      "code": "SNCR",
+      "official_code": true,
+      "name": {
+        "en": "Sanpada",
+        "hi": "सानपाड़ा",
+        "mr": "सानपाडा"
+      },
+      "lines": [
+        "HB",
+        "TH"
+      ],
+      "km": {
+        "HB": 32.4,
+        "TH": 18.9
+      },
+      "timetable_min": {
+        "HB": 52,
+        "TH": 27
+      },
+      "fast_halt": {},
+      "interchange": true,
+      "hero": false,
+      "biome": "navi_mumbai",
+      "platform_kit": "covered_short",
+      "platforms": 2,
+      "door_side": {
+        "HB_MAIN:up": "left",
+        "HB_MAIN:down": "right",
+        "TH_VASHI:up": "left",
+        "TH_VASHI:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "JNJ",
+      "official_code": true,
+      "name": {
+        "en": "Juinagar",
+        "hi": "जुईनगर",
+        "mr": "जुईनगर"
+      },
+      "lines": [
+        "HB",
+        "TH"
+      ],
+      "km": {
+        "HB": 36.9,
+        "TH": 18.9
+      },
+      "timetable_min": {
+        "HB": 55,
+        "TH": 26
+      },
+      "fast_halt": {},
+      "interchange": true,
+      "hero": false,
+      "biome": "navi_mumbai",
+      "platform_kit": "covered_short",
+      "platforms": 2,
+      "door_side": {
+        "HB_MAIN:up": "left",
+        "HB_MAIN:down": "right",
+        "TH_PANVEL:up": "left",
+        "TH_PANVEL:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "NEU",
+      "official_code": true,
+      "name": {
+        "en": "Nerul",
+        "hi": "नेरूल",
+        "mr": "नेरूळ"
+      },
+      "lines": [
+        "HB",
+        "TH",
+        "UR"
+      ],
+      "km": {
+        "HB": 41.3,
+        "TH": 21.8,
+        "UR": 0.0
+      },
+      "timetable_min": {
+        "HB": 59,
+        "TH": 30,
+        "UR": 0
+      },
+      "fast_halt": {},
+      "interchange": true,
+      "hero": false,
+      "biome": "navi_mumbai",
+      "platform_kit": "covered_long",
+      "platforms": 2,
+      "door_side": {
+        "HB_MAIN:up": "left",
+        "HB_MAIN:down": "right",
+        "TH_PANVEL:up": "left",
+        "TH_PANVEL:down": "right",
+        "UR_NERUL:up": "left",
+        "UR_NERUL:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "SWDV",
+      "official_code": true,
+      "name": {
+        "en": "Seawoods-Darave",
+        "hi": "सीवुड्स-दारावे",
+        "mr": "सीवूड्स-दारावे"
+      },
+      "lines": [
+        "HB",
+        "TH",
+        "UR"
+      ],
+      "km": {
+        "HB": 45.8,
+        "TH": 24.6,
+        "UR": 4.5
+      },
+      "timetable_min": {
+        "HB": 62,
+        "TH": 33,
+        "UR": 7
+      },
+      "fast_halt": {},
+      "interchange": true,
+      "hero": false,
+      "biome": "navi_mumbai",
+      "platform_kit": "covered_long",
+      "platforms": 2,
+      "door_side": {
+        "HB_MAIN:up": "left",
+        "HB_MAIN:down": "right",
+        "TH_PANVEL:up": "left",
+        "TH_PANVEL:down": "right",
+        "UR_NERUL:up": "left",
+        "UR_NERUL:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "CBD",
+      "official_code": true,
+      "name": {
+        "en": "Belapur CBD",
+        "hi": "बेलापुर सीबीडी",
+        "mr": "बेलापूर सीबीडी"
+      },
+      "lines": [
+        "HB",
+        "TH",
+        "UR"
+      ],
+      "km": {
+        "HB": 50.2,
+        "TH": 27.5,
+        "UR": 0.0
+      },
+      "timetable_min": {
+        "HB": 66,
+        "TH": 37,
+        "UR": 0
+      },
+      "fast_halt": {},
+      "interchange": true,
+      "hero": false,
+      "biome": "navi_mumbai",
+      "platform_kit": "covered_long",
+      "platforms": 2,
+      "door_side": {
+        "HB_MAIN:up": "left",
+        "HB_MAIN:down": "right",
+        "TH_PANVEL:up": "left",
+        "TH_PANVEL:down": "right",
+        "UR_BELAPUR:up": "left",
+        "UR_BELAPUR:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "KHAG",
+      "official_code": true,
+      "name": {
+        "en": "Kharghar",
+        "hi": "खारघर",
+        "mr": "खारघर"
+      },
+      "lines": [
+        "HB",
+        "TH"
+      ],
+      "km": {
+        "HB": 54.7,
+        "TH": 30.4
+      },
+      "timetable_min": {
+        "HB": 69,
+        "TH": 41
+      },
+      "fast_halt": {},
+      "interchange": true,
+      "hero": false,
+      "biome": "navi_mumbai",
+      "platform_kit": "covered_long",
+      "platforms": 2,
+      "door_side": {
+        "HB_MAIN:up": "left",
+        "HB_MAIN:down": "right",
+        "TH_PANVEL:up": "left",
+        "TH_PANVEL:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "MANR",
+      "official_code": true,
+      "name": {
+        "en": "Manasarovar",
+        "hi": "मानसरोवर",
+        "mr": "मानसरोवर"
+      },
+      "lines": [
+        "HB",
+        "TH"
+      ],
+      "km": {
+        "HB": 59.1,
+        "TH": 33.2
+      },
+      "timetable_min": {
+        "HB": 73,
+        "TH": 44
+      },
+      "fast_halt": {},
+      "interchange": true,
+      "hero": false,
+      "biome": "mangrove_saltpan",
+      "platform_kit": "open_long",
+      "platforms": 2,
+      "door_side": {
+        "HB_MAIN:up": "left",
+        "HB_MAIN:down": "right",
+        "TH_PANVEL:up": "left",
+        "TH_PANVEL:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "KNDS",
+      "official_code": true,
+      "name": {
+        "en": "Khandeshwar",
+        "hi": "खांदेश्वर",
+        "mr": "खांदेश्वर"
+      },
+      "lines": [
+        "HB",
+        "TH"
+      ],
+      "km": {
+        "HB": 63.6,
+        "TH": 36.1
+      },
+      "timetable_min": {
+        "HB": 76,
+        "TH": 48
+      },
+      "fast_halt": {},
+      "interchange": true,
+      "hero": false,
+      "biome": "mangrove_saltpan",
+      "platform_kit": "open_long",
+      "platforms": 2,
+      "door_side": {
+        "HB_MAIN:up": "left",
+        "HB_MAIN:down": "right",
+        "TH_PANVEL:up": "left",
+        "TH_PANVEL:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "PNVL",
+      "official_code": true,
+      "name": {
+        "en": "Panvel",
+        "hi": "पनवेल",
+        "mr": "पनवेल"
+      },
+      "lines": [
+        "HB",
+        "TH",
+        "IR"
+      ],
+      "km": {
+        "HB": 68.0,
+        "TH": 39.0,
+        "IR": 67.4
+      },
+      "timetable_min": {
+        "HB": 80,
+        "TH": 52,
+        "IR": 100
+      },
+      "fast_halt": {},
+      "interchange": true,
+      "hero": true,
+      "biome": "navi_mumbai",
+      "platform_kit": "terminus",
+      "platforms": 4,
+      "door_side": {
+        "HB_MAIN:up": "left",
+        "HB_MAIN:down": "right",
+        "TH_PANVEL:up": "left",
+        "TH_PANVEL:down": "right",
+        "IR_MAIN:up": "left",
+        "IR_MAIN:down": "right"
+      },
+      "fob_layout": "fob_pnvl",
+      "tags": [
+        "terminus"
+      ],
+      "verified": false
+    },
+    {
+      "code": "KCE",
+      "official_code": true,
+      "name": {
+        "en": "King's Circle",
+        "hi": "किंग्स सर्कल",
+        "mr": "किंग्ज सर्कल"
+      },
+      "lines": [
+        "HB"
+      ],
+      "km": {
+        "HB": 11.3
+      },
+      "timetable_min": {
+        "HB": 21
+      },
+      "fast_halt": {},
+      "interchange": false,
+      "hero": false,
+      "biome": "city_dense",
+      "platform_kit": "elevated",
+      "platforms": 2,
+      "door_side": {
+        "HB_WEST:up": "left",
+        "HB_WEST:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "AIRL",
+      "official_code": true,
+      "name": {
+        "en": "Airoli",
+        "hi": "ऐरोली",
+        "mr": "ऐरोली"
+      },
+      "lines": [
+        "TH"
+      ],
+      "km": {
+        "TH": 3.1
+      },
+      "timetable_min": {
+        "TH": 4
+      },
+      "fast_halt": {},
+      "interchange": false,
+      "hero": false,
+      "biome": "midc_industrial",
+      "platform_kit": "covered_long",
+      "platforms": 2,
+      "door_side": {
+        "TH_VASHI:up": "left",
+        "TH_VASHI:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "RABE",
+      "official_code": true,
+      "name": {
+        "en": "Rabale",
+        "hi": "रबाळे",
+        "mr": "रबाळे"
+      },
+      "lines": [
+        "TH"
+      ],
+      "km": {
+        "TH": 6.3
+      },
+      "timetable_min": {
+        "TH": 9
+      },
+      "fast_halt": {},
+      "interchange": false,
+      "hero": false,
+      "biome": "midc_industrial",
+      "platform_kit": "covered_short",
+      "platforms": 2,
+      "door_side": {
+        "TH_VASHI:up": "left",
+        "TH_VASHI:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "GNSL",
+      "official_code": true,
+      "name": {
+        "en": "Ghansoli",
+        "hi": "घनसोली",
+        "mr": "घनसोली"
+      },
+      "lines": [
+        "TH"
+      ],
+      "km": {
+        "TH": 9.4
+      },
+      "timetable_min": {
+        "TH": 13
+      },
+      "fast_halt": {},
+      "interchange": false,
+      "hero": false,
+      "biome": "midc_industrial",
+      "platform_kit": "covered_short",
+      "platforms": 2,
+      "door_side": {
+        "TH_VASHI:up": "left",
+        "TH_VASHI:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "KPHN",
+      "official_code": true,
+      "name": {
+        "en": "Kopar Khairane",
+        "hi": "कोपर खैरणे",
+        "mr": "कोपर खैरणे"
+      },
+      "lines": [
+        "TH"
+      ],
+      "km": {
+        "TH": 12.6
+      },
+      "timetable_min": {
+        "TH": 18
+      },
+      "fast_halt": {},
+      "interchange": false,
+      "hero": false,
+      "biome": "midc_industrial",
+      "platform_kit": "covered_long",
+      "platforms": 2,
+      "door_side": {
+        "TH_VASHI:up": "left",
+        "TH_VASHI:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "TUH",
+      "official_code": true,
+      "name": {
+        "en": "Turbhe",
+        "hi": "तुर्भे",
+        "mr": "तुर्भे"
+      },
+      "lines": [
+        "TH"
+      ],
+      "km": {
+        "TH": 15.7
+      },
+      "timetable_min": {
+        "TH": 22
+      },
+      "fast_halt": {},
+      "interchange": true,
+      "hero": false,
+      "biome": "midc_industrial",
+      "platform_kit": "covered_long",
+      "platforms": 2,
+      "door_side": {
+        "TH_VASHI:up": "left",
+        "TH_VASHI:down": "right",
+        "TH_PANVEL:up": "left",
+        "TH_PANVEL:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "BMDG",
+      "official_code": false,
+      "name": {
+        "en": "Bamandongari",
+        "hi": "बामनडोंगरी",
+        "mr": "बामणडोंगरी"
+      },
+      "lines": [
+        "UR"
+      ],
+      "km": {
+        "UR": 9.0
+      },
+      "timetable_min": {
+        "UR": 14
+      },
+      "fast_halt": {},
+      "interchange": true,
+      "hero": false,
+      "biome": "half_built",
+      "platform_kit": "half_built",
+      "platforms": 2,
+      "door_side": {
+        "UR_NERUL:up": "left",
+        "UR_NERUL:down": "right",
+        "UR_BELAPUR:up": "left",
+        "UR_BELAPUR:down": "right",
+        "UR_MAIN:up": "left",
+        "UR_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "under_construction"
+      ],
+      "verified": false
+    },
+    {
+      "code": "TGR",
+      "official_code": false,
+      "name": {
+        "en": "Targhar",
+        "hi": "तरघर",
+        "mr": "तरघर"
+      },
+      "lines": [
+        "UR"
+      ],
+      "km": {
+        "UR": 4.0
+      },
+      "timetable_min": {
+        "UR": 6
+      },
+      "fast_halt": {},
+      "interchange": false,
+      "hero": false,
+      "biome": "half_built",
+      "platform_kit": "half_built",
+      "platforms": 2,
+      "door_side": {
+        "UR_BELAPUR:up": "left",
+        "UR_BELAPUR:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "under_construction"
+      ],
+      "verified": false
+    },
+    {
+      "code": "KHKP",
+      "official_code": false,
+      "name": {
+        "en": "Kharkopar",
+        "hi": "खारकोपर",
+        "mr": "खारकोपर"
+      },
+      "lines": [
+        "UR"
+      ],
+      "km": {
+        "UR": 12.0
+      },
+      "timetable_min": {
+        "UR": 19
+      },
+      "fast_halt": {},
+      "interchange": false,
+      "hero": false,
+      "biome": "half_built",
+      "platform_kit": "half_built",
+      "platforms": 2,
+      "door_side": {
+        "UR_MAIN:up": "left",
+        "UR_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "under_construction"
+      ],
+      "verified": false
+    },
+    {
+      "code": "GAVN",
+      "official_code": false,
+      "name": {
+        "en": "Gavan",
+        "hi": "गवण",
+        "mr": "गव्हाण"
+      },
+      "lines": [
+        "UR"
+      ],
+      "km": {
+        "UR": 15.0
+      },
+      "timetable_min": {
+        "UR": 23
+      },
+      "fast_halt": {},
+      "interchange": false,
+      "hero": false,
+      "biome": "half_built",
+      "platform_kit": "half_built",
+      "platforms": 2,
+      "door_side": {
+        "UR_MAIN:up": "left",
+        "UR_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "under_construction"
+      ],
+      "verified": false
+    },
+    {
+      "code": "RNPD",
+      "official_code": false,
+      "name": {
+        "en": "Ranjanpada",
+        "hi": "रंजनपाड़ा",
+        "mr": "रंजनपाडा"
+      },
+      "lines": [
+        "UR"
+      ],
+      "km": {
+        "UR": 18.0
+      },
+      "timetable_min": {
+        "UR": 28
+      },
+      "fast_halt": {},
+      "interchange": false,
+      "hero": false,
+      "biome": "half_built",
+      "platform_kit": "half_built",
+      "platforms": 2,
+      "door_side": {
+        "UR_MAIN:up": "left",
+        "UR_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "under_construction"
+      ],
+      "verified": false
+    },
+    {
+      "code": "NHSV",
+      "official_code": false,
+      "name": {
+        "en": "Nhava Sheva",
+        "hi": "न्हावा शेवा",
+        "mr": "न्हावा शेवा"
+      },
+      "lines": [
+        "UR"
+      ],
+      "km": {
+        "UR": 21.0
+      },
+      "timetable_min": {
+        "UR": 33
+      },
+      "fast_halt": {},
+      "interchange": false,
+      "hero": false,
+      "biome": "half_built",
+      "platform_kit": "half_built",
+      "platforms": 2,
+      "door_side": {
+        "UR_MAIN:up": "left",
+        "UR_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "under_construction"
+      ],
+      "verified": false
+    },
+    {
+      "code": "DRNG",
+      "official_code": false,
+      "name": {
+        "en": "Dronagiri",
+        "hi": "द्रोणगिरी",
+        "mr": "द्रोणगिरी"
+      },
+      "lines": [
+        "UR"
+      ],
+      "km": {
+        "UR": 24.0
+      },
+      "timetable_min": {
+        "UR": 37
+      },
+      "fast_halt": {},
+      "interchange": false,
+      "hero": false,
+      "biome": "half_built",
+      "platform_kit": "half_built",
+      "platforms": 2,
+      "door_side": {
+        "UR_MAIN:up": "left",
+        "UR_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "under_construction"
+      ],
+      "verified": false
+    },
+    {
+      "code": "URAN",
+      "official_code": false,
+      "name": {
+        "en": "Uran",
+        "hi": "उरण",
+        "mr": "उरण"
+      },
+      "lines": [
+        "UR"
+      ],
+      "km": {
+        "UR": 27.0
+      },
+      "timetable_min": {
+        "UR": 42
+      },
+      "fast_halt": {},
+      "interchange": false,
+      "hero": false,
+      "biome": "half_built",
+      "platform_kit": "terminus",
+      "platforms": 2,
+      "door_side": {
+        "UR_MAIN:up": "left",
+        "UR_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "under_construction",
+        "terminus"
+      ],
+      "verified": false
+    },
+    {
+      "code": "JCNR",
+      "official_code": false,
+      "name": {
+        "en": "Juchandra",
+        "hi": "जूचंद्रा",
+        "mr": "जुचंद्र"
+      },
+      "lines": [
+        "IR"
+      ],
+      "km": {
+        "IR": 5.6
+      },
+      "timetable_min": {
+        "IR": 8
+      },
+      "fast_halt": {},
+      "interchange": false,
+      "hero": false,
+      "biome": "freight_corridor",
+      "platform_kit": "open_short",
+      "platforms": 2,
+      "door_side": {
+        "IR_MAIN:up": "left",
+        "IR_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "freight"
+      ],
+      "verified": false
+    },
+    {
+      "code": "KMNR",
+      "official_code": false,
+      "name": {
+        "en": "Kaman Road",
+        "hi": "कामन रोड",
+        "mr": "कामन रोड"
+      },
+      "lines": [
+        "IR"
+      ],
+      "km": {
+        "IR": 11.2
+      },
+      "timetable_min": {
+        "IR": 17
+      },
+      "fast_halt": {},
+      "interchange": false,
+      "hero": false,
+      "biome": "freight_corridor",
+      "platform_kit": "open_short",
+      "platforms": 2,
+      "door_side": {
+        "IR_MAIN:up": "left",
+        "IR_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "freight"
+      ],
+      "verified": false
+    },
+    {
+      "code": "KHBV",
+      "official_code": false,
+      "name": {
+        "en": "Kharbao",
+        "hi": "खारबाव",
+        "mr": "खारबाव"
+      },
+      "lines": [
+        "IR"
+      ],
+      "km": {
+        "IR": 16.9
+      },
+      "timetable_min": {
+        "IR": 25
+      },
+      "fast_halt": {},
+      "interchange": false,
+      "hero": false,
+      "biome": "freight_corridor",
+      "platform_kit": "open_short",
+      "platforms": 2,
+      "door_side": {
+        "IR_MAIN:up": "left",
+        "IR_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "freight"
+      ],
+      "verified": false
+    },
+    {
+      "code": "BIRD",
+      "official_code": true,
+      "name": {
+        "en": "Bhiwandi Road",
+        "hi": "भिवंडी रोड",
+        "mr": "भिवंडी रोड"
+      },
+      "lines": [
+        "IR"
+      ],
+      "km": {
+        "IR": 22.5
+      },
+      "timetable_min": {
+        "IR": 33
+      },
+      "fast_halt": {},
+      "interchange": false,
+      "hero": false,
+      "biome": "freight_corridor",
+      "platform_kit": "covered_short",
+      "platforms": 2,
+      "door_side": {
+        "IR_MAIN:up": "left",
+        "IR_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "freight"
+      ],
+      "verified": false
+    },
+    {
+      "code": "DTVL",
+      "official_code": false,
+      "name": {
+        "en": "Dativali",
+        "hi": "दातीवली",
+        "mr": "दातिवली"
+      },
+      "lines": [
+        "IR"
+      ],
+      "km": {
+        "IR": 39.3
+      },
+      "timetable_min": {
+        "IR": 58
+      },
+      "fast_halt": {},
+      "interchange": false,
+      "hero": false,
+      "biome": "freight_corridor",
+      "platform_kit": "open_short",
+      "platforms": 2,
+      "door_side": {
+        "IR_MAIN:up": "left",
+        "IR_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "freight"
+      ],
+      "verified": false
+    },
+    {
+      "code": "NIIJ",
+      "official_code": false,
+      "name": {
+        "en": "Nilaje",
+        "hi": "निलजे",
+        "mr": "निळजे"
+      },
+      "lines": [
+        "IR"
+      ],
+      "km": {
+        "IR": 45.0
+      },
+      "timetable_min": {
+        "IR": 67
+      },
+      "fast_halt": {},
+      "interchange": false,
+      "hero": false,
+      "biome": "freight_corridor",
+      "platform_kit": "open_short",
+      "platforms": 2,
+      "door_side": {
+        "IR_MAIN:up": "left",
+        "IR_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "freight"
+      ],
+      "verified": false
+    },
+    {
+      "code": "TPND",
+      "official_code": true,
+      "name": {
+        "en": "Taloja Panchnand",
+        "hi": "तळोजा पांचनंद",
+        "mr": "तळोजा पांचनंद"
+      },
+      "lines": [
+        "IR"
+      ],
+      "km": {
+        "IR": 50.6
+      },
+      "timetable_min": {
+        "IR": 75
+      },
+      "fast_halt": {},
+      "interchange": false,
+      "hero": false,
+      "biome": "freight_corridor",
+      "platform_kit": "open_short",
+      "platforms": 2,
+      "door_side": {
+        "IR_MAIN:up": "left",
+        "IR_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "freight"
+      ],
+      "verified": false
+    },
+    {
+      "code": "NVRD",
+      "official_code": false,
+      "name": {
+        "en": "Navade Road",
+        "hi": "नावडे रोड",
+        "mr": "नावडे रोड"
+      },
+      "lines": [
+        "IR"
+      ],
+      "km": {
+        "IR": 56.2
+      },
+      "timetable_min": {
+        "IR": 83
+      },
+      "fast_halt": {},
+      "interchange": false,
+      "hero": false,
+      "biome": "freight_corridor",
+      "platform_kit": "open_short",
+      "platforms": 2,
+      "door_side": {
+        "IR_MAIN:up": "left",
+        "IR_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "freight"
+      ],
+      "verified": false
+    },
+    {
+      "code": "KLMC",
+      "official_code": false,
+      "name": {
+        "en": "Kalamboli",
+        "hi": "कळंबोली",
+        "mr": "कळंबोली"
+      },
+      "lines": [
+        "IR"
+      ],
+      "km": {
+        "IR": 61.8
+      },
+      "timetable_min": {
+        "IR": 92
+      },
+      "fast_halt": {},
+      "interchange": false,
+      "hero": false,
+      "biome": "freight_corridor",
+      "platform_kit": "open_short",
+      "platforms": 2,
+      "door_side": {
+        "IR_MAIN:up": "left",
+        "IR_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "freight"
+      ],
+      "verified": false
+    },
+    {
+      "code": "SMNE",
+      "official_code": true,
+      "name": {
+        "en": "Somatne",
+        "hi": "सोमाटणे",
+        "mr": "सोमाटणे"
+      },
+      "lines": [
+        "IR"
+      ],
+      "km": {
+        "IR": 73.0
+      },
+      "timetable_min": {
+        "IR": 108
+      },
+      "fast_halt": {},
+      "interchange": false,
+      "hero": false,
+      "biome": "freight_corridor",
+      "platform_kit": "open_short",
+      "platforms": 2,
+      "door_side": {
+        "IR_MAIN:up": "left",
+        "IR_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "freight"
+      ],
+      "verified": false
+    },
+    {
+      "code": "RSYI",
+      "official_code": true,
+      "name": {
+        "en": "Rasayani",
+        "hi": "रसायनी",
+        "mr": "रसायनी"
+      },
+      "lines": [
+        "IR"
+      ],
+      "km": {
+        "IR": 78.7
+      },
+      "timetable_min": {
+        "IR": 117
+      },
+      "fast_halt": {},
+      "interchange": false,
+      "hero": false,
+      "biome": "freight_corridor",
+      "platform_kit": "open_short",
+      "platforms": 2,
+      "door_side": {
+        "IR_MAIN:up": "left",
+        "IR_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "freight"
+      ],
+      "verified": false
+    },
+    {
+      "code": "APTA",
+      "official_code": true,
+      "name": {
+        "en": "Apta",
+        "hi": "आपटा",
+        "mr": "आपटा"
+      },
+      "lines": [
+        "IR"
+      ],
+      "km": {
+        "IR": 84.3
+      },
+      "timetable_min": {
+        "IR": 125
+      },
+      "fast_halt": {},
+      "interchange": false,
+      "hero": false,
+      "biome": "freight_corridor",
+      "platform_kit": "open_short",
+      "platforms": 2,
+      "door_side": {
+        "IR_MAIN:up": "left",
+        "IR_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "freight"
+      ],
+      "verified": false
+    },
+    {
+      "code": "JITE",
+      "official_code": true,
+      "name": {
+        "en": "Jite",
+        "hi": "जिते",
+        "mr": "जिते"
+      },
+      "lines": [
+        "IR"
+      ],
+      "km": {
+        "IR": 89.9
+      },
+      "timetable_min": {
+        "IR": 133
+      },
+      "fast_halt": {},
+      "interchange": false,
+      "hero": false,
+      "biome": "freight_corridor",
+      "platform_kit": "open_short",
+      "platforms": 2,
+      "door_side": {
+        "IR_MAIN:up": "left",
+        "IR_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "freight"
+      ],
+      "verified": false
+    },
+    {
+      "code": "HMRR",
+      "official_code": true,
+      "name": {
+        "en": "Hamrapur",
+        "hi": "हमरापुर",
+        "mr": "हमरापूर"
+      },
+      "lines": [
+        "IR"
+      ],
+      "km": {
+        "IR": 95.5
+      },
+      "timetable_min": {
+        "IR": 142
+      },
+      "fast_halt": {},
+      "interchange": false,
+      "hero": false,
+      "biome": "freight_corridor",
+      "platform_kit": "open_short",
+      "platforms": 2,
+      "door_side": {
+        "IR_MAIN:up": "left",
+        "IR_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "freight"
+      ],
+      "verified": false
+    },
+    {
+      "code": "PEN",
+      "official_code": true,
+      "name": {
+        "en": "Pen",
+        "hi": "पेण",
+        "mr": "पेण"
+      },
+      "lines": [
+        "IR"
+      ],
+      "km": {
+        "IR": 101.1
+      },
+      "timetable_min": {
+        "IR": 150
+      },
+      "fast_halt": {},
+      "interchange": false,
+      "hero": false,
+      "biome": "freight_corridor",
+      "platform_kit": "covered_short",
+      "platforms": 2,
+      "door_side": {
+        "IR_MAIN:up": "left",
+        "IR_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "freight"
+      ],
+      "verified": false
+    },
+    {
+      "code": "KASU",
+      "official_code": true,
+      "name": {
+        "en": "Kasu",
+        "hi": "कासू",
+        "mr": "कासू"
+      },
+      "lines": [
+        "IR"
+      ],
+      "km": {
+        "IR": 106.8
+      },
+      "timetable_min": {
+        "IR": 158
+      },
+      "fast_halt": {},
+      "interchange": false,
+      "hero": false,
+      "biome": "freight_corridor",
+      "platform_kit": "open_short",
+      "platforms": 2,
+      "door_side": {
+        "IR_MAIN:up": "left",
+        "IR_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "freight"
+      ],
+      "verified": false
+    },
+    {
+      "code": "NGTN",
+      "official_code": true,
+      "name": {
+        "en": "Nagothane",
+        "hi": "नागोठणे",
+        "mr": "नागोठणे"
+      },
+      "lines": [
+        "IR"
+      ],
+      "km": {
+        "IR": 112.4
+      },
+      "timetable_min": {
+        "IR": 167
+      },
+      "fast_halt": {},
+      "interchange": false,
+      "hero": false,
+      "biome": "freight_corridor",
+      "platform_kit": "open_short",
+      "platforms": 2,
+      "door_side": {
+        "IR_MAIN:up": "left",
+        "IR_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "freight"
+      ],
+      "verified": false
+    },
+    {
+      "code": "ROHA",
+      "official_code": true,
+      "name": {
+        "en": "Roha",
+        "hi": "रोहा",
+        "mr": "रोहा"
+      },
+      "lines": [
+        "IR"
+      ],
+      "km": {
+        "IR": 118.0
+      },
+      "timetable_min": {
+        "IR": 175
+      },
+      "fast_halt": {},
+      "interchange": false,
+      "hero": false,
+      "biome": "freight_corridor",
+      "platform_kit": "terminus",
+      "platforms": 2,
+      "door_side": {
+        "IR_MAIN:up": "left",
+        "IR_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "freight",
+        "terminus"
+      ],
+      "verified": false
+    },
+    {
+      "code": "VERS",
+      "official_code": false,
+      "name": {
+        "en": "Versova",
+        "hi": "वर्सोवा",
+        "mr": "वर्सोवा"
+      },
+      "lines": [
+        "M1"
+      ],
+      "km": {
+        "M1": 0.0
+      },
+      "timetable_min": {
+        "M1": 0
+      },
+      "fast_halt": {},
+      "interchange": false,
+      "hero": false,
+      "biome": "metro_elevated",
+      "platform_kit": "elevated",
+      "platforms": 2,
+      "door_side": {
+        "M1_MAIN:up": "left",
+        "M1_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "DNN",
+      "official_code": false,
+      "name": {
+        "en": "D N Nagar",
+        "hi": "डी एन नगर",
+        "mr": "डी एन नगर"
+      },
+      "lines": [
+        "M1"
+      ],
+      "km": {
+        "M1": 1.0
+      },
+      "timetable_min": {
+        "M1": 2
+      },
+      "fast_halt": {},
+      "interchange": false,
+      "hero": false,
+      "biome": "metro_elevated",
+      "platform_kit": "elevated",
+      "platforms": 2,
+      "door_side": {
+        "M1_MAIN:up": "left",
+        "M1_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "AZN",
+      "official_code": false,
+      "name": {
+        "en": "Azad Nagar",
+        "hi": "आज़ाद नगर",
+        "mr": "आझाद नगर"
+      },
+      "lines": [
+        "M1"
+      ],
+      "km": {
+        "M1": 2.1
+      },
+      "timetable_min": {
+        "M1": 4
+      },
+      "fast_halt": {},
+      "interchange": false,
+      "hero": false,
+      "biome": "metro_elevated",
+      "platform_kit": "elevated",
+      "platforms": 2,
+      "door_side": {
+        "M1_MAIN:up": "left",
+        "M1_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "WEH",
+      "official_code": false,
+      "name": {
+        "en": "Western Express Hwy",
+        "hi": "वेस्टर्न एक्सप्रेस हाईवे",
+        "mr": "वेस्टर्न एक्सप्रेस हायवे"
+      },
+      "lines": [
+        "M1"
+      ],
+      "km": {
+        "M1": 4.1
+      },
+      "timetable_min": {
+        "M1": 8
+      },
+      "fast_halt": {},
+      "interchange": false,
+      "hero": false,
+      "biome": "metro_elevated",
+      "platform_kit": "elevated",
+      "platforms": 2,
+      "door_side": {
+        "M1_MAIN:up": "left",
+        "M1_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "CHKL",
+      "official_code": false,
+      "name": {
+        "en": "Chakala",
+        "hi": "चकाला",
+        "mr": "चकाला"
+      },
+      "lines": [
+        "M1"
+      ],
+      "km": {
+        "M1": 5.2
+      },
+      "timetable_min": {
+        "M1": 10
+      },
+      "fast_halt": {},
+      "interchange": false,
+      "hero": false,
+      "biome": "metro_elevated",
+      "platform_kit": "elevated",
+      "platforms": 2,
+      "door_side": {
+        "M1_MAIN:up": "left",
+        "M1_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "APRD",
+      "official_code": false,
+      "name": {
+        "en": "Airport Road",
+        "hi": "एयरपोर्ट रोड",
+        "mr": "एअरपोर्ट रोड"
+      },
+      "lines": [
+        "M1"
+      ],
+      "km": {
+        "M1": 6.2
+      },
+      "timetable_min": {
+        "M1": 11
+      },
+      "fast_halt": {},
+      "interchange": false,
+      "hero": false,
+      "biome": "metro_elevated",
+      "platform_kit": "elevated",
+      "platforms": 2,
+      "door_side": {
+        "M1_MAIN:up": "left",
+        "M1_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "MRLN",
+      "official_code": false,
+      "name": {
+        "en": "Marol Naka",
+        "hi": "मरोळ नाका",
+        "mr": "मरोळ नाका"
+      },
+      "lines": [
+        "M1"
+      ],
+      "km": {
+        "M1": 7.3
+      },
+      "timetable_min": {
+        "M1": 13
+      },
+      "fast_halt": {},
+      "interchange": false,
+      "hero": false,
+      "biome": "metro_elevated",
+      "platform_kit": "elevated",
+      "platforms": 2,
+      "door_side": {
+        "M1_MAIN:up": "left",
+        "M1_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "SKNK",
+      "official_code": false,
+      "name": {
+        "en": "Saki Naka",
+        "hi": "साकी नाका",
+        "mr": "साकी नाका"
+      },
+      "lines": [
+        "M1"
+      ],
+      "km": {
+        "M1": 8.3
+      },
+      "timetable_min": {
+        "M1": 15
+      },
+      "fast_halt": {},
+      "interchange": false,
+      "hero": false,
+      "biome": "metro_elevated",
+      "platform_kit": "elevated",
+      "platforms": 2,
+      "door_side": {
+        "M1_MAIN:up": "left",
+        "M1_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "ASLP",
+      "official_code": false,
+      "name": {
+        "en": "Asalpha",
+        "hi": "असल्फा",
+        "mr": "असल्फा"
+      },
+      "lines": [
+        "M1"
+      ],
+      "km": {
+        "M1": 9.3
+      },
+      "timetable_min": {
+        "M1": 17
+      },
+      "fast_halt": {},
+      "interchange": false,
+      "hero": false,
+      "biome": "metro_elevated",
+      "platform_kit": "elevated",
+      "platforms": 2,
+      "door_side": {
+        "M1_MAIN:up": "left",
+        "M1_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "JGNT",
+      "official_code": false,
+      "name": {
+        "en": "Jagruti Nagar",
+        "hi": "जागृति नगर",
+        "mr": "जागृती नगर"
+      },
+      "lines": [
+        "M1"
+      ],
+      "km": {
+        "M1": 10.4
+      },
+      "timetable_min": {
+        "M1": 19
+      },
+      "fast_halt": {},
+      "interchange": false,
+      "hero": false,
+      "biome": "metro_elevated",
+      "platform_kit": "elevated",
+      "platforms": 2,
+      "door_side": {
+        "M1_MAIN:up": "left",
+        "M1_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "VNPM",
+      "official_code": false,
+      "name": {
+        "en": "VNP Marg",
+        "hi": "वीएनपी मार्ग",
+        "mr": "व्हीएनपी मार्ग"
+      },
+      "lines": [
+        "MONO"
+      ],
+      "km": {
+        "MONO": 1.2
+      },
+      "timetable_min": {
+        "MONO": 3
+      },
+      "fast_halt": {},
+      "interchange": false,
+      "hero": false,
+      "biome": "mono_elevated",
+      "platform_kit": "elevated",
+      "platforms": 2,
+      "door_side": {
+        "MONO_MAIN:up": "left",
+        "MONO_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "FZTS",
+      "official_code": false,
+      "name": {
+        "en": "Fertilizer Township",
+        "hi": "फर्टिलाइज़र टाउनशिप",
+        "mr": "फर्टिलायझर टाउनशिप"
+      },
+      "lines": [
+        "MONO"
+      ],
+      "km": {
+        "MONO": 2.4
+      },
+      "timetable_min": {
+        "MONO": 5
+      },
+      "fast_halt": {},
+      "interchange": false,
+      "hero": false,
+      "biome": "mono_elevated",
+      "platform_kit": "elevated",
+      "platforms": 2,
+      "door_side": {
+        "MONO_MAIN:up": "left",
+        "MONO_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "BPCL",
+      "official_code": false,
+      "name": {
+        "en": "Bharat Petroleum",
+        "hi": "भारत पेट्रोलियम",
+        "mr": "भारत पेट्रोलियम"
+      },
+      "lines": [
+        "MONO"
+      ],
+      "km": {
+        "MONO": 3.7
+      },
+      "timetable_min": {
+        "MONO": 8
+      },
+      "fast_halt": {},
+      "interchange": false,
+      "hero": false,
+      "biome": "mono_elevated",
+      "platform_kit": "elevated",
+      "platforms": 2,
+      "door_side": {
+        "MONO_MAIN:up": "left",
+        "MONO_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "MSCL",
+      "official_code": false,
+      "name": {
+        "en": "Mysore Colony",
+        "hi": "मैसूर कॉलोनी",
+        "mr": "म्हैसूर कॉलनी"
+      },
+      "lines": [
+        "MONO"
+      ],
+      "km": {
+        "MONO": 4.9
+      },
+      "timetable_min": {
+        "MONO": 10
+      },
+      "fast_halt": {},
+      "interchange": false,
+      "hero": false,
+      "biome": "mono_elevated",
+      "platform_kit": "elevated",
+      "platforms": 2,
+      "door_side": {
+        "MONO_MAIN:up": "left",
+        "MONO_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "BHPK",
+      "official_code": false,
+      "name": {
+        "en": "Bhakti Park",
+        "hi": "भक्ति पार्क",
+        "mr": "भक्ती पार्क"
+      },
+      "lines": [
+        "MONO"
+      ],
+      "km": {
+        "MONO": 6.1
+      },
+      "timetable_min": {
+        "MONO": 13
+      },
+      "fast_halt": {},
+      "interchange": false,
+      "hero": false,
+      "biome": "mono_elevated",
+      "platform_kit": "elevated",
+      "platforms": 2,
+      "door_side": {
+        "MONO_MAIN:up": "left",
+        "MONO_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "WDPT",
+      "official_code": false,
+      "name": {
+        "en": "Wadala Depot",
+        "hi": "वडाला डिपो",
+        "mr": "वडाळा डेपो"
+      },
+      "lines": [
+        "MONO"
+      ],
+      "km": {
+        "MONO": 7.3
+      },
+      "timetable_min": {
+        "MONO": 16
+      },
+      "fast_halt": {},
+      "interchange": false,
+      "hero": false,
+      "biome": "mono_elevated",
+      "platform_kit": "elevated",
+      "platforms": 2,
+      "door_side": {
+        "MONO_MAIN:up": "left",
+        "MONO_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "ANTH",
+      "official_code": false,
+      "name": {
+        "en": "Antop Hill",
+        "hi": "एंटॉप हिल",
+        "mr": "अँटॉप हिल"
+      },
+      "lines": [
+        "MONO"
+      ],
+      "km": {
+        "MONO": 9.8
+      },
+      "timetable_min": {
+        "MONO": 21
+      },
+      "fast_halt": {},
+      "interchange": false,
+      "hero": false,
+      "biome": "mono_elevated",
+      "platform_kit": "elevated",
+      "platforms": 2,
+      "door_side": {
+        "MONO_MAIN:up": "left",
+        "MONO_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "AANG",
+      "official_code": false,
+      "name": {
+        "en": "Acharya Atre Nagar",
+        "hi": "आचार्य अत्रे नगर",
+        "mr": "आचार्य अत्रे नगर"
+      },
+      "lines": [
+        "MONO"
+      ],
+      "km": {
+        "MONO": 11.0
+      },
+      "timetable_min": {
+        "MONO": 24
+      },
+      "fast_halt": {},
+      "interchange": false,
+      "hero": false,
+      "biome": "mono_elevated",
+      "platform_kit": "elevated",
+      "platforms": 2,
+      "door_side": {
+        "MONO_MAIN:up": "left",
+        "MONO_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "WDBR",
+      "official_code": false,
+      "name": {
+        "en": "Wadala Bridge",
+        "hi": "वडाला ब्रिज",
+        "mr": "वडाळा ब्रिज"
+      },
+      "lines": [
+        "MONO"
+      ],
+      "km": {
+        "MONO": 12.2
+      },
+      "timetable_min": {
+        "MONO": 26
+      },
+      "fast_halt": {},
+      "interchange": false,
+      "hero": false,
+      "biome": "mono_elevated",
+      "platform_kit": "elevated",
+      "platforms": 2,
+      "door_side": {
+        "MONO_MAIN:up": "left",
+        "MONO_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "DDRE",
+      "official_code": false,
+      "name": {
+        "en": "Dadar East",
+        "hi": "दादर पूर्व",
+        "mr": "दादर पूर्व"
+      },
+      "lines": [
+        "MONO"
+      ],
+      "km": {
+        "MONO": 13.4
+      },
+      "timetable_min": {
+        "MONO": 29
+      },
+      "fast_halt": {},
+      "interchange": false,
+      "hero": false,
+      "biome": "mono_elevated",
+      "platform_kit": "elevated",
+      "platforms": 2,
+      "door_side": {
+        "MONO_MAIN:up": "left",
+        "MONO_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "NIGM",
+      "official_code": false,
+      "name": {
+        "en": "Naigaon Mono",
+        "hi": "नायगांव मोनो",
+        "mr": "नायगाव मोनो"
+      },
+      "lines": [
+        "MONO"
+      ],
+      "km": {
+        "MONO": 14.6
+      },
+      "timetable_min": {
+        "MONO": 32
+      },
+      "fast_halt": {},
+      "interchange": false,
+      "hero": false,
+      "biome": "mono_elevated",
+      "platform_kit": "elevated",
+      "platforms": 2,
+      "door_side": {
+        "MONO_MAIN:up": "left",
+        "MONO_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "AMBN",
+      "official_code": false,
+      "name": {
+        "en": "Ambedkar Nagar",
+        "hi": "अंबेडकर नगर",
+        "mr": "आंबेडकर नगर"
+      },
+      "lines": [
+        "MONO"
+      ],
+      "km": {
+        "MONO": 15.8
+      },
+      "timetable_min": {
+        "MONO": 34
+      },
+      "fast_halt": {},
+      "interchange": false,
+      "hero": false,
+      "biome": "mono_elevated",
+      "platform_kit": "elevated",
+      "platforms": 2,
+      "door_side": {
+        "MONO_MAIN:up": "left",
+        "MONO_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "MINT",
+      "official_code": false,
+      "name": {
+        "en": "Mint Colony",
+        "hi": "मिंट कॉलोनी",
+        "mr": "मिंट कॉलनी"
+      },
+      "lines": [
+        "MONO"
+      ],
+      "km": {
+        "MONO": 17.1
+      },
+      "timetable_min": {
+        "MONO": 37
+      },
+      "fast_halt": {},
+      "interchange": false,
+      "hero": false,
+      "biome": "mono_elevated",
+      "platform_kit": "elevated",
+      "platforms": 2,
+      "door_side": {
+        "MONO_MAIN:up": "left",
+        "MONO_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "SGMC",
+      "official_code": false,
+      "name": {
+        "en": "Sant Gadge Maharaj Chowk",
+        "hi": "संत गाडगे महाराज चौक",
+        "mr": "संत गाडगे महाराज चौक"
+      },
+      "lines": [
+        "MONO"
+      ],
+      "km": {
+        "MONO": 19.5
+      },
+      "timetable_min": {
+        "MONO": 42
+      },
+      "fast_halt": {},
+      "interchange": false,
+      "hero": false,
+      "biome": "mono_elevated",
+      "platform_kit": "elevated",
+      "platforms": 2,
+      "door_side": {
+        "MONO_MAIN:up": "left",
+        "MONO_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [],
+      "verified": false
+    },
+    {
+      "code": "JMPT",
+      "official_code": false,
+      "name": {
+        "en": "Jummapatti",
+        "hi": "जुम्मापट्टी",
+        "mr": "जुम्मापट्टी"
+      },
+      "lines": [
+        "MTH"
+      ],
+      "km": {
+        "MTH": 5.0
+      },
+      "timetable_min": {
+        "MTH": 28
+      },
+      "fast_halt": {},
+      "interchange": false,
+      "hero": false,
+      "biome": "ghats_forest",
+      "platform_kit": "open_short",
+      "platforms": 2,
+      "door_side": {
+        "MTH_MAIN:up": "left",
+        "MTH_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "secret"
+      ],
+      "verified": false
+    },
+    {
+      "code": "WTPT",
+      "official_code": false,
+      "name": {
+        "en": "Waterpipe",
+        "hi": "वॉटरपाइप",
+        "mr": "वॉटरपाईप"
+      },
+      "lines": [
+        "MTH"
+      ],
+      "km": {
+        "MTH": 10.0
+      },
+      "timetable_min": {
+        "MTH": 55
+      },
+      "fast_halt": {},
+      "interchange": false,
+      "hero": false,
+      "biome": "ghats_forest",
+      "platform_kit": "open_short",
+      "platforms": 2,
+      "door_side": {
+        "MTH_MAIN:up": "left",
+        "MTH_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "secret"
+      ],
+      "verified": false
+    },
+    {
+      "code": "AMLG",
+      "official_code": false,
+      "name": {
+        "en": "Aman Lodge",
+        "hi": "अमन लॉज",
+        "mr": "अमन लॉज"
+      },
+      "lines": [
+        "MTH"
+      ],
+      "km": {
+        "MTH": 15.0
+      },
+      "timetable_min": {
+        "MTH": 82
+      },
+      "fast_halt": {},
+      "interchange": false,
+      "hero": false,
+      "biome": "ghats_forest",
+      "platform_kit": "open_short",
+      "platforms": 2,
+      "door_side": {
+        "MTH_MAIN:up": "left",
+        "MTH_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "secret"
+      ],
+      "verified": false
+    },
+    {
+      "code": "MTHN",
+      "official_code": false,
+      "name": {
+        "en": "Matheran",
+        "hi": "माथेरान",
+        "mr": "माथेरान"
+      },
+      "lines": [
+        "MTH"
+      ],
+      "km": {
+        "MTH": 20.0
+      },
+      "timetable_min": {
+        "MTH": 110
+      },
+      "fast_halt": {},
+      "interchange": false,
+      "hero": false,
+      "biome": "ghats_forest",
+      "platform_kit": "terminus",
+      "platforms": 2,
+      "door_side": {
+        "MTH_MAIN:up": "left",
+        "MTH_MAIN:down": "right"
+      },
+      "fob_layout": null,
+      "tags": [
+        "secret",
+        "terminus"
+      ],
+      "verified": false
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+# Godot 4
+.godot/
+*.translation
+export/
+build/
+*.tmp
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/settings.json
+# Python
+__pycache__/
+*.pyc
+# Secrets
+.env
+*.keystore
+butler_credentials

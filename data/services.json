@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "services": [
+    {
+      "id": "WR_SLOW",
+      "line": "WR",
+      "mode": "slow",
+      "branches": [
+        "WR_MAIN"
+      ],
+      "stops": "all"
+    },
+    {
+      "id": "WR_FAST",
+      "line": "WR",
+      "mode": "fast",
+      "branches": [
+        "WR_MAIN"
+      ],
+      "stops": "fast_halt"
+    },
+    {
+      "id": "CR_MAIN_SLOW",
+      "line": "CR",
+      "mode": "slow",
+      "branches": [
+        "CR_MAIN"
+      ],
+      "stops": "all"
+    },
+    {
+      "id": "CR_MAIN_FAST",
+      "line": "CR",
+      "mode": "fast",
+      "branches": [
+        "CR_MAIN"
+      ],
+      "stops": "fast_halt"
+    },
+    {
+      "id": "CR_KASARA_SLOW",
+      "line": "CR",
+      "mode": "slow",
+      "branches": [
+        "CR_MAIN",
+        "CR_KASARA"
+      ],
+      "stops": "all"
+    },
+    {
+      "id": "CR_KHOPOLI_SLOW",
+      "line": "CR",
+      "mode": "slow",
+      "branches": [
+        "CR_MAIN",
+        "CR_KHOPOLI"
+      ],
+      "stops": "all"
+    },
+    {
+      "id": "HB_MAIN",
+      "line": "HB",
+      "mode": "slow",
+      "branches": [
+        "HB_MAIN"
+      ],
+      "stops": "all"
+    },
+    {
+      "id": "HB_WEST",
+      "line": "HB",
+      "mode": "slow",
+      "branches": [
+        "HB_WEST"
+      ],
+      "stops": "all"
+    },
+    {
+      "id": "TH_VASHI",
+      "line": "TH",
+      "mode": "slow",
+      "branches": [
+        "TH_VASHI"
+      ],
+      "stops": "all"
+    },
+    {
+      "id": "TH_PANVEL",
+      "line": "TH",
+      "mode": "slow",
+      "branches": [
+        "TH_VASHI",
+        "TH_PANVEL"
+      ],
+      "stops": "all"
+    },
+    {
+      "id": "UR_NERUL",
+      "line": "UR",
+      "mode": "slow",
+      "branches": [
+        "UR_NERUL",
+        "UR_MAIN"
+      ],
+      "stops": "all"
+    },
+    {
+      "id": "UR_BELAPUR",
+      "line": "UR",
+      "mode": "slow",
+      "branches": [
+        "UR_BELAPUR",
+        "UR_MAIN"
+      ],
+      "stops": "all"
+    },
+    {
+      "id": "IR_CORRIDOR",
+      "line": "IR",
+      "mode": "slow",
+      "branches": [
+        "IR_MAIN"
+      ],
+      "stops": "all"
+    },
+    {
+      "id": "M1_SLOW",
+      "line": "M1",
+      "mode": "slow",
+      "branches": [
+        "M1_MAIN"
+      ],
+      "stops": "all"
+    },
+    {
+      "id": "MONO_SLOW",
+      "line": "MONO",
+      "mode": "slow",
+      "branches": [
+        "MONO_MAIN"
+      ],
+      "stops": "all"
+    },
+    {
+      "id": "MTH_TOY",
+      "line": "MTH",
+      "mode": "slow",
+      "branches": [
+        "MTH_MAIN"
+      ],
+      "stops": "all"
+    }
+  ],
+  "transfer_penalty_min": 8,
+  "same_station_transfer_min": 4
+}

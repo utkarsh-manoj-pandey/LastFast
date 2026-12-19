@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "rules": [
+    {
+      "id": "rule_no_window_after_water",
+      "text_key": "RULE_NO_WINDOW_AFTER_WATER",
+      "can_be_false": true,
+      "min_rating": 0,
+      "lines": ["*"],
+      "watches": "player_sat_window_seat",
+      "condition": "segment_crossed_water",
+      "on_break": { "dhadkan": 20, "spawn_anomaly_tag": "water" }
+    },
+    {
+      "id": "rule_fan_reverse",
+      "text_key": "RULE_FAN_REVERSE",
+      "can_be_false": false,
+      "min_rating": 0,
+      "lines": ["*"],
+      "watches": "player_stayed_coach",
+      "condition": "anomaly_active_fan_reverse",
+      "on_break": { "dhadkan": 18, "spawn_anomaly_tag": "coach" }
+    },
+    {
+      "id": "rule_no_door_wrong_station",
+      "text_key": "RULE_NO_DOOR_WRONG_STATION",
+      "can_be_false": false,
+      "min_rating": 0,
+      "lines": ["*"],
+      "watches": "player_at_open_door",
+      "condition": "announcement_corrupted",
+      "on_break": { "dhadkan": 22, "spawn_anomaly_tag": "door" }
+    },
+    {
+      "id": "rule_tc_no_face",
+      "text_key": "RULE_TC_NO_FACE",
+      "can_be_false": false,
+      "min_rating": 0,
+      "lines": ["*"],
+      "watches": "player_showed_ticket",
+      "condition": "tc_has_no_face",
+      "on_break": { "dhadkan": 28, "spawn_anomaly_tag": "entity" }
+    },
+    {
+      "id": "rule_no_last_alight",
+      "text_key": "RULE_NO_LAST_ALIGHT",
+      "can_be_false": true,
+      "min_rating": 1,
+      "lines": ["*"],
+      "watches": "player_alighted_last",
+      "condition": "halt_active",
+      "on_break": { "dhadkan": 16, "spawn_anomaly_tag": "platform" }
+    },
+    {
+      "id": "rule_count_two_horns",
+      "text_key": "RULE_COUNT_TWO_HORNS",
+      "can_be_false": false,
+      "min_rating": 0,
+      "lines": ["*"],
+      "watches": "player_looked_around_fast",
+      "condition": "double_horn_heard",
+      "on_break": { "dhadkan": 20, "spawn_anomaly_tag": "subtle" }
+    },
+    {
+      "id": "rule_stay_standing_sleepy",
+      "text_key": "RULE_STAY_STANDING_SLEEPY",
+      "can_be_false": false,
+      "min_rating": 0,
+      "lines": ["*"],
+      "watches": "player_sat_when_sleepy",
+      "condition": "neend_above_60",
+      "on_break": { "dhadkan": 10, "spawn_anomaly_tag": "sleep" }
+    },
+    {
+      "id": "rule_ladies_coach_false",
+      "text_key": "RULE_LADIES_COACH_FALSE",
+      "can_be_false": true,
+      "min_rating": 0,
+      "lines": ["*"],
+      "watches": "player_entered_ladies_zone",
+      "condition": "after_0200",
+      "on_break": { "dhadkan": 25, "spawn_anomaly_tag": "coach" }
+    },
+    {
+      "id": "rule_coach13_window",
+      "text_key": "RULE_COACH13_WINDOW",
+      "can_be_false": false,
+      "min_rating": 0,
+      "lines": ["*"],
+      "watches": "player_looked_coach13_window",
+      "condition": "in_coach_13",
+      "on_break": { "dhadkan": 30, "spawn_anomaly_tag": "coach13" }
+    },
+    {
+      "id": "rule_board_check",
+      "text_key": "RULE_BOARD_CHECK",
+      "can_be_false": false,
+      "min_rating": 0,
+      "lines": ["*"],
+      "watches": "player_alighted_unchecked",
+      "condition": "halt_active",
+      "on_break": { "dhadkan": 14, "spawn_anomaly_tag": "platform" }
+    },
+    {
+      "id": "rule_no_accept_seat",
+      "text_key": "RULE_NO_ACCEPT_SEAT",
+      "can_be_false": true,
+      "min_rating": 1,
+      "lines": ["*"],
+      "watches": "player_sat_offered_seat",
+      "condition": "passenger_offered_seat",
+      "on_break": { "dhadkan": 18, "spawn_anomaly_tag": "coach" }
+    },
+    {
+      "id": "rule_phone_battery",
+      "text_key": "RULE_PHONE_BATTERY",
+      "can_be_false": false,
+      "min_rating": 0,
+      "lines": ["*"],
+      "watches": "player_torch_on",
+      "condition": "lights_flickering_out",
+      "on_break": { "dhadkan": 24, "spawn_anomaly_tag": "light" }
+    },
+    {
+      "id": "rule_asker_answer",
+      "text_key": "RULE_ASKER_ANSWER",
+      "can_be_false": false,
+      "min_rating": 1,
+      "lines": ["*"],
+      "watches": "player_answered_wrong",
+      "condition": "asker_active",
+      "on_break": { "dhadkan": 22, "spawn_anomaly_tag": "entity" }
+    },
+    {
+      "id": "rule_chain_cost",
+      "text_key": "RULE_CHAIN_COST",
+      "can_be_false": false,
+      "min_rating": 0,
+      "lines": ["*"],
+      "watches": "player_pulled_chain",
+      "condition": "riding",
+      "on_break": { "dhadkan": 18, "spawn_anomaly_tag": "track" }
+    },
+    {
+      "id": "rule_dog_is_safe",
+      "text_key": "RULE_DOG_IS_SAFE",
+      "can_be_false": false,
+      "min_rating": 0,
+      "lines": ["*"],
+      "watches": "player_avoided_dog",
+      "condition": "dog_present",
+      "on_break": { "dhadkan": 10, "spawn_anomaly_tag": "platform" }
+    }
+  ]
+}

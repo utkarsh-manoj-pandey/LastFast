@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "messages": [
+    {
+      "id": "msg_aai_01",
+      "sender": "Aai",
+      "time_text": "23:41",
+      "text_key": "MSG_AAI_01",
+      "trigger": "run_start"
+    },
+    {
+      "id": "msg_aai_02",
+      "sender": "Aai",
+      "time_text": "23:46",
+      "text_key": "MSG_AAI_02",
+      "trigger": "run_start"
+    },
+    {
+      "id": "msg_aai_03",
+      "sender": "Aai",
+      "time_text": "23:48",
+      "text_key": "MSG_AAI_03",
+      "trigger": "run_start"
+    },
+    {
+      "id": "msg_aai_04",
+      "sender": "Aai",
+      "time_text": "00:00 (2019)",
+      "text_key": "MSG_AAI_04",
+      "trigger": "neend_40"
+    },
+    {
+      "id": "msg_aai_05",
+      "sender": "Aai",
+      "time_text": "00:00 (????)",
+      "text_key": "MSG_AAI_05",
+      "trigger": "anomaly_first"
+    }
+  ]
+}

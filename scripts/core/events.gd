@@ -1,0 +1,31 @@
+## Global signal bus with zero state (specs §6.4).
+extends Node
+
+signal run_started(route: Route, seed_text: String)
+signal station_approaching(station_code: String, door_side: StringName)
+signal station_arrived(station_code: String)
+signal station_departed(station_code: String)
+signal interchange_started(from_line: String, to_line: String, station_code: String)
+signal clock_changed(minutes_after_midnight: int)
+
+signal neend_changed(value: float)
+signal dhadkan_changed(value: float)
+signal blink_started(duration: float)
+signal blink_ended()
+signal battery_changed(percent: float)
+signal posture_changed(posture: StringName)
+signal interact_prompt_changed(text: String)
+signal subtitle_shown(speaker: String, language: String, text: String, duration_s: float)
+signal sound_caption_shown(text: String, duration_s: float)
+
+signal anomaly_spawned(anomaly_id: String)
+signal anomaly_resolved(anomaly_id: String, correct: bool)
+signal rule_broken(rule_id: String)
+signal ticket_checked(valid: bool)
+signal entity_state_changed(entity_id: String, state: StringName)
+signal player_taken(cause: String)
+signal ending_triggered(ending_id: String)
+signal coach13_entered()
+signal coach13_escaped()
+signal emergency_chain_pulled()
+signal graphics_preset_changed(preset: StringName)

@@ -1,0 +1,436 @@
+{
+  "schema_version": 1,
+  "lines": [
+    {
+      "id": "WR",
+      "name": {
+        "en": "Western",
+        "hi": "पश्चिम",
+        "mr": "पश्चिम"
+      },
+      "color": "#3B82F6",
+      "pattern": "solid",
+      "zero_km_station": "CCG",
+      "has_fast": true,
+      "side_content": false,
+      "unlock": null,
+      "branches": [
+        {
+          "id": "WR_MAIN",
+          "stations": [
+            "CCG",
+            "MEL",
+            "CYR",
+            "GTR",
+            "BCT",
+            "MX",
+            "PL",
+            "PBHD",
+            "DDR",
+            "MRU",
+            "MM",
+            "BA",
+            "KHAR",
+            "STC",
+            "VLP",
+            "ADH",
+            "JOS",
+            "RMAR",
+            "GMN",
+            "MDD",
+            "KILE",
+            "BVI",
+            "DIC",
+            "MIRA",
+            "BYR",
+            "NIG",
+            "BSR",
+            "NSP",
+            "VR",
+            "VTN",
+            "SAH",
+            "KLV",
+            "PLG",
+            "UOI",
+            "BOR",
+            "VGN",
+            "DRD"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CR",
+      "name": {
+        "en": "Central",
+        "hi": "मध्य",
+        "mr": "मध्य"
+      },
+      "color": "#EF4444",
+      "pattern": "solid",
+      "zero_km_station": "CSMT",
+      "has_fast": true,
+      "side_content": false,
+      "unlock": null,
+      "branches": [
+        {
+          "id": "CR_MAIN",
+          "stations": [
+            "CSMT",
+            "MSD",
+            "SNRD",
+            "BY",
+            "CHG",
+            "CRD",
+            "PR",
+            "DDR",
+            "MTN",
+            "SIN",
+            "CLA",
+            "VVH",
+            "GC",
+            "VK",
+            "KJMG",
+            "BND",
+            "NHU",
+            "MLND",
+            "TNA",
+            "KLVA",
+            "MBQ",
+            "DIVA",
+            "KOPR",
+            "DI",
+            "THK",
+            "KYN"
+          ]
+        },
+        {
+          "id": "CR_KASARA",
+          "stations": [
+            "KYN",
+            "SHAD",
+            "ABY",
+            "TLA",
+            "KDV",
+            "VSD",
+            "ASO",
+            "ATG",
+            "THS",
+            "KE",
+            "OMB",
+            "KSRA"
+          ]
+        },
+        {
+          "id": "CR_KHOPOLI",
+          "stations": [
+            "KYN",
+            "VLDI",
+            "ULNR",
+            "ABH",
+            "BUD",
+            "VGI",
+            "SHLU",
+            "NRL",
+            "BVS",
+            "KJT",
+            "PDI",
+            "KLY",
+            "DLV",
+            "LWJ",
+            "KHPI"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HB",
+      "name": {
+        "en": "Harbour",
+        "hi": "हार्बर",
+        "mr": "हार्बर"
+      },
+      "color": "#10B981",
+      "pattern": "solid",
+      "zero_km_station": "CSMT",
+      "has_fast": false,
+      "side_content": false,
+      "unlock": null,
+      "branches": [
+        {
+          "id": "HB_MAIN",
+          "stations": [
+            "CSMT",
+            "MSD",
+            "SNRD",
+            "DKRD",
+            "RRD",
+            "CTGN",
+            "SVE",
+            "VDLR",
+            "GTBN",
+            "CHF",
+            "CLA",
+            "TKNG",
+            "CMBR",
+            "GV",
+            "MNKD",
+            "VSH",
+            "SNCR",
+            "JNJ",
+            "NEU",
+            "SWDV",
+            "CBD",
+            "KHAG",
+            "MANR",
+            "KNDS",
+            "PNVL"
+          ]
+        },
+        {
+          "id": "HB_WEST",
+          "stations": [
+            "VDLR",
+            "KCE",
+            "MM",
+            "BA",
+            "KHAR",
+            "STC",
+            "VLP",
+            "ADH",
+            "JOS",
+            "RMAR",
+            "GMN"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TH",
+      "name": {
+        "en": "Trans-Harbour",
+        "hi": "ट्रांस-हार्बर",
+        "mr": "ट्रान्स-हार्बर"
+      },
+      "color": "#A855F7",
+      "pattern": "solid",
+      "zero_km_station": "TNA",
+      "has_fast": false,
+      "side_content": false,
+      "unlock": null,
+      "branches": [
+        {
+          "id": "TH_VASHI",
+          "stations": [
+            "TNA",
+            "AIRL",
+            "RABE",
+            "GNSL",
+            "KPHN",
+            "TUH",
+            "SNCR",
+            "VSH"
+          ]
+        },
+        {
+          "id": "TH_PANVEL",
+          "stations": [
+            "TUH",
+            "JNJ",
+            "NEU",
+            "SWDV",
+            "CBD",
+            "KHAG",
+            "MANR",
+            "KNDS",
+            "PNVL"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "UR",
+      "name": {
+        "en": "Uran",
+        "hi": "उरण",
+        "mr": "उरण"
+      },
+      "color": "#94A3B8",
+      "pattern": "dashed",
+      "zero_km_station": "NEU",
+      "has_fast": false,
+      "side_content": false,
+      "unlock": null,
+      "branches": [
+        {
+          "id": "UR_NERUL",
+          "stations": [
+            "NEU",
+            "SWDV",
+            "BMDG"
+          ]
+        },
+        {
+          "id": "UR_BELAPUR",
+          "stations": [
+            "CBD",
+            "TGR",
+            "BMDG"
+          ]
+        },
+        {
+          "id": "UR_MAIN",
+          "stations": [
+            "BMDG",
+            "KHKP",
+            "GAVN",
+            "RNPD",
+            "NHSV",
+            "DRNG",
+            "URAN"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "IR",
+      "name": {
+        "en": "Indian Rail Corridor",
+        "hi": "इंडियन रेल कॉरिडोर",
+        "mr": "इंडियन रेल कॉरिडॉर"
+      },
+      "color": "#38BDF8",
+      "pattern": "dotted",
+      "zero_km_station": "BSR",
+      "has_fast": false,
+      "side_content": false,
+      "unlock": null,
+      "branches": [
+        {
+          "id": "IR_MAIN",
+          "stations": [
+            "BSR",
+            "JCNR",
+            "KMNR",
+            "KHBV",
+            "BIRD",
+            "KOPR",
+            "DIVA",
+            "DTVL",
+            "NIIJ",
+            "TPND",
+            "NVRD",
+            "KLMC",
+            "PNVL",
+            "SMNE",
+            "RSYI",
+            "APTA",
+            "JITE",
+            "HMRR",
+            "PEN",
+            "KASU",
+            "NGTN",
+            "ROHA"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M1",
+      "name": {
+        "en": "Metro Line 1",
+        "hi": "मेट्रो लाइन 1",
+        "mr": "मेट्रो मार्ग 1"
+      },
+      "color": "#FACC15",
+      "pattern": "solid",
+      "zero_km_station": "VERS",
+      "has_fast": false,
+      "side_content": true,
+      "unlock": "unlock_metro",
+      "branches": [
+        {
+          "id": "M1_MAIN",
+          "stations": [
+            "VERS",
+            "DNN",
+            "AZN",
+            "ADH",
+            "WEH",
+            "CHKL",
+            "APRD",
+            "MRLN",
+            "SKNK",
+            "ASLP",
+            "JGNT",
+            "GC"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MONO",
+      "name": {
+        "en": "Monorail",
+        "hi": "मोनोरेल",
+        "mr": "मोनोरेल"
+      },
+      "color": "#FB923C",
+      "pattern": "dashed",
+      "zero_km_station": "CMBR",
+      "has_fast": false,
+      "side_content": true,
+      "unlock": "unlock_mono",
+      "branches": [
+        {
+          "id": "MONO_MAIN",
+          "stations": [
+            "CMBR",
+            "VNPM",
+            "FZTS",
+            "BPCL",
+            "MSCL",
+            "BHPK",
+            "WDPT",
+            "GTBN",
+            "ANTH",
+            "AANG",
+            "WDBR",
+            "DDRE",
+            "NIGM",
+            "AMBN",
+            "MINT",
+            "PL",
+            "SGMC"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MTH",
+      "name": {
+        "en": "Matheran Hill Railway",
+        "hi": "माथेरान हिल रेलवे",
+        "mr": "माथेरान हिल रेल्वे"
+      },
+      "color": "#E2E8F0",
+      "pattern": "dotted",
+      "zero_km_station": "NRL",
+      "has_fast": false,
+      "side_content": true,
+      "unlock": "unlock_matheran",
+      "branches": [
+        {
+          "id": "MTH_MAIN",
+          "stations": [
+            "NRL",
+            "JMPT",
+            "WTPT",
+            "AMLG",
+            "MTHN"
+          ]
+        }
+      ]
+    }
+  ]
+}

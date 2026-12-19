@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "id": "item_chai",
+      "name_key": "ITEM_CHAI",
+      "effect": { "neend": -28.0, "dhadkan": -5.0 },
+      "consumable": true
+    },
+    {
+      "id": "item_water",
+      "name_key": "ITEM_WATER",
+      "effect": { "neend": -18.0, "dhadkan": -4.0 },
+      "consumable": true
+    },
+    {
+      "id": "item_vada_pav",
+      "name_key": "ITEM_VADA_PAV",
+      "effect": { "neend": -8.0, "dhadkan": -22.0 },
+      "consumable": true
+    },
+    {
+      "id": "item_power_bank",
+      "name_key": "ITEM_POWER_BANK",
+      "effect": { "battery": 35.0 },
+      "consumable": true
+    },
+    {
+      "id": "item_spare_ticket",
+      "name_key": "ITEM_SPARE_TICKET",
+      "effect": { "fix_ticket": true },
+      "consumable": true
+    }
+  ]
+}

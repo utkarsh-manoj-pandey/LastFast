@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "entities": [
+    {
+      "id": "ent_tc",
+      "scene": "res://scenes/entities/tc.tscn",
+      "min_rating": 0,
+      "max_per_run": 1,
+      "perception": { "sight_range_m": 12.0, "sight_fov_deg": 75.0, "hears_running": true, "attracted_by_phone_light": false },
+      "speed_mps": { "walk": 1.1, "follow": 1.45 },
+      "states": ["idle", "patrol", "check", "follow", "act"],
+      "act": "player_taken",
+      "counters": ["valid_ticket", "switch_coach_at_halt"]
+    },
+    {
+      "id": "ent_sleeper",
+      "scene": "res://scenes/entities/sleeper.tscn",
+      "min_rating": 0,
+      "max_per_run": 2,
+      "perception": { "sight_range_m": 3.5, "sight_fov_deg": 360.0, "hears_running": true, "attracted_by_phone_light": true },
+      "speed_mps": { "walk": 0.6, "follow": 0.9 },
+      "states": ["idle", "aware", "act"],
+      "act": "dhadkan_spike",
+      "counters": ["hold_still", "stand_at_halt"]
+    },
+    {
+      "id": "ent_hawker",
+      "scene": "res://scenes/entities/hawker.tscn",
+      "min_rating": 0,
+      "max_per_run": 2,
+      "perception": { "sight_range_m": 6.0, "sight_fov_deg": 110.0, "hears_running": false, "attracted_by_phone_light": false },
+      "speed_mps": { "walk": 0.95, "follow": 1.0 },
+      "states": ["idle", "patrol", "offer", "act"],
+      "act": "steal_battery",
+      "counters": ["trade", "decline_once"]
+    },
+    {
+      "id": "ent_darwaza_wala",
+      "scene": "res://scenes/entities/darwaza_wala.tscn",
+      "min_rating": 0,
+      "max_per_run": 1,
+      "perception": { "sight_range_m": 4.5, "sight_fov_deg": 90.0, "hears_running": true, "attracted_by_phone_light": true },
+      "speed_mps": { "walk": 0.8, "follow": 1.2 },
+      "states": ["idle", "warn", "follow", "act"],
+      "act": "player_taken",
+      "counters": ["step_inside", "avoid_door"]
+    }
+  ]
+}

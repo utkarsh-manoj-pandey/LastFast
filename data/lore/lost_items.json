@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "lost_items": [
+    {
+      "id": "lore_tiffin_box",
+      "title": "Steel Tiffin Box",
+      "text": "Three tiers. Still warm. A note taped to the lid reads: 'Dadar fast pakadna, 10:15 wali.'"
+    },
+    {
+      "id": "lore_old_season_pass",
+      "title": "Faded Season Pass",
+      "text": "CSMT — KURLA. Valid until: TOMORROW. The photo is scratched cleanly off."
+    },
+    {
+      "id": "lore_motorman_key",
+      "title": "Brass Cab Key",
+      "text": "Stamped with a zero. No line code. Cold even inside your pocket."
+    }
+  ]
+}
