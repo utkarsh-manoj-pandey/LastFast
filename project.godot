@@ -151,6 +151,10 @@ debug_overlay={
 ]
 }
 
+[internationalization]
+
+locale/translations=PackedStringArray("res://localization/strings.en.translation", "res://localization/strings.hi.translation", "res://localization/strings.mr.translation")
+
 [physics]
 
 common/physics_ticks_per_second=60

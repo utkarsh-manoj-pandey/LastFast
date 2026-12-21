@@ -1,0 +1,356 @@
+## The prologue (README §2, scenes 1–5): the night you missed the last train, told on black with
+## Aai's chat, cards, the LED board, the chaiwala and the platform-zero announcement, ending in
+## the board / walk-away choice. Beats live in data/lore/prologue.json. Esc skips to the choice.
+extends Control
+
+const DATA_PATH: String = "res://data/lore/prologue.json"
+const SFX: String = "res://assets/audio/sfx/"
+
+var _beats: Array = []
+var _walk_lines: Array = []
+var _walk_count: int = 0
+var _skipping: bool = false
+var _choosing: bool = false
+var _finished: bool = false
+var _vars: Dictionary = {}
+
+var _chat_box: VBoxContainer = null
+var _card_title: Label = null
+var _card_text: Label = null
+var _board: Label = null
+var _line_speaker: Label = null
+var _line_text: Label = null
+var _line_sub: Label = null
+var _ticket: PanelContainer = null
+var _ticket_text: Label = null
+var _hint: Label = null
+var _rain: AudioStreamPlayer = null
+var _sfx: Dictionary = {}
+var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
+
+
+func _ready() -> void:
+	_rng.seed = hash("prologue")
+	var doc: Variant = JSON.parse_string(FileAccess.get_file_as_string(DATA_PATH))
+	if doc is Dictionary:
+		_beats = (doc as Dictionary).get("beats", []) as Array
+		_walk_lines = (doc as Dictionary).get("walk_away_lines", []) as Array
+	_vars = _placeholders()
+	_build_ui()
+	_build_audio()
+	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+	_run.call_deferred()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if _finished:
+		return
+	if _choosing:
+		if event.is_action_pressed("interact") or event.is_action_pressed("ui_accept"):
+			_board_train()
+		elif event.is_action_pressed("move_back") or event.is_action_pressed("ui_cancel"):
+			_walk_away()
+		return
+	if event.is_action_pressed("ui_cancel"):
+		_skipping = true
+
+
+func _run() -> void:
+	for beat_v: Variant in _beats:
+		if _finished:
+			return
+		var beat: Dictionary = beat_v as Dictionary
+		if _skipping and str(beat.get("kind", "")) != "choice":
+			continue
+		await _play_beat(beat)
+
+
+func _play_beat(b: Dictionary) -> void:
+	var hold: float = float(b.get("hold", 3.0))
+	match str(b.get("kind", "")):
+		"wait":
+			await _wait(float(b.get("s", 1.0)))
+		"ambience":
+			if _rain != null:
+				if bool(b.get("on", true)):
+					_rain.play()
+				else:
+					_rain.stop()  # all at once, completely
+		"chat":
+			_play_sfx("phone_ping")
+			_add_chat(str(b.get("sender", "")), _fmt(str(b.get("text", ""))), str(b.get("sub", "")), str(b.get("time", "")))
+			await _wait(2.6)
+		"seen":
+			var seen: Label = UiTheme.label(str(b.get("text", "")), 15, UiTheme.TEXT_FAINT, UiTheme.FONT_MEDIUM)
+			seen.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+			_chat_box.add_child(seen)
+		"clear":
+			await _fade_out(_chat_box)
+			for c: Node in _chat_box.get_children():
+				c.queue_free()
+			_chat_box.modulate.a = 1.0
+		"card":
+			if b.has("sfx"):
+				_play_sfx(str(b["sfx"]))
+			await _show_card(str(b.get("title", "")), _fmt(str(b.get("text", ""))), hold)
+		"board":
+			await _show_board(_fmt(str(b.get("text", ""))), hold, bool(b.get("flicker", false)))
+		"line":
+			await _show_line(str(b.get("speaker", "")), _fmt(str(b.get("text", ""))), str(b.get("sub", "")), hold)
+		"ticket":
+			_play_sfx("ticket")
+			_ticket_text.text = _fmt(str(b.get("text", "")))
+			await _fade_in(_ticket, 0.6)
+			await _wait(hold)
+			await _fade_out(_ticket)
+		"sfx":
+			_play_sfx(str(b.get("id", "")))
+			await _wait(0.8)
+		"choice":
+			_skipping = false
+			_choosing = true
+			_hint.text = "[E]  Board the train          [S]  Walk away"
+			await _fade_in(_hint, 0.8)
+
+
+# --------------------------------------------------------------------------- choice
+func _walk_away() -> void:
+	if _walk_count >= _walk_lines.size():
+		return
+	_choosing = false
+	_hint.modulate.a = 0.0
+	var line: String = str(_walk_lines[_walk_count])
+	_walk_count += 1
+	_play_sfx("footsteps")
+	await _show_card("", line, 4.5)
+	if _walk_count >= _walk_lines.size():
+		await _wait(0.8)
+		_board_train()
+		return
+	_choosing = true
+	await _fade_in(_hint, 0.6)
+
+
+func _board_train() -> void:
+	if _finished:
+		return
+	_finished = true
+	_choosing = false
+	_hint.modulate.a = 0.0
+	SeasonPass.data["prologue_seen"] = true
+	SeasonPass.save_pass()
+	SceneRouter.play_run_intro = true
+	SceneRouter.change_to("res://scenes/run/run.tscn", "00:00  S  ???  13")
+
+
+# --------------------------------------------------------------------------- presentation
+func _show_card(title: String, text: String, hold: float) -> void:
+	_card_title.text = title
+	_card_text.text = text
+	_card_text.visible_ratio = 0.0
+	_card_title.modulate.a = 0.0
+	_card_text.modulate.a = 1.0
+	await _fade_in(_card_title, 0.5)
+	var tw: Tween = create_tween()
+	tw.tween_property(_card_text, "visible_ratio", 1.0, clampf(text.length() * 0.028, 0.6, 3.2))
+	await tw.finished
+	await _wait(hold)
+	var out: Tween = create_tween().set_parallel(true)
+	out.tween_property(_card_title, "modulate:a", 0.0, 0.6)
+	out.tween_property(_card_text, "modulate:a", 0.0, 0.6)
+	await out.finished
+
+
+func _show_board(text: String, hold: float, flicker: bool) -> void:
+	_board.text = text
+	await _fade_in(_board, 0.4)
+	if flicker:
+		for i: int in range(9):
+			_board.modulate.a = 0.15 if i % 2 == 0 else 1.0
+			await _wait(_rng.randf_range(0.04, 0.16))
+		_board.modulate.a = 1.0
+	await _wait(hold)
+	await _fade_out(_board)
+
+
+func _show_line(speaker: String, text: String, sub: String, hold: float) -> void:
+	_line_speaker.text = speaker
+	_line_text.text = text
+	_line_sub.text = sub
+	var box: Control = _line_speaker.get_parent() as Control
+	await _fade_in(box, 0.4)
+	await _wait(hold)
+	await _fade_out(box)
+
+
+func _add_chat(sender: String, text: String, sub: String, time_text: String) -> void:
+	var bubble: PanelContainer = PanelContainer.new()
+	bubble.add_theme_stylebox_override("panel", UiTheme.card(UiTheme.LINE, 14))
+	var v: VBoxContainer = VBoxContainer.new()
+	v.add_theme_constant_override("separation", 2)
+	bubble.add_child(v)
+	v.add_child(UiTheme.label(sender, 14, UiTheme.AMBER, UiTheme.FONT_BOLD))
+	v.add_child(UiTheme.label(text, 22, UiTheme.TEXT, UiTheme.FONT_MEDIUM))
+	if sub != "":
+		v.add_child(UiTheme.label(sub, 15, UiTheme.TEXT_DIM))
+	var t: Label = UiTheme.label(time_text, 13, UiTheme.TEXT_FAINT, UiTheme.FONT_MONO)
+	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	v.add_child(t)
+	bubble.modulate.a = 0.0
+	_chat_box.add_child(bubble)
+	_fade_in(bubble, 0.35)
+
+
+func _fade_in(c: CanvasItem, s: float) -> void:
+	var tw: Tween = create_tween()
+	tw.tween_property(c, "modulate:a", 1.0, 0.0 if _skipping else s)
+	await tw.finished
+
+
+func _fade_out(c: CanvasItem) -> void:
+	var tw: Tween = create_tween()
+	tw.tween_property(c, "modulate:a", 0.0, 0.0 if _skipping else 0.6)
+	await tw.finished
+
+
+func _wait(s: float) -> void:
+	if _skipping:
+		return
+	await get_tree().create_timer(s).timeout
+
+
+func _fmt(text: String) -> String:
+	return text.format(_vars, "{_}")
+
+
+func _placeholders() -> Dictionary:
+	var route: Route = SceneRouter.pending_route
+	var origin: String = "CSMT"
+	var dest: String = "KURLA"
+	if route != null:
+		origin = str((Network.get_station(route.origin).get("name", {}) as Dictionary).get("en", route.origin)).to_upper()
+		dest = str((Network.get_station(route.destination).get("name", {}) as Dictionary).get("en", route.destination)).to_upper()
+	var tomorrow: Dictionary = Time.get_date_dict_from_unix_time(int(Time.get_unix_time_from_system()) + 86400)
+	return {
+		"ORIGIN": origin,
+		"DEST": dest,
+		"DATE": "%02d-%02d-%04d" % [tomorrow["day"], tomorrow["month"], tomorrow["year"]],
+	}
+
+
+func _play_sfx(id: String) -> void:
+	if id == "footsteps":
+		for i: int in range(6):
+			get_tree().create_timer(0.42 * float(i)).timeout.connect(func() -> void:
+				var p: AudioStreamPlayer = _sfx.get("step_%d" % (i % 4)) as AudioStreamPlayer
+				if p != null:
+					p.pitch_scale = _rng.randf_range(0.93, 1.05)
+					p.play())
+		return
+	var player: AudioStreamPlayer = _sfx.get(id) as AudioStreamPlayer
+	if player != null:
+		player.play()
+
+
+# --------------------------------------------------------------------------- build
+func _build_ui() -> void:
+	set_anchors_preset(Control.PRESET_FULL_RECT)
+	var bg: ColorRect = ColorRect.new()
+	bg.color = UiTheme.INK
+	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(bg)
+
+	_chat_box = VBoxContainer.new()
+	_chat_box.add_theme_constant_override("separation", 14)
+	_chat_box.set_anchors_preset(Control.PRESET_CENTER)
+	_chat_box.custom_minimum_size = Vector2(560, 0)
+	_chat_box.position = Vector2(-280, -220)
+	add_child(_chat_box)
+
+	var card: VBoxContainer = VBoxContainer.new()
+	card.set_anchors_preset(Control.PRESET_CENTER)
+	card.custom_minimum_size = Vector2(820, 0)
+	card.position = Vector2(-410, -70)
+	card.add_theme_constant_override("separation", 14)
+	add_child(card)
+	_card_title = UiTheme.label("", 30, UiTheme.AMBER, UiTheme.FONT_MONO_BOLD)
+	_card_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	card.add_child(_card_title)
+	_card_text = UiTheme.label("", 26, UiTheme.TEXT, UiTheme.FONT_REGULAR)
+	_card_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_card_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	card.add_child(_card_text)
+
+	_board = UiTheme.label("", 64, UiTheme.LED, UiTheme.FONT_MONO_BOLD)
+	_board.set_anchors_preset(Control.PRESET_CENTER)
+	_board.custom_minimum_size = Vector2(900, 100)
+	_board.position = Vector2(-450, -50)
+	_board.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_board.add_theme_color_override("font_shadow_color", Color(UiTheme.LED, 0.45))
+	_board.add_theme_constant_override("shadow_outline_size", 14)
+	_board.modulate.a = 0.0
+	add_child(_board)
+
+	var line_box: VBoxContainer = VBoxContainer.new()
+	line_box.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	line_box.custom_minimum_size = Vector2(900, 0)
+	line_box.position = Vector2(-450, -220)
+	line_box.add_theme_constant_override("separation", 6)
+	line_box.modulate.a = 0.0
+	add_child(line_box)
+	_line_speaker = UiTheme.label("", 16, UiTheme.AMBER, UiTheme.FONT_BOLD)
+	_line_text = UiTheme.label("", 28, UiTheme.TEXT, UiTheme.FONT_MEDIUM)
+	_line_sub = UiTheme.label("", 18, UiTheme.TEXT_DIM)
+	for l: Label in [_line_speaker, _line_text, _line_sub]:
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		line_box.add_child(l)
+
+	_ticket = PanelContainer.new()
+	_ticket.add_theme_stylebox_override("panel", UiTheme.flat(UiTheme.PAPER, UiTheme.AMBER_DEEP, 2, 6, 26.0))
+	_ticket.set_anchors_preset(Control.PRESET_CENTER)
+	_ticket.position = Vector2(-220, -130)
+	_ticket.custom_minimum_size = Vector2(440, 0)
+	_ticket.modulate.a = 0.0
+	add_child(_ticket)
+	_ticket_text = UiTheme.label("", 19, UiTheme.PAPER_INK, UiTheme.FONT_MONO)
+	_ticket.add_child(_ticket_text)
+
+	_hint = UiTheme.label("", 22, UiTheme.TEXT, UiTheme.FONT_MONO_BOLD)
+	_hint.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	_hint.custom_minimum_size = Vector2(900, 40)
+	_hint.position = Vector2(-450, -110)
+	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_hint.modulate.a = 0.0
+	add_child(_hint)
+
+	var skip: Label = UiTheme.label("Esc  skip", 14, UiTheme.TEXT_FAINT, UiTheme.FONT_MONO)
+	skip.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	skip.position = Vector2(-140, -48)
+	add_child(skip)
+
+
+func _build_audio() -> void:
+	_rain = _player("res://assets/audio/amb/amb_monsoon_rain_loop.ogg", "Exterior", -6.0)
+	if _rain != null and _rain.stream is AudioStreamOggVorbis:
+		(_rain.stream as AudioStreamOggVorbis).loop = true
+	_sfx["phone_ping"] = _player(SFX + "sfx_phone_ping.wav", "UI", -6.0)
+	_sfx["ticket"] = _player(SFX + "sfx_ticket_punch_01.wav", "UI", -4.0)
+	_sfx["stinger"] = _player(SFX + "sfx_stinger_screech.wav", "Music", -8.0)
+	var chime: AudioStreamPlayer = _player(SFX + "sfx_announce_chime.wav", "Announce", -2.0)
+	if chime != null:
+		chime.pitch_scale = 0.84  # almost the normal one
+	_sfx["chime_low"] = chime
+	for i: int in range(4):
+		_sfx["step_%d" % i] = _player(SFX + "sfx_footstep_metal_%02d.wav" % (i + 1), "World", -10.0)
+
+
+func _player(path: String, bus: String, db: float) -> AudioStreamPlayer:
+	if not ResourceLoader.exists(path):
+		return null
+	var p: AudioStreamPlayer = AudioStreamPlayer.new()
+	p.stream = load(path) as AudioStream
+	p.bus = bus if AudioServer.get_bus_index(bus) >= 0 else &"Master"
+	p.volume_db = db
+	add_child(p)
+	return p

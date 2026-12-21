@@ -481,8 +481,8 @@ def generate_audio():
 def main():
     generate_luts()
     generate_textures()
-    generate_audio()
-    print("Generated 18 LUTs, 5 textures, and 9 synthesized 48kHz audio files.")
+    # Audio is owned by tools/generate_audio.py (specs §11); generate_audio() here is legacy.
+    print("Generated 18 LUTs and 5 textures. Run tools/generate_audio.py for audio.")
 
 
 if __name__ == "__main__":

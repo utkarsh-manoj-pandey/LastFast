@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "_doc": "Prologue beats (README §2, scenes 1–5). Placeholders: {ORIGIN} {DEST} {DATE}. kinds: chat, seen, clear, card, board, line, ticket, sfx, ambience, wait, choice.",
+  "walk_away_lines": [
+    "You turn your back on it and walk out through the booking hall… and out onto the same platform.",
+    "You walk faster this time. The stairs, the gate, the road… the same platform. The stove is still lit.",
+    "The dog is waiting on the platform. It does not bark. The open door is right in front of you."
+  ],
+  "beats": [
+    {"kind": "ambience", "id": "rain", "on": true},
+    {"kind": "wait", "s": 1.2},
+    {"kind": "chat", "sender": "Aai", "time": "23:41", "text": "Jevlas ka?", "sub": "Did you eat?"},
+    {"kind": "chat", "sender": "Aai", "time": "23:46", "text": "Late ho raha hai. Last train mil jayegi na?", "sub": "It's getting late. You'll make the last train, na?"},
+    {"kind": "chat", "sender": "Aai", "time": "23:48", "text": "Ghar pahunch ke message karna.", "sub": "Message me when you reach home."},
+    {"kind": "seen", "text": "Seen 23:48"},
+    {"kind": "wait", "s": 2.0},
+    {"kind": "clear"},
+    {"kind": "card", "title": "00:21", "text": "Overtime, again. The floor is empty except for one tubelight and your chair.", "hold": 4.0},
+    {"kind": "card", "title": "9% battery", "text": "Pudhil Station: last train from {ORIGIN} — 00:34. Walk time 11 min.", "hold": 4.0},
+    {"kind": "card", "title": "The road", "text": "Shutters down. Water to the ankles. A sodium lamp goes dark behind you as you pass under it. Then the next one.", "hold": 5.0, "sfx": "footsteps"},
+    {"kind": "card", "title": "", "text": "A stray dog falls into step beside you. At the station gate it stops, and will not come in.", "hold": 4.5},
+    {"kind": "card", "title": "Booking office", "text": "WINDOW CLOSED. The vending machine still works.", "hold": 3.0},
+    {"kind": "ticket", "text": "SECOND CLASS   ADULT   ×1\n\nFROM  {ORIGIN}\nTO    {DEST}\nDATE  {DATE}\nFARE  ₹ 10.00", "hold": 4.0},
+    {"kind": "clear"},
+    {"kind": "board", "text": "00:34  S  {DEST}  12", "hold": 2.5},
+    {"kind": "line", "speaker": "CHAIWALA", "text": "Aakhri gaadi nikal gayi, beta. Ghar jao.", "sub": "The last train has left, child. Go home.", "hold": 4.5},
+    {"kind": "card", "title": "Pudhil Station", "text": "00:34 {ORIGIN} → {DEST} · DEPARTED", "hold": 3.5, "sfx": "phone_ping"},
+    {"kind": "ambience", "id": "rain", "on": false},
+    {"kind": "wait", "s": 2.5},
+    {"kind": "card", "title": "", "text": "The rain stops. All at once. Completely.", "hold": 4.0},
+    {"kind": "board", "text": "00:00  S  ???  13", "hold": 3.0, "flicker": true},
+    {"kind": "card", "title": "", "text": "A train comes in on the wrong platform, from the wrong direction, without a horn. Its tubelights are on. Its doors are open.", "hold": 5.5},
+    {"kind": "sfx", "id": "chime_low"},
+    {"kind": "line", "speaker": "ANNOUNCEMENT", "text": "Platform kramaank shunya var yenaari gaadi… sarva stationavar thambel.", "sub": "(Marathi) The train arriving on platform number zero… will stop at all stations.", "hold": 4.5},
+    {"kind": "line", "speaker": "ANNOUNCEMENT", "text": "The train arriving on platform number zero… will stop at all stations.", "sub": "", "hold": 4.0},
+    {"kind": "card", "title": "", "text": "The chaiwala is gone. His stove is still lit.", "hold": 4.0},
+    {"kind": "choice"}
+  ]
+}

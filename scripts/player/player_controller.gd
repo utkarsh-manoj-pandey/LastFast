@@ -3,6 +3,10 @@ class_name PlayerController
 extends CharacterBody3D
 
 signal interaction_requested(action: StringName)
+## A foot landed (head-bob cycle); `running` steps are louder.
+signal footstep(running: bool)
+## Breathe action pressed (true) or released (false).
+signal breath(breathing_in: bool)
 
 var look_pitch: float = 0.0
 var is_locked_in_seat: bool = false
@@ -13,19 +17,41 @@ var _head: Node3D = null
 var _camera: Camera3D = null
 var _torch: SpotLight3D = null
 var _sway_time: float = 0.0
+var _jolt_offset: float = 0.0
 var _target_eye_y: float = 1.62
 var _player_state: PlayerState = null
 var _in_coach13: bool = false
 var _is_halted: bool = false
+var _move_vel: Vector2 = Vector2.ZERO
+var _bob_phase: float = 0.0
+var _bob_amount: float = 0.0
+var _idle_time: float = 0.0
+var _prev_train_speed: float = 0.0
+var _inertia_pitch: float = 0.0
+var _jolt_roll: float = 0.0
+var _was_breathing: bool = false
+var _base_fov: float = 72.0
+var _cam: Dictionary = {} # balance.json → camera
 
 
 func _ready() -> void:
+	var c: Variant = GameData.balance.get("camera", {})
+	_cam = c if c is Dictionary else {}
+	_base_fov = _c("fov")
 	_build_rig()
 
 
 ## Binds the PlayerState reference for posture, torch, and breathing.
 func bind_state(p_state: PlayerState) -> void:
 	_player_state = p_state
+
+
+## Applies a subtle physical vertical camera jolt synced to rail-joint clacks.
+func add_jolt(intensity: float) -> void:
+	if not Config.camera_sway_enabled:
+		return
+	_jolt_offset = minf(_c("jolt_max_m"), _jolt_offset + intensity * _c("jolt_per_hit_m"))
+	_jolt_roll += sin(_idle_time * 37.0) * intensity * _c("jolt_roll_rad")
 
 
 ## Sets whether Coach 13 exit interaction or station halt exit is available.
@@ -41,8 +67,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		var mm: InputEventMouseMotion = event as InputEventMouseMotion
 		rotate_y(-mm.relative.x * Config.mouse_sensitivity)
 		look_pitch = clampf(look_pitch - mm.relative.y * Config.mouse_sensitivity, -1.25, 1.25)
-		if _head != null:
-			_head.rotation.x = look_pitch
 	elif event.is_action_pressed("interact") and current_interact_action != &"":
 		interaction_requested.emit(current_interact_action)
 	elif event.is_action_pressed("torch_toggle") and _player_state != null:
@@ -54,24 +78,30 @@ func _physics_process(delta: float) -> void:
 	if _player_state == null:
 		return
 
-	_player_state.breathing = Input.is_action_pressed("breathe")
+	var breathing: bool = Input.is_action_pressed("breathe")
+	_player_state.breathing = breathing
+	if breathing != _was_breathing:
+		_was_breathing = breathing
+		breath.emit(breathing)
 
 	if _torch != null:
 		_torch.visible = _player_state.torch_on and _player_state.battery > 0.0
 
 	var input_vec: Vector2 = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
-	if is_locked_in_seat:
-		velocity.x = 0.0
-		velocity.z = 0.0
-	else:
-		var spd: float = GameData.get_balance("player", "walk_speed", 2.4)
-		if Input.is_action_pressed("run"):
-			spd = GameData.get_balance("player", "run_speed", 3.8)
+	var running: bool = Input.is_action_pressed("run") and not is_locked_in_seat
+	var target_spd: float = 0.0
+	if not is_locked_in_seat:
+		target_spd = GameData.get_balance("player", "walk_speed", 2.4)
+		if running:
+			target_spd = GameData.get_balance("player", "run_speed", 3.8)
 		elif Input.is_action_pressed("crouch"):
-			spd = GameData.get_balance("player", "crouch_speed", 1.3)
-		var dir: Vector3 = (transform.basis * Vector3(input_vec.x, 0.0, input_vec.y)).normalized()
-		velocity.x = dir.x * spd
-		velocity.z = dir.z * spd
+			target_spd = GameData.get_balance("player", "crouch_speed", 1.3)
+	var wish: Vector3 = (transform.basis * Vector3(input_vec.x, 0.0, input_vec.y)).normalized() * target_spd
+	# Ease into and out of steps instead of snapping to full speed (weight on a moving floor).
+	var rate: float = _c("accel_mps2") if wish.length_squared() > 0.01 else _c("decel_mps2")
+	_move_vel = _move_vel.move_toward(Vector2(wish.x, wish.z), rate * delta)
+	velocity.x = _move_vel.x
+	velocity.z = _move_vel.y
 
 	if not is_on_floor():
 		velocity.y -= 18.0 * delta
@@ -88,7 +118,7 @@ func _physics_process(delta: float) -> void:
 		position.x = clampf(position.x, -4.8, 1.55)
 		position.z = clampf(position.z, -12.0, 12.0)
 
-	# Smooth eye height & subtle rail sway
+	# Smooth eye height
 	if _player_state.posture == &"sit":
 		_target_eye_y = GameData.get_balance("player", "eye_height_sit", 1.08)
 	elif Input.is_action_pressed("crouch"):
@@ -96,15 +126,70 @@ func _physics_process(delta: float) -> void:
 	else:
 		_target_eye_y = GameData.get_balance("player", "eye_height_stand", 1.62)
 
-	if _head != null:
-		_head.position.y = lerpf(_head.position.y, _target_eye_y, delta * 9.0)
-		if Config.camera_sway_enabled and train_speed_mps > 0.5:
-			_sway_time += delta * lerpf(1.0, 3.6, clampf(train_speed_mps / 22.0, 0.0, 1.0))
-			_head.rotation.z = sin(_sway_time * 1.3) * 0.014 * clampf(train_speed_mps / 18.0, 0.0, 1.0)
-		else:
-			_head.rotation.z = lerpf(_head.rotation.z, 0.0, delta * 6.0)
-
+	_update_camera_motion(delta, running)
 	_update_context_prompt()
+
+
+## Head-bob, footsteps, train inertia, idle breathing, door buffeting and FOV (balance.json → camera).
+func _update_camera_motion(delta: float, running: bool) -> void:
+	if _head == null:
+		return
+	_idle_time += delta
+	var sway_on: bool = Config.camera_sway_enabled
+	var ground_spd: float = Vector2(velocity.x, velocity.z).length()
+
+	# Head-bob: phase advances with distance walked, so steps match ground speed.
+	var stride: float = _c("stride_run_m") if running else _c("stride_walk_m")
+	var moving: bool = ground_spd > 0.25 and is_on_floor()
+	_bob_amount = move_toward(_bob_amount, 1.0 if moving else 0.0, delta * 4.0)
+	if moving:
+		var prev: float = _bob_phase
+		_bob_phase += ground_spd / stride * PI * delta
+		if floorf(prev / PI) != floorf(_bob_phase / PI):
+			footstep.emit(running)
+	var bob_k: float = (_c("bob_run_m") if running else _c("bob_walk_m")) * _bob_amount if sway_on else 0.0
+	var bob_y: float = -absf(sin(_bob_phase)) * bob_k
+	var bob_x: float = sin(_bob_phase) * bob_k * 0.6
+
+	# Idle breathing (slower and deeper while holding breath is released, faster with Dhadkan).
+	var calm: float = 1.0 - clampf(_player_state.dhadkan / 100.0, 0.0, 1.0)
+	var breath_rate: float = lerpf(_c("breath_hz_scared"), _c("breath_hz_calm"), calm)
+	var breath_y: float = sin(_idle_time * TAU * breath_rate) * _c("breath_m") * (1.0 - _bob_amount) if sway_on else 0.0
+
+	# Train inertia: braking pitches the view forward, pulling away pitches it back.
+	var accel: float = (train_speed_mps - _prev_train_speed) / maxf(delta, 0.0001)
+	_prev_train_speed = train_speed_mps
+	var inertia_target: float = clampf(-accel * _c("inertia_pitch_per_mps2"), -_c("inertia_pitch_max_rad"), _c("inertia_pitch_max_rad"))
+	_inertia_pitch = lerpf(_inertia_pitch, inertia_target if sway_on else 0.0, delta * 3.0)
+
+	_jolt_offset = move_toward(_jolt_offset, 0.0, delta * 0.16)
+	_jolt_roll = lerpf(_jolt_roll, 0.0, delta * 10.0)
+	_head.position.y = lerpf(_head.position.y, _target_eye_y, delta * 9.0) - _jolt_offset
+	if _camera != null:
+		_camera.position = Vector3(bob_x, bob_y + breath_y, 0.0)
+
+	# Rail sway (stronger hanging at the open door, where the wind buffets the body).
+	var roll: float = 0.0
+	if sway_on and train_speed_mps > 0.5:
+		var spd_n: float = clampf(train_speed_mps / 22.0, 0.0, 1.0)
+		var door_k: float = 1.0 + get_door_proximity() * _c("door_sway_mult")
+		_sway_time += delta * lerpf(1.0, 3.6, spd_n)
+		roll = (sin(_sway_time * 1.3) * _c("sway_roll_rad") + sin(_sway_time * 5.7) * _c("sway_roll_rad") * 0.25 * get_door_proximity()) * spd_n * door_k
+	_head.rotation.z = lerpf(_head.rotation.z, roll + _jolt_roll, delta * 8.0)
+	_head.rotation.x = look_pitch + _inertia_pitch
+
+	if _camera != null:
+		var fov_target: float = _base_fov + (_c("fov_run_kick") if running and ground_spd > 1.0 else 0.0)
+		_camera.fov = lerpf(_camera.fov, fov_target, delta * 5.0)
+
+
+func _c(key: String) -> float:
+	return float(_cam.get(key, 0.0))
+
+
+## The node at the player's eyes (what staring passengers turn their heads to follow).
+func get_look_target() -> Node3D:
+	return _head
 
 
 ## Returns 0..1 proximity to the nearest open doorway.
@@ -165,7 +250,7 @@ func _build_rig() -> void:
 
 	_camera = Camera3D.new()
 	_camera.name = "Camera3D"
-	_camera.fov = 72.0
+	_camera.fov = _base_fov
 	_camera.near = 0.08
 	_camera.far = 260.0
 	_head.add_child(_camera)

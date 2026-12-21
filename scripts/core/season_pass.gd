@@ -14,6 +14,7 @@ var data: Dictionary = {
 	"previous_selves": [],
 	"unlocks": [],
 	"coach13_escapes": 0,
+	"prologue_seen": false,
 }
 
 

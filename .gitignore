@@ -15,3 +15,8 @@ __pycache__/
 .env
 *.keystore
 butler_credentials
+# CC0 photo-scan cache (re-downloaded by tools/blender/generate_photo_textures.py)
+source_assets/textures_src/
+*.blend1
+# CC0 MakeHuman source cache (re-downloaded by tools/blender/fetch_makehuman.py)
+source_assets/makehuman_src/

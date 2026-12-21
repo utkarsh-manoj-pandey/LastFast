@@ -15,6 +15,7 @@ const PRESET_SPECS: Dictionary = {
 		"post_full": false,
 		"neend_blur": false,
 		"per_vertex": true,
+		"glow": false,
 	},
 	&"low": {
 		"target_height": 540,
@@ -27,6 +28,7 @@ const PRESET_SPECS: Dictionary = {
 		"post_full": true,
 		"neend_blur": true,
 		"per_vertex": true,
+		"glow": false,
 	},
 	&"medium": {
 		"target_height": 720,
@@ -39,6 +41,7 @@ const PRESET_SPECS: Dictionary = {
 		"post_full": true,
 		"neend_blur": true,
 		"per_vertex": false,
+		"glow": true,
 	},
 	&"high": {
 		"target_height": 0,
@@ -51,6 +54,7 @@ const PRESET_SPECS: Dictionary = {
 		"post_full": true,
 		"neend_blur": true,
 		"per_vertex": false,
+		"glow": true,
 	},
 }
 

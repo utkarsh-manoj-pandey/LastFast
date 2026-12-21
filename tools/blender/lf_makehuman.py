@@ -1,0 +1,956 @@
+"""Realistic characters from CC0 MakeHuman data (no add-ons, no MakeHuman program code).
+
+Data (CC0 1.0, fetched by fetch_makehuman.py into source_assets/makehuman_src/):
+  base mesh hm08, macro body targets, default skeleton + weights, skins, clothes, hair,
+  eyebrows, eyelashes, eyes.
+
+Pipeline per character (all in this module, run inside headless Blender):
+  1. morph the base mesh with macro targets (gender / age / muscle / weight / height / ethnicity mix)
+  2. fit clothes, shoes, hair, brows, lashes and eyes with their .mhclo barycentric references,
+     hide body skin under clothes (delete_verts), decimate each part to the §10.3 budget
+  3. collapse the 163 MakeHuman bones into the 13-bone LAST FAST rig (lf_human.BONES) and pose
+     the body into the rig's rest pose (standing, arms down / seated on a bench) with
+     volume-preserving skinning, so every lf_anim clip keeps working unchanged
+  4. bake skin, cloth (diffuse × AO), hair/brow/lash alpha and a self-AO pass into one
+     1024² atlas (+ tangent-space normal atlas), single alpha-clipped material
+Coordinates: MakeHuman is Y-up, decimetres, face +Z → Blender Z-up, metres, face +Y.
+"""
+from __future__ import annotations
+
+import json
+import math
+import os
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import bmesh
+import bpy
+import numpy as np
+from mathutils import Matrix, Vector
+
+import lf_human as H
+from lf_common import ROOT, _enable_gpu_cycles, link_to_collection
+
+MH = ROOT / "source_assets" / "makehuman_src"
+SYS = MH / "system"
+ATLAS_PX = 1024
+FACE_UV_BOOST = 2.1        # head/hair islands get this much more texel density than cloth
+SELF_AO_STRENGTH = 0.0     # off: decimated skin left under clothes reads as blotchy occlusion;
+                           # MakeHuman cloth textures already carry hand-made AO
+SELF_AO_DISTANCE_M = 0.10  # contact shadows only (collar, chin, armpits), not whole-limb shading
+EYE_TINT = (0.62, 0.52, 0.46)  # MakeHuman "brown" darkened toward the dark-brown irises of the cast
+BAKE_CAGE_M = 0.012        # high → low bake: ray start above the low surface
+BAKE_RAY_M = 0.06          # ... and how far it may travel to find the full-resolution surface
+
+# MakeHuman bone → LAST FAST bone (weights are summed per target bone).
+_SPINE = {"root": "hips", "spine05": "hips", "spine04": "hips", "pelvis.L": "hips", "pelvis.R": "hips",
+          "spine03": "spine", "spine02": "spine", "spine01": "chest", "breast.L": "chest", "breast.R": "chest",
+          "clavicle.L": "chest", "clavicle.R": "chest", "shoulder01.L": "chest", "shoulder01.R": "chest"}
+
+
+def _our_bone(mh_bone: str) -> str:
+    if mh_bone in _SPINE:
+        return _SPINE[mh_bone]
+    side = "_l" if mh_bone.endswith(".L") else ("_r" if mh_bone.endswith(".R") else "")
+    stem = mh_bone[:-2] if side else mh_bone
+    if stem.startswith("upperarm"):
+        return "arm" + side
+    if stem.startswith(("lowerarm", "wrist", "metacarpal", "finger")):
+        return "forearm" + side
+    if stem.startswith("upperleg"):
+        return "leg" + side
+    if stem.startswith(("lowerleg", "foot", "toe")):
+        return "shin" + side
+    return "head"  # neck, head, jaw, eyes, lids, tongue and all face bones
+
+
+BONE_NAMES = [b for b, _p in H.BONES]
+BONE_IDX = {b: i for i, b in enumerate(BONE_NAMES)}
+
+
+# --- data loading (cached per Blender process) -------------------------------------------
+
+class _Base:
+    def __init__(self) -> None:
+        v, vt, faces, fuv = [], [], [], []
+        group = None
+        with open(MH / "data/3dobjs/base.obj") as fh:
+            for line in fh:
+                if line.startswith("v "):
+                    v.append([float(x) for x in line.split()[1:4]])
+                elif line.startswith("vt "):
+                    vt.append([float(x) for x in line.split()[1:3]])
+                elif line.startswith("g "):
+                    group = line.split()[1]
+                elif line.startswith("f ") and group == "body":
+                    idx = [p.split("/") for p in line.split()[1:]]
+                    faces.append([int(p[0]) - 1 for p in idx])
+                    fuv.append([int(p[1]) - 1 for p in idx])
+        self.verts = np.array(v, dtype=np.float64)
+        self.uvs = np.array(vt, dtype=np.float64)
+        self.faces, self.face_uvs = faces, fuv
+        sk = json.load(open(MH / "data/rigs/default.mhskel"))
+        self.joint_verts = {k: np.array(vs) for k, vs in sk["joints"].items()}
+        self.bones = sk["bones"]
+        w = json.load(open(MH / "data/rigs/default_weights.mhw"))["weights"]
+        self.weights = np.zeros((len(v), len(BONE_NAMES)), dtype=np.float64)
+        for mh_bone, pairs in w.items():
+            col = BONE_IDX[_our_bone(mh_bone)]
+            for vi, wt in pairs:
+                self.weights[vi, col] += wt
+        s = self.weights.sum(1, keepdims=True)
+        s[s == 0] = 1.0
+        self.weights /= s
+
+
+_BASE: _Base | None = None
+_TARGETS: dict[str, tuple[np.ndarray, np.ndarray]] = {}
+
+
+def base() -> _Base:
+    global _BASE
+    if _BASE is None:
+        _BASE = _Base()
+    return _BASE
+
+
+def available() -> bool:
+    return (MH / "data/3dobjs/base.obj").exists() and SYS.exists()
+
+
+def _target(rel: str) -> tuple[np.ndarray, np.ndarray] | None:
+    if rel in _TARGETS:
+        return _TARGETS[rel]
+    p = MH / "data/targets/macrodetails" / rel
+    if not p.exists():
+        return None
+    idx, d = [], []
+    with open(p) as fh:
+        for line in fh:
+            if line[:1].isdigit():
+                t = line.split()
+                idx.append(int(t[0]))
+                d.append([float(t[1]), float(t[2]), float(t[3])])
+    _TARGETS[rel] = (np.array(idx, dtype=np.int64), np.array(d, dtype=np.float64).reshape(-1, 3))
+    return _TARGETS[rel]
+
+
+def _tri(v: float, names: tuple[str, str, str]) -> list[tuple[str, float]]:
+    """0..1 slider with 0.5 = average → weights for (min, average, max) targets."""
+    lo, mid, hi = max(0.0, 1.0 - 2.0 * v), 1.0 - abs(v - 0.5) * 2.0, max(0.0, 2.0 * v - 1.0)
+    return [(n, w) for n, w in zip(names, (lo, mid, hi)) if w > 1e-6]
+
+
+@dataclass
+class Body:
+    """Macro sliders (MakeHuman semantics). age_years: 25 = young adult, 90 = 'old' target."""
+    male: float = 1.0
+    age_years: float = 32.0
+    muscle: float = 0.5
+    weight: float = 0.5
+    height: float = 0.5
+    african: float = 0.34
+    asian: float = 0.33
+    caucasian: float = 0.33
+
+
+def morph(b: Body) -> np.ndarray:
+    V = base().verts.copy()
+    a = 0.5 + max(0.0, b.age_years - 25.0) / 65.0 * 0.5
+    ages = [("young", 1.0 - (a - 0.5) * 2.0), ("old", (a - 0.5) * 2.0)]
+    genders = [("female", 1.0 - b.male), ("male", b.male)]
+    muscles = _tri(b.muscle, ("minmuscle", "averagemuscle", "maxmuscle"))
+    weights = _tri(b.weight, ("minweight", "averageweight", "maxweight"))
+    heights = [(n, w) for n, w in (("minheight", max(0.0, 1.0 - 2.0 * b.height)), ("maxheight", max(0.0, 2.0 * b.height - 1.0))) if w > 1e-6]
+    races = [("african", b.african), ("asian", b.asian), ("caucasian", b.caucasian)]
+    jobs: list[tuple[str, float]] = []
+    for g, gw in genders:
+        for ag, aw in ages:
+            if gw * aw < 1e-6:
+                continue
+            for r, rw in races:
+                jobs.append((f"{r}-{g}-{ag}.target", rw * gw * aw))
+            for m, mw in muscles:
+                for wn, ww in weights:
+                    jobs.append((f"universal-{g}-{ag}-{m}-{wn}.target", gw * aw * mw * ww))
+                    for h, hw in heights:
+                        jobs.append((f"height/{g}-{ag}-{m}-{wn}-{h}.target", gw * aw * mw * ww * hw))
+    for rel, w in jobs:
+        if w < 1e-6:
+            continue
+        t = _target(rel)
+        if t is not None and len(t[0]) > 0:
+            V[t[0]] += t[1] * w
+    return V
+
+
+def to_bl(p: np.ndarray) -> np.ndarray:
+    """MakeHuman (x, y, z) decimetres, Y-up, face +Z → Blender metres, Z-up, face +Y."""
+    out = np.empty_like(p)
+    out[..., 0] = -p[..., 0] * 0.1
+    out[..., 1] = p[..., 2] * 0.1
+    out[..., 2] = p[..., 1] * 0.1
+    return out
+
+
+# --- proxies (.mhclo) ----------------------------------------------------------------------
+
+@dataclass
+class Proxy:
+    path: Path
+    idx: np.ndarray            # (n, 3) base vertex refs
+    w: np.ndarray              # (n, 3) barycentric weights
+    off: np.ndarray            # (n, 3) offsets in MH units (scaled per axis)
+    scale_refs: dict           # axis -> (i, j, den)
+    delete: set
+    verts_uv: list             # obj vt list
+    faces: list                # [(v idx...), ...]
+    face_uvs: list
+    material: dict
+
+
+def _mhmat(path: Path) -> dict:
+    out = {"dir": path.parent}
+    if not path.exists():
+        return out
+    for line in open(path, errors="ignore"):
+        t = line.split()
+        if len(t) >= 2 and t[0] in ("diffuseTexture", "normalmapTexture", "aomapTexture", "transparent", "backfaceCull"):
+            out[t[0]] = t[1]
+    return out
+
+
+def load_proxy(rel_dir: str) -> Proxy:
+    d = SYS / rel_dir
+    mhclo = next(d.glob("*.mhclo"))
+    idx, w, off, scale, delete = [], [], [], {}, set()
+    obj_file, material = None, None
+    mode = None
+    for raw in open(mhclo, errors="ignore"):
+        line = raw.split("#", 1)[0].strip()
+        if not line:
+            continue
+        t = line.split()
+        if t[0] == "verts":
+            mode = "verts"
+            continue
+        if t[0] == "delete_verts":
+            mode = "delete"
+            continue
+        if mode == "verts" and t[0].lstrip("-").isdigit():
+            if len(t) == 1:
+                i = int(t[0])
+                idx.append((i, i, i)); w.append((1.0, 0.0, 0.0)); off.append((0.0, 0.0, 0.0))
+                continue
+            if len(t) >= 9:
+                idx.append(tuple(int(x) for x in t[0:3]))
+                w.append(tuple(float(x) for x in t[3:6]))
+                off.append(tuple(float(x) for x in t[6:9]))
+                continue
+        if mode == "delete" and (t[0].isdigit() or t[0] == "-"):
+            k = 0
+            while k < len(t):
+                if k + 2 < len(t) and t[k + 1] == "-":
+                    delete.update(range(int(t[k]), int(t[k + 2]) + 1))
+                    k += 3
+                else:
+                    if t[k].isdigit():
+                        delete.add(int(t[k]))
+                    k += 1
+            continue
+        if t[0] == "obj_file":
+            obj_file = t[1]
+        elif t[0] == "material":
+            material = t[1]
+        elif t[0] in ("x_scale", "y_scale", "z_scale") and len(t) >= 4:
+            scale[t[0][0]] = (int(t[1]), int(t[2]), float(t[3]))
+    vt, faces, fuv = [], [], []
+    for line in open(d / obj_file, errors="ignore"):
+        if line.startswith("vt "):
+            vt.append([float(x) for x in line.split()[1:3]])
+        elif line.startswith("f "):
+            parts = [p.split("/") for p in line.split()[1:]]
+            faces.append([int(p[0]) - 1 for p in parts])
+            fuv.append([int(p[1]) - 1 if len(p) > 1 and p[1] else 0 for p in parts])
+    return Proxy(mhclo, np.array(idx), np.array(w), np.array(off), scale, delete, vt, faces, fuv,
+                 _mhmat((d / material).resolve()) if material else {"dir": d})
+
+
+def fit_proxy(p: Proxy, V: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    sc = np.ones(3)
+    for ax, k in (("x", 0), ("y", 1), ("z", 2)):
+        if ax in p.scale_refs:
+            i, j, den = p.scale_refs[ax]
+            sc[k] = abs(V[i, k] - V[j, k]) / den
+    pos = (V[p.idx] * p.w[..., None]).sum(1) + p.off * sc
+    W = (base().weights[p.idx] * p.w[..., None]).sum(1)
+    s = W.sum(1, keepdims=True)
+    s[s == 0] = 1.0
+    return pos, W / s
+
+
+# --- texture clean-up: no logos on anything we ship (CLAUDE.md: no real brands) ----------------
+
+# texture stem -> fraction of image height (from the bottom, Blender pixel order) holding the
+# plain T-shirt panel whose printed MakeHuman logo must be painted out
+LOGO_CLEAN: dict[str, float] = {"male_casualsuit06_diffuse": 0.52}
+
+
+def _box_blur(a: np.ndarray, r: int) -> np.ndarray:
+    """Separable box blur via cumulative sums (edges clamped)."""
+    out = a
+    for axis in (0, 1):
+        pad = [(0, 0)] * out.ndim
+        pad[axis] = (r + 1, r)
+        c = np.cumsum(np.pad(out, pad, mode="edge"), axis=axis)
+        hi = np.take(c, np.arange(2 * r + 1, c.shape[axis]), axis=axis)
+        lo = np.take(c, np.arange(0, c.shape[axis] - 2 * r - 1), axis=axis)
+        out = (hi - lo) / (2 * r + 1)
+    return out
+
+
+def _clean_texture(path: Path) -> Path:
+    stem = path.stem
+    if stem not in LOGO_CLEAN:
+        return path
+    out = MH / "derived" / f"{stem}_clean.png"
+    if out.exists():
+        return out
+    out.parent.mkdir(parents=True, exist_ok=True)
+    im = bpy.data.images.load(str(path))
+    w, h = im.size
+    px = np.empty(w * h * 4, dtype=np.float32)
+    im.pixels.foreach_get(px)
+    px = px.reshape(h, w, 4)
+    y0 = int(h * LOGO_CLEAN[stem])
+    reg = px[y0:, :, :3]
+    lum = reg.mean(-1)
+    sat = reg.max(-1) - reg.min(-1)
+    base_l = float(np.median(lum))
+    mask = (sat > 0.10) | (lum < base_l - 0.10)
+    for _i in range(8):  # dilate so anti-aliased logo edges go too
+        mask = mask | np.roll(mask, 1, 0) | np.roll(mask, -1, 0) | np.roll(mask, 1, 1) | np.roll(mask, -1, 1)
+    keep = (~mask).astype(np.float32)[..., None]
+    fill = reg.copy()
+    for r in (12, 32, 96):  # normalized convolution, widening until every hole is filled
+        num = _box_blur(reg * keep, r)
+        den = _box_blur(keep, r)
+        ok = den[..., 0] > 0.05
+        fill = np.where((mask & ok)[..., None], num / np.maximum(den, 1e-4), fill)
+    reg[mask] = fill[mask]
+    px[y0:, :, :3] = reg
+    im.pixels.foreach_set(px.ravel())
+    im.filepath_raw = str(out)
+    im.file_format = "PNG"
+    im.save()
+    bpy.data.images.remove(im)
+    return out
+
+
+# --- Blender mesh construction --------------------------------------------------------------
+
+def _mesh_part(name: str, col, co_mh: np.ndarray, faces: list, face_uvs: list, uvs, W: np.ndarray,
+               mat: bpy.types.Material) -> bpy.types.Object:
+    used = sorted({i for f in faces for i in f})
+    remap = {o: n for n, o in enumerate(used)}
+    co = to_bl(co_mh[used])
+    me = bpy.data.meshes.new(name)
+    me.from_pydata([tuple(c) for c in co], [], [[remap[i] for i in f] for f in faces])
+    uv = me.uv_layers.new(name="src")
+    loops = [uvi for fu in face_uvs for uvi in fu]
+    flat = np.array([uvs[i] if i < len(uvs) else (0.0, 0.0) for i in loops], dtype=np.float32)
+    uv.data.foreach_set("uv", flat.ravel())
+    me.materials.append(mat)
+    for p in me.polygons:
+        p.use_smooth = True
+    obj = bpy.data.objects.new(name, me)
+    link_to_collection(obj, col)
+    for b in BONE_NAMES:
+        obj.vertex_groups.new(name=b)
+    for new_i, old_i in enumerate(used):
+        for bi in np.nonzero(W[old_i] > 0.01)[0]:
+            obj.vertex_groups[int(bi)].add([new_i], float(W[old_i, bi]), "REPLACE")
+    return obj
+
+
+def _decimate(obj: bpy.types.Object, target_tris: int) -> None:
+    obj.data.calc_loop_triangles()
+    n = len(obj.data.loop_triangles)
+    if n <= target_tris:
+        return
+    mod = obj.modifiers.new("Decimate", "DECIMATE")
+    mod.ratio = target_tris / n
+    mod.use_collapse_triangulate = False
+    deps = bpy.context.evaluated_depsgraph_get()
+    new_me = bpy.data.meshes.new_from_object(obj.evaluated_get(deps), preserve_all_data_layers=True, depsgraph=deps)
+    obj.modifiers.remove(mod)
+    old = obj.data
+    obj.data = new_me
+    bpy.data.meshes.remove(old)
+    for p in new_me.polygons:
+        p.use_smooth = True
+
+
+def _img(path: Path, non_color: bool = False) -> bpy.types.Image | None:
+    if not path.exists():
+        return None
+    im = bpy.data.images.load(str(path), check_existing=True)
+    if non_color:
+        im.colorspace_settings.name = "Non-Color"
+    return im
+
+
+@dataclass
+class _BakeMat:
+    mat: bpy.types.Material
+    color: bpy.types.NodeSocket
+    alpha: bpy.types.NodeSocket
+    bsdf: bpy.types.Node
+    emit: bpy.types.Node
+    out: bpy.types.Node
+
+
+def _bake_material(name: str, info: dict, tint=(1.0, 1.0, 1.0), flat_color=None, saturation: float = 1.0) -> _BakeMat:
+    """Material used only for baking: src-UV textures → emission (colour / alpha passes) or BSDF (normals)."""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    emit = nt.nodes.new("ShaderNodeEmission")
+    bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
+    uvn = nt.nodes.new("ShaderNodeUVMap")
+    uvn.uv_map = "src"
+    d: Path = info.get("dir", SYS)
+    col_sock = None
+    alpha_sock = None
+    tex = _img(_clean_texture(d / info["diffuseTexture"])) if "diffuseTexture" in info and flat_color is None else None
+    if tex is not None:
+        tn = nt.nodes.new("ShaderNodeTexImage")
+        tn.image = tex
+        nt.links.new(uvn.outputs["UV"], tn.inputs["Vector"])
+        col_sock = tn.outputs["Color"]
+        alpha_sock = tn.outputs["Alpha"] if info.get("transparent", "False") == "True" else None
+    ao = _img(d / info["aomapTexture"], True) if "aomapTexture" in info else None
+    mix = nt.nodes.new("ShaderNodeMix")
+    mix.data_type = "RGBA"
+    mix.blend_type = "MULTIPLY"
+    mix.inputs["Factor"].default_value = 1.0
+    if col_sock is not None:
+        nt.links.new(col_sock, mix.inputs["A"])
+    else:
+        mix.inputs["A"].default_value = (*(flat_color or (0.5, 0.5, 0.5)), 1.0)
+    mix.inputs["B"].default_value = (*tint, 1.0)
+    color = mix.outputs["Result"]
+    if ao is not None:
+        an = nt.nodes.new("ShaderNodeTexImage")
+        an.image = ao
+        nt.links.new(uvn.outputs["UV"], an.inputs["Vector"])
+        mix2 = nt.nodes.new("ShaderNodeMix")
+        mix2.data_type = "RGBA"
+        mix2.blend_type = "MULTIPLY"
+        mix2.inputs["Factor"].default_value = 0.85
+        nt.links.new(color, mix2.inputs["A"])
+        nt.links.new(an.outputs["Color"], mix2.inputs["B"])
+        color = mix2.outputs["Result"]
+    if saturation != 1.0:
+        hs = nt.nodes.new("ShaderNodeHueSaturation")
+        hs.inputs["Saturation"].default_value = saturation
+        nt.links.new(color, hs.inputs["Color"])
+        color = hs.outputs["Color"]
+    nt.links.new(color, bsdf.inputs["Base Color"])
+    nrm = _img(d / info["normalmapTexture"], True) if "normalmapTexture" in info else None
+    if nrm is not None:
+        nn = nt.nodes.new("ShaderNodeTexImage")
+        nn.image = nrm
+        nt.links.new(uvn.outputs["UV"], nn.inputs["Vector"])
+        nm = nt.nodes.new("ShaderNodeNormalMap")
+        nm.uv_map = "src"
+        nm.inputs["Strength"].default_value = 0.8
+        nt.links.new(nn.outputs["Color"], nm.inputs["Color"])
+        nt.links.new(nm.outputs["Normal"], bsdf.inputs["Normal"])
+    if alpha_sock is None:
+        val = nt.nodes.new("ShaderNodeValue")
+        val.outputs[0].default_value = 1.0
+        alpha_sock = val.outputs[0]
+    nt.links.new(emit.outputs["Emission"], out.inputs["Surface"])
+    return _BakeMat(m, color, alpha_sock, bsdf, emit, out)
+
+
+# --- posing into the rig rest pose ----------------------------------------------------------
+
+def _dir(a, b) -> Vector:
+    return (Vector(b) - Vector(a)).normalized()
+
+
+def _target_dirs(seated: bool) -> dict[str, Vector]:
+    """Bone directions taken from lf_human's verified standing / seated pose tables."""
+    p = H.seated_pose() if seated else H.standing_pose()
+    lay = H.bone_layout(p)
+    want = ["arm_l", "forearm_l", "arm_r", "forearm_r", "leg_l", "shin_l", "leg_r", "shin_r"]
+    if seated:
+        want += ["hips", "spine", "chest"]
+    return {b: _dir(*lay[b]) for b in want}
+
+
+def _rest_joints(V_bl: np.ndarray) -> dict[str, tuple[Vector, Vector]]:
+    B = base()
+
+    def j(name: str) -> Vector:
+        return Vector(to_bl(V_bl_mh[B.joint_verts[name]]).mean(0))
+
+    V_bl_mh = V_bl  # MH coordinates (morphed)
+
+    def bone(mh: str) -> tuple[Vector, Vector]:
+        d = B.bones[mh]
+        return j(d["head"]), j(d["tail"])
+
+    head_top = bone("head")[1]
+    out = {
+        "hips": (bone("spine05")[0], bone("spine03")[0]),
+        "spine": (bone("spine03")[0], bone("spine01")[0]),
+        "chest": (bone("spine01")[0], bone("neck01")[0]),
+        "head": (bone("neck01")[0], head_top),
+    }
+    for s, S in (("_l", ".L"), ("_r", ".R")):
+        out["arm" + s] = (bone("upperarm01" + S)[0], bone("lowerarm01" + S)[0])
+        out["forearm" + s] = (bone("lowerarm01" + S)[0], bone("finger3-1" + S)[0])
+        out["leg" + s] = (bone("upperleg01" + S)[0], bone("lowerleg01" + S)[0])
+        out["shin" + s] = (bone("lowerleg01" + S)[0], bone("foot" + S)[0])
+    out["_neck_top"] = (bone("head")[0], bone("head")[0])
+    out["_toe_l"] = (bone("toe1-1.L")[0], bone("toe1-1.L")[0])
+    out["_toe_r"] = (bone("toe1-1.R")[0], bone("toe1-1.R")[0])
+    return out
+
+
+def _pose_parts(parts: list[bpy.types.Object], rest: dict, seated: bool, col) -> dict[str, Vector]:
+    """Rigid per-bone rotations (parent-first) toward the target directions, applied with a
+    preserve-volume armature; returns the posed joint table for the final rig."""
+    dirs = _target_dirs(seated)
+    parent = dict(H.BONES)
+    R: dict[str, Matrix] = {"root": Matrix.Identity(3)}
+    head_pos: dict[str, Vector] = {"root": Vector((0, 0, 0))}
+    rest_head = {b: rest[b][0] for b in BONE_NAMES if b != "root"}
+    rest_head["root"] = Vector((0, 0, 0))
+    for b in BONE_NAMES[1:]:
+        p = parent[b]
+        Rp = R[p]
+        if b == "hips":
+            hp = rest_head["hips"].copy()
+        else:
+            hp = Rp @ (rest_head[b] - rest_head[p]) + head_pos[p]
+        cur = Rp @ (rest[b][1] - rest[b][0]).normalized()
+        q = cur.rotation_difference(dirs[b]).to_matrix() if b in dirs else Matrix.Identity(3)
+        R[b] = q @ Rp
+        head_pos[b] = hp
+
+    # temporary armature in the MakeHuman rest layout
+    arm_data = bpy.data.armatures.new("PoseTmpData")
+    arm = bpy.data.objects.new("PoseTmp", arm_data)
+    col.objects.link(arm)
+    bpy.context.view_layer.objects.active = arm
+    bpy.ops.object.mode_set(mode="EDIT")
+    for b, pb in H.BONES:
+        eb = arm_data.edit_bones.new(b)
+        if b == "root":
+            eb.head, eb.tail = (0, 0, 0), (0, 0.15, 0)
+        else:
+            eb.head, eb.tail = rest[b]
+        if pb is not None:
+            eb.parent = arm_data.edit_bones[pb]
+    bpy.ops.object.mode_set(mode="OBJECT")
+    for b in BONE_NAMES:
+        pbone = arm.pose.bones[b]
+        rest_m = arm.data.bones[b].matrix_local
+        X = Matrix.Translation(head_pos[b]) @ R[b].to_4x4() @ Matrix.Translation(-rest_head[b])
+        pbone.matrix = X @ rest_m
+        bpy.context.view_layer.update()
+    for o in parts:
+        mod = o.modifiers.new("PoseTmp", "ARMATURE")
+        mod.object = arm
+        mod.use_deform_preserve_volume = True
+    bpy.context.view_layer.update()
+    deps = bpy.context.evaluated_depsgraph_get()
+    for o in parts:
+        new_me = bpy.data.meshes.new_from_object(o.evaluated_get(deps), preserve_all_data_layers=True, depsgraph=deps)
+        o.modifiers.clear()
+        old = o.data
+        o.data = new_me
+        bpy.data.meshes.remove(old)
+    bpy.data.objects.remove(arm, do_unlink=True)
+    bpy.data.armatures.remove(arm_data)
+
+    def posed(b: str, point: Vector) -> Vector:
+        return R[b] @ (point - rest_head[b]) + head_pos[b]
+
+    J = {
+        "pelvis": head_pos["hips"], "waist": head_pos["spine"], "chest": head_pos["chest"], "neck_base": head_pos["head"],
+        "neck_top": posed("head", rest["_neck_top"][0]),
+    }
+    top = posed("head", rest["head"][1])
+    J["head_c"] = top - Vector((0, 0, 0.14))
+    for s in ("_l", "_r"):
+        J["shoulder" + s] = head_pos["arm" + s]
+        J["elbow" + s] = head_pos["forearm" + s]
+        J["hand" + s] = posed("forearm" + s, rest["forearm" + s][1])
+        J["wrist" + s] = J["elbow" + s].lerp(J["hand" + s], 0.8)
+        J["hip" + s] = head_pos["leg" + s]
+        J["knee" + s] = head_pos["shin" + s]
+        J["ankle" + s] = posed("shin" + s, rest["shin" + s][1])
+        J["toe" + s] = posed("shin" + s, rest["_toe" + s][0])
+        J["heel" + s] = J["ankle" + s] + Vector((0, -0.05, -0.05))
+    return J
+
+
+# --- atlas bake ---------------------------------------------------------------------------
+
+def _dilate(px: np.ndarray, covered: np.ndarray, steps: int) -> np.ndarray:
+    """Grows covered texels outward (`steps` px) so mip-maps never bleed in empty atlas space."""
+    px = px.copy()
+    cov = covered.copy()
+    for _i in range(steps):
+        acc = np.zeros_like(px)
+        cnt = np.zeros(cov.shape, dtype=np.float32)
+        for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            c = np.roll(np.roll(cov, dy, 0), dx, 1)
+            acc += np.roll(np.roll(px, dy, 0), dx, 1) * c[..., None]
+            cnt += c
+        grow = (~cov) & (cnt > 0)
+        px[grow] = acc[grow] / cnt[grow][..., None]
+        cov = cov | grow
+    return px
+
+
+def _bake_atlas(lows: list, highs: list, bake_mats: list[_BakeMat], tag: str) -> tuple[bpy.types.Image, bpy.types.Image, np.ndarray]:
+    """Packs one atlas UV across the decimated parts, then bakes every part only from its own
+    full-resolution twin (no cross-part ray hits: hair cards never print onto cheeks), margin 0,
+    and dilates the seams in numpy. Returns (albedo, normal, coverage)."""
+    for lo in lows:
+        atlas = lo.data.uv_layers.new(name="atlas", do_init=True)
+        lo.data.uv_layers.active = atlas
+        atlas.active_render = True
+    # temporarily enlarge head/hair geometry so averaging gives those islands more texels
+    saved = []
+    for lo in lows:
+        me = lo.data
+        co = np.empty(len(me.vertices) * 3)
+        me.vertices.foreach_get("co", co)
+        co = co.reshape(-1, 3)
+        saved.append(co)
+        g = lo.vertex_groups.get("uvboost")
+        if g is None:
+            continue
+        m = np.array([any(x.group == g.index for x in v.groups) for v in me.vertices], dtype=bool)
+        if m.any():
+            big = co.copy()
+            c = co[m].mean(0)
+            big[m] = c + (co[m] - c) * FACE_UV_BOOST
+            me.vertices.foreach_set("co", big.ravel())
+    bpy.ops.object.select_all(action="DESELECT")
+    for lo in lows:
+        lo.select_set(True)
+    bpy.context.view_layer.objects.active = lows[0]
+    bpy.ops.object.mode_set(mode="EDIT")  # multi-object edit: one shared UV space
+    bpy.ops.mesh.select_all(action="SELECT")
+    bpy.ops.uv.select_all(action="SELECT")
+    bpy.ops.uv.average_islands_scale()
+    try:
+        bpy.ops.uv.pack_islands(rotate=True, margin=0.004, shape_method="CONCAVE", scale=True)
+    except TypeError:
+        bpy.ops.uv.pack_islands(rotate=True, margin=0.004)
+    bpy.ops.object.mode_set(mode="OBJECT")
+    for lo, co in zip(lows, saved):
+        lo.data.vertices.foreach_set("co", co.ravel())
+
+    scene = bpy.context.scene
+    scene.render.engine = "CYCLES"
+    _enable_gpu_cycles(scene)
+    scene.cycles.samples = 8
+    scene.render.bake.margin = 0
+    images = {}
+
+    def img(kind: str, non_color: bool) -> bpy.types.Image:
+        if kind not in images:
+            im = bpy.data.images.new(f"tmp_{tag}_{kind}", ATLAS_PX, ATLAS_PX, alpha=False)
+            if non_color:
+                im.colorspace_settings.name = "Non-Color"
+            images[kind] = im
+        im = images[kind]
+        for bm in bake_mats:
+            nt = bm.mat.node_tree
+            n = nt.nodes.get("BakeTarget") or nt.nodes.new("ShaderNodeTexImage")
+            n.name = "BakeTarget"
+            n.image = im
+            nt.nodes.active = n
+        return im
+
+    def route(kind: str) -> None:
+        for bm in bake_mats:
+            nt = bm.mat.node_tree
+            if kind == "color":
+                nt.links.new(bm.color, bm.emit.inputs["Color"])
+            elif kind == "alpha":
+                nt.links.new(bm.alpha, bm.emit.inputs["Color"])
+            elif kind == "cover":
+                bm.emit.inputs["Color"].default_value = (1.0, 1.0, 1.0, 1.0)
+                for l in list(bm.emit.inputs["Color"].links):
+                    nt.links.remove(l)
+            if kind == "normal":
+                nt.links.new(bm.bsdf.outputs["BSDF"], bm.out.inputs["Surface"])
+            else:
+                nt.links.new(bm.emit.outputs["Emission"], bm.out.inputs["Surface"])
+
+    s2a = {"use_selected_to_active": True, "cage_extrusion": BAKE_CAGE_M, "max_ray_distance": BAKE_RAY_M, "margin": 0}
+    for kind, bake_type, non_color in (("color", "EMIT", False), ("alpha", "EMIT", True), ("normal", "NORMAL", True), ("cover", "EMIT", True)):
+        img(kind, non_color)
+        route(kind)
+        for i, (lo, hi) in enumerate(zip(lows, highs)):
+            bpy.ops.object.select_all(action="DESELECT")
+            hi.select_set(True)
+            lo.select_set(True)
+            bpy.context.view_layer.objects.active = lo
+            extra = {"normal_space": "TANGENT"} if bake_type == "NORMAL" else {}
+            bpy.ops.object.bake(type=bake_type, use_clear=(i == 0), **s2a, **extra)
+
+    def arr(kind: str) -> np.ndarray:
+        px = np.empty(ATLAS_PX * ATLAS_PX * 4, dtype=np.float32)
+        images[kind].pixels.foreach_get(px)
+        return px.reshape(ATLAS_PX, ATLAS_PX, 4)
+
+    dbg = os.environ.get("LF_BAKE_DEBUG")
+    if dbg:
+        for k, im in images.items():
+            im.filepath_raw = f"{dbg}/{tag}_{k}.png"
+            im.file_format = "PNG"
+            im.save()
+    cover = arr("cover")[..., 0] > 0.5
+    rgba = arr("color")
+    rgba[..., 3] = arr("alpha")[..., 0]
+    rgba = _dilate(rgba, cover, 8)
+    nrm = _dilate(arr("normal"), cover, 8)
+    nrm[~_dilate(cover[..., None].astype(np.float32), cover, 8)[..., 0].astype(bool)] = (0.5, 0.5, 1.0, 1.0)
+    for im in images.values():
+        bpy.data.images.remove(im)
+    alb = bpy.data.images.new(f"tex_chr_{tag}_alb", ATLAS_PX, ATLAS_PX, alpha=True)
+    alb.pixels.foreach_set(rgba.ravel())
+    nim = bpy.data.images.new(f"tex_chr_{tag}_nrm", ATLAS_PX, ATLAS_PX, alpha=False)
+    nim.colorspace_settings.name = "Non-Color"
+    nim.pixels.foreach_set(nrm.ravel())
+    return alb, nim, cover
+
+
+def _bake_self_ao(obj: bpy.types.Object, alb: bpy.types.Image, cover: np.ndarray, tag: str) -> None:
+    """Cycles AO of the joined low body (contact shadow under chin, collars, armpits) × albedo."""
+    scene = bpy.context.scene
+    ao = bpy.data.images.new(f"tmp_{tag}_ao", ATLAS_PX, ATLAS_PX, alpha=False)
+    ao.colorspace_settings.name = "Non-Color"
+    for slot in obj.material_slots:
+        nt = slot.material.node_tree
+        n = nt.nodes.get("BakeTarget") or nt.nodes.new("ShaderNodeTexImage")
+        n.name = "BakeTarget"
+        n.image = ao
+        nt.nodes.active = n
+    bpy.ops.object.select_all(action="DESELECT")
+    obj.select_set(True)
+    bpy.context.view_layer.objects.active = obj
+    scene.cycles.samples = 48
+    if scene.world is None:
+        scene.world = bpy.data.worlds.new("BakeWorld")
+    old_dist = scene.world.light_settings.distance
+    scene.world.light_settings.distance = SELF_AO_DISTANCE_M
+    bpy.ops.object.bake(type="AO", use_selected_to_active=False, margin=0, use_clear=True)
+    scene.world.light_settings.distance = old_dist
+    o = np.empty(ATLAS_PX * ATLAS_PX * 4, dtype=np.float32)
+    ao.pixels.foreach_get(o)
+    o = _dilate(o.reshape(ATLAS_PX, ATLAS_PX, 4), cover, 8)[..., 0]
+    px = np.empty(ATLAS_PX * ATLAS_PX * 4, dtype=np.float32)
+    alb.pixels.foreach_get(px)
+    px = px.reshape(ATLAS_PX, ATLAS_PX, 4)
+    px[..., :3] *= (1.0 - SELF_AO_STRENGTH * (1.0 - o))[..., None]
+    alb.pixels.foreach_set(px.ravel())
+    bpy.data.images.remove(ao)
+    scene.cycles.samples = 8
+
+
+def _final_material(tag: str, alb: bpy.types.Image, nrm: bpy.types.Image) -> bpy.types.Material:
+    m = bpy.data.materials.new(f"mat_chr_{tag}")
+    m.use_nodes = True
+    m.use_backface_culling = False
+    nt = m.node_tree
+    bsdf = nt.nodes.get("Principled BSDF")
+    t = nt.nodes.new("ShaderNodeTexImage")
+    t.image = alb
+    nt.links.new(t.outputs["Color"], bsdf.inputs["Base Color"])
+    rnd = nt.nodes.new("ShaderNodeMath")
+    rnd.operation = "ROUND"
+    nt.links.new(t.outputs["Alpha"], rnd.inputs[0])
+    nt.links.new(rnd.outputs[0], bsdf.inputs["Alpha"])
+    n = nt.nodes.new("ShaderNodeTexImage")
+    n.image = nrm
+    nm = nt.nodes.new("ShaderNodeNormalMap")
+    nt.links.new(n.outputs["Color"], nm.inputs["Color"])
+    nt.links.new(nm.outputs["Normal"], bsdf.inputs["Normal"])
+    bsdf.inputs["Roughness"].default_value = 0.72
+    if "Specular IOR Level" in bsdf.inputs:
+        bsdf.inputs["Specular IOR Level"].default_value = 0.35
+    try:
+        m.surface_render_method = "DITHERED"
+    except AttributeError:
+        pass
+    return m
+
+
+# --- public API ---------------------------------------------------------------------------
+
+@dataclass
+class Look:
+    """Everything that makes one character. Paths are relative to the system asset folder."""
+    body: Body
+    skin: str                              # e.g. "skins/young_african_male/young_darkskinned_male_diffuse.png"
+    clothes: list[str]                     # e.g. ["clothes/male_casualsuit03", "clothes/shoes04"]
+    hair: str | None = "hair/short02"
+    eyebrows: str | None = "eyebrows/eyebrow001"
+    eyelashes: str | None = "eyelashes/eyelashes01"
+    eyes: str = "brown"
+    skin_tint: tuple[float, float, float] = (1.0, 1.0, 1.0)
+    hair_tint: tuple[float, float, float] = (1.0, 1.0, 1.0)
+    cloth_tints: dict = field(default_factory=dict)   # clothes dir -> rgb multiply
+    faceless: bool = False
+    budget: dict = field(default_factory=lambda: {"body": 2600, "clothes": 2600, "shoes": 500, "hair": 1400})
+
+
+def build_character(name: str, col, look: Look, seated: bool) -> tuple[bpy.types.Object, H.Pose, int]:
+    """Builds the fitted, posed, baked body. Returns (mesh object, rig pose for create_armature, tris)."""
+    B = base()
+    Vmh = morph(look.body)
+    parts: list[bpy.types.Object] = []
+    bake_mats: list[_BakeMat] = []
+    budget: dict[str, int] = {}
+
+    # clothes first: they decide which body skin to hide
+    deleted: set[int] = set()
+    cloth_objs = []
+    for cdir in look.clothes:
+        p = load_proxy(cdir)
+        deleted |= p.delete
+        pos, W = fit_proxy(p, Vmh)
+        bm = _bake_material(f"bake_{name}_{Path(cdir).name}", p.material, look.cloth_tints.get(cdir, (1.0, 1.0, 1.0)))
+        o = _mesh_part(f"{name}_{Path(cdir).name}", col, pos, p.faces, p.face_uvs, p.verts_uv, W, bm.mat)
+        budget[o.name] = look.budget["shoes" if "shoes" in cdir else "clothes"]
+        cloth_objs.append(o)
+        bake_mats.append(bm)
+
+    skin_info = {"dir": SYS / Path(look.skin).parent, "diffuseTexture": Path(look.skin).name}
+    skin_bm = _bake_material(f"bake_{name}_skin", skin_info, look.skin_tint)
+    bake_mats.append(skin_bm)
+    faces = [f for f in B.faces if not any(i in deleted for i in f)]
+    fuvs = [fu for f, fu in zip(B.faces, B.face_uvs) if not any(i in deleted for i in f)]
+    body = _mesh_part(f"{name}_Skin", col, Vmh, faces, fuvs, B.uvs, B.weights, skin_bm.mat)
+    if look.faceless:
+        # an eerie, featureless face: front-of-head polygons get flat averaged skin colour
+        fl = _bake_material(f"bake_{name}_faceless", {"dir": SYS}, (1.0, 1.0, 1.0), flat_color=_avg_color(skin_info, look.skin_tint))
+        bake_mats.append(fl)
+        body.data.materials.append(fl.mat)
+        hg = body.vertex_groups["head"].index
+        for poly in body.data.polygons:
+            c = poly.center
+            vw = [g.weight for g in body.data.vertices[poly.vertices[0]].groups if g.group == hg]
+            if vw and vw[0] > 0.6 and c.y > 0.02 and poly.normal.y > 0.2:
+                poly.material_index = 1
+    budget[body.name] = look.budget["body"]
+    parts.append(body)
+    parts.extend(cloth_objs)
+
+    extras = []
+    if look.hair:
+        extras.append((look.hair, look.hair_tint, look.budget["hair"]))
+    if not look.faceless:
+        if look.eyebrows:
+            extras.append((look.eyebrows, look.hair_tint, 400))
+        if look.eyelashes:
+            extras.append((look.eyelashes, (1.0, 1.0, 1.0), 400))
+        extras.append(("eyes/low-poly", EYE_TINT, 400))
+    for rel, tint, part_budget in extras:
+        p = load_proxy(rel)
+        if rel.startswith("eyes"):
+            p.material = _mhmat(SYS / "eyes/materials" / f"{look.eyes}.mhmat")
+        pos, W = fit_proxy(p, Vmh)
+        bm = _bake_material(f"bake_{name}_{Path(rel).name}", p.material, tint, saturation=0.85 if rel.startswith("eyes") else 1.0)
+        o = _mesh_part(f"{name}_{Path(rel).name}", col, pos, p.faces, p.face_uvs, p.verts_uv, W, bm.mat)
+        budget[o.name] = part_budget
+        parts.append(o)
+        bake_mats.append(bm)
+
+    # pose into the LAST FAST rig rest pose, then sit the feet on z = 0
+    rest = _rest_joints(Vmh)
+    J = _pose_parts(parts, rest, seated, col)
+    zmin = min(min((o.matrix_world @ v.co).z for v in o.data.vertices) for o in parts)
+    shift = Vector((0.0, 0.0, -zmin))
+    for o in parts:
+        o.data.transform(Matrix.Translation(shift))
+    for k in J:
+        J[k] = J[k] + shift
+
+    # Tag face/hair verts (more texels), make decimated low copies, join highs and lows.
+    head_names = {f"{name}_{Path(r).name}" for r, _t, _b in extras}
+    for o in parts:
+        g = o.vertex_groups.new(name="uvboost")
+        if o.name in head_names:
+            g.add(list(range(len(o.data.vertices))), 1.0, "REPLACE")
+        elif o is body:
+            hg = o.vertex_groups["head"].index
+            sel = [v.index for v in o.data.vertices if any(x.group == hg and x.weight > 0.5 for x in v.groups)]
+            g.add(sel, 1.0, "REPLACE")
+    lows = []
+    for o in parts:
+        lo = o.copy()
+        lo.data = o.data.copy()
+        col.objects.link(lo)
+        _decimate(lo, budget[o.name])
+        lows.append(lo)
+
+    tag = name.lower()
+    alb, nrm, cover = _bake_atlas(lows, parts, bake_mats, tag)
+    for hi in parts:
+        me_hi = hi.data
+        bpy.data.objects.remove(hi, do_unlink=True)
+        bpy.data.meshes.remove(me_hi)
+    bpy.ops.object.select_all(action="DESELECT")
+    for lo in lows:
+        lo.select_set(True)
+    bpy.context.view_layer.objects.active = lows[0]
+    bpy.ops.object.join()
+    obj = bpy.context.view_layer.objects.active
+    obj.name = f"{name}_Body"
+    obj.data.name = f"{name}_BodyMesh"
+    obj.vertex_groups.remove(obj.vertex_groups["uvboost"])
+    if SELF_AO_STRENGTH > 0.0:
+        _bake_self_ao(obj, alb, cover, tag)
+    alb.pack()
+    nrm.pack()
+    final = _final_material(tag, alb, nrm)
+    obj.data.materials.clear()
+    obj.data.materials.append(final)
+    for poly in obj.data.polygons:
+        poly.material_index = 0
+    obj.data.uv_layers.remove(obj.data.uv_layers["src"])
+    for bm in bake_mats:
+        bpy.data.materials.remove(bm.mat)
+    obj.data.calc_loop_triangles()
+    tris = len(obj.data.loop_triangles)
+    pose = H.Pose({k: tuple(v) for k, v in J.items()}, seated)
+    return obj, pose, tris
+
+
+def _avg_color(info: dict, tint) -> tuple[float, float, float]:
+    im = _img(info["dir"] / info["diffuseTexture"])
+    if im is None:
+        return (0.5, 0.36, 0.28)
+    small = im.copy()
+    small.scale(32, 32)
+    px = np.empty(32 * 32 * 4, dtype=np.float32)
+    small.pixels.foreach_get(px)
+    c = px.reshape(-1, 4)[:, :3]
+    c = c[c.sum(1) > 0.15].mean(0)  # ignore black UV gutters
+    bpy.data.images.remove(small)
+    return (float(c[0] * tint[0]), float(c[1] * tint[1]), float(c[2] * tint[2]))

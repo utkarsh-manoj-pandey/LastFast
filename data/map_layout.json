@@ -1,0 +1,21 @@
+{
+	"schema_version": 1,
+	"_comment": "Schematic route-map layout (our own design, not a copy of any published map). Units are an abstract 700x700 canvas, north up. Every station shared by two or more branches is anchored; other stations are spaced evenly between anchors along their branch.",
+	"size": [700, 700],
+	"line_offset_px": 3.5,
+	"anchors": {
+		"CCG": [118, 668], "CSMT": [200, 652], "MSD": [208, 628], "SNRD": [214, 606],
+		"PL": [140, 572], "DDR": [176, 520], "MM": [160, 488], "BA": [156, 466], "KHAR": [156, 448],
+		"STC": [156, 430], "VLP": [156, 410], "ADH": [156, 388], "JOS": [156, 366], "RMAR": [156, 346],
+		"GMN": [156, 326], "BSR": [170, 142], "DRD": [212, 22],
+		"CLA": [252, 446], "GC": [282, 404], "TNA": [324, 262], "DIVA": [372, 238], "KOPR": [402, 222],
+		"KYN": [462, 196], "KSRA": [596, 34], "NRL": [548, 330], "KHPI": [612, 472],
+		"VDLR": [236, 524], "GTBN": [252, 494], "CMBR": [292, 456], "VSH": [380, 462], "SNCR": [396, 470],
+		"JNJ": [408, 486], "NEU": [418, 504], "SWDV": [424, 522], "CBD": [438, 540], "KHAG": [456, 552],
+		"MANR": [472, 562], "KNDS": [488, 572], "PNVL": [508, 588], "TUH": [400, 420],
+		"BMDG": [432, 600], "URAN": [366, 684], "ROHA": [560, 690],
+		"VERS": [112, 396], "MTHN": [636, 344], "SGMC": [176, 586]
+	},
+	"labels": ["CCG", "CSMT", "DDR", "BA", "ADH", "BSR", "DRD", "CLA", "GC", "TNA", "KYN", "KSRA", "KHPI", "NRL",
+		"VDLR", "CMBR", "VSH", "NEU", "CBD", "PNVL", "URAN", "ROHA", "VERS", "MTHN", "GMN", "DIVA"]
+}

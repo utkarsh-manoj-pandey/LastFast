@@ -22,6 +22,7 @@ var endings: Array = []
 var endings_by_id: Dictionary = {}
 var messages: Array = []
 var lost_items: Array = []
+var map_layout: Dictionary = {}
 
 
 ## Loads all JSON datasets and validates required cross-references.
@@ -44,6 +45,7 @@ func load_all() -> bool:
 	var endings_doc: Dictionary = _load_json("res://data/endings.json")
 	var messages_doc: Dictionary = _load_json("res://data/lore/messages.json")
 	var lost_doc: Dictionary = _load_json("res://data/lore/lost_items.json")
+	map_layout = _load_json("res://data/map_layout.json")
 
 	if last_error != "":
 		push_error("GameData failed: " + last_error)

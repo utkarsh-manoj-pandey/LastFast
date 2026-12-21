@@ -7,8 +7,8 @@ var _post_mat: ShaderMaterial = null
 var _world_env: WorldEnvironment = null
 var _rain_left: GPUParticles3D = null
 var _rain_right: GPUParticles3D = null
-var _controls_panel: PanelContainer = null
-var _controls_timer: float = 12.0
+var _rain_speed_bucket: int = -1
+var _rain_shelter_side: float = 2.0
 
 var _coach: CoachBuilder = null
 var _scroller: WorldScroller = null
@@ -21,26 +21,17 @@ var _rules_sys: RulesSystem = null
 var _announce_sys: AnnouncementSystem = null
 var _audio_dir: AudioDirector = null
 
-# UI nodes (crisp native resolution)
-var _prompt_label: Label = null
-var _subtitle_label: Label = null
-var _caption_label: Label = null
-var _phone_panel: PanelContainer = null
-var _phone_body: Label = null
-var _ticket_panel: PanelContainer = null
-var _ticket_body: Label = null
-var _pause_panel: PanelContainer = null
-var _debug_label: Label = null
+var _hud: Hud = null
+var _debug_visible: bool = false
 
 var _blink_visual: float = 0.0
 var _blink_target: float = 0.0
-var _subtitle_timer: float = 0.0
-var _caption_timer: float = 0.0
 var _post_time: float = 0.0
 var _passengers_stare: bool = false
-var _debug_visible: bool = false
 var _paused: bool = false
 var _current_lut_biome: String = ""
+var _story: StoryTriggers = StoryTriggers.new()
+var _first_anomaly_seen: bool = false
 
 
 func _ready() -> void:
@@ -61,37 +52,66 @@ func _ready() -> void:
 
 	_journey.start(route, seed_text, _train, _player_state, _anomaly_dir, _rules_sys, _announce_sys, _audio_dir)
 	_coach.set_rules_text(_rules_sys.active_rules)
+	var entity_rng: RandomNumberGenerator = _journey.rng_streams.stream("entities")
+	_coach.setup_animation(entity_rng, _player.get_look_target())
+	_scroller.setup_animation(entity_rng)
 	_swap_lut_for_biome(_journey.get_current_biome())
 	_scroller.set_biome(_journey.get_current_biome())
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	_start_story()
+
+
+## Aai's earlier messages are already on the phone; after the prologue, her warning arrives as
+## you board and the title card follows (README §2, scene 6).
+func _start_story() -> void:
+	_story.setup(GameData.messages)
+	for m: Dictionary in _story.fire("run_start"):
+		_hud.add_message(str(m.get("sender", "")), tr(str(m.get("text_key", ""))), str(m.get("time_text", "")))
+	if not SceneRouter.play_run_intro:
+		return
+	SceneRouter.play_run_intro = false
+	get_tree().create_timer(GameData.get_balance("story", "intro_message_delay_s", 3.0)).timeout.connect(func() -> void:
+		_deliver(_story.fire("neend_40"))
+		_hud.show_title_card(GameData.get_balance("story", "intro_title_delay_s", 4.0)))
+
+
+func _deliver(msgs: Array[Dictionary]) -> void:
+	for m: Dictionary in msgs:
+		var sender: String = str(m.get("sender", ""))
+		var text: String = tr(str(m.get("text_key", "")))
+		_hud.add_message(sender, text, str(m.get("time_text", "")))
+		_hud.notify(sender, text, GameData.get_balance("story", "message_toast_s", 6.0))
+		_audio_dir.play_phone_buzz()
+		Events.sound_caption_shown.emit("[phone buzzing]", 2.0)
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause"):
 		_toggle_pause()
-	elif event.is_action_pressed("phone_toggle") and not _paused:
+	elif _paused:
+		return
+	elif event.is_action_pressed("phone_toggle"):
 		_player_state.phone_open = not _player_state.phone_open
-		_phone_panel.visible = _player_state.phone_open
+		_hud.set_phone_open(_player_state.phone_open)
 		if _player_state.phone_open:
 			_anomaly_dir.try_resolve_with_action("check_phone")
-	elif event.is_action_pressed("check_ticket") and not _paused:
-		_ticket_panel.visible = not _ticket_panel.visible
-		if _ticket_panel.visible:
+	elif event.is_action_pressed("check_ticket"):
+		var t: Ticket = _player_state.ticket
+		var valid: bool = t.is_valid_for(_journey.route.destination)
+		_hud.set_ticket_open(not _hud.is_ticket_open(), _ticket_text(t), valid)
+		if _hud.is_ticket_open():
 			_anomaly_dir.try_resolve_with_action("check_ticket")
 	elif event is InputEventKey and event.pressed and not event.echo and (event as InputEventKey).physical_keycode == KEY_H:
-		if _controls_panel != null:
-			_controls_panel.visible = not _controls_panel.visible
-			_controls_timer = 0.0
+		_hud.toggle_controls_chip()
 	elif event.is_action_pressed("debug_overlay"):
 		_debug_visible = not _debug_visible
-		_debug_label.visible = _debug_visible
-	elif event.is_action_pressed("item_1") and not _paused:
+	elif event.is_action_pressed("item_1"):
 		_player_state.use_item_slot(0)
-	elif event.is_action_pressed("item_2") and not _paused:
+	elif event.is_action_pressed("item_2"):
 		_player_state.use_item_slot(1)
-	elif event.is_action_pressed("item_3") and not _paused:
+	elif event.is_action_pressed("item_3"):
 		_player_state.use_item_slot(2)
-	elif event.is_action_pressed("item_4") and not _paused:
+	elif event.is_action_pressed("item_4"):
 		_player_state.use_item_slot(3)
 
 
@@ -104,10 +124,14 @@ func _physics_process(delta: float) -> void:
 	_player.train_speed_mps = spd
 	_player.set_context(_journey.in_coach13, _journey.state == JourneyDirector.State.HALTED)
 	_scroller.tick(delta, spd)
+	_update_rain(spd)
 	_coach.tick(delta, spd, Config.reduce_flicker, _player.global_position, _passengers_stare)
+	_audio_dir.set_halted(_journey.state == JourneyDirector.State.HALTED)
 	_audio_dir.update_mix(delta, spd, _player_state.neend, _player_state.dhadkan, _player.get_door_proximity(), _journey.in_coach13)
 	_journey.player_on_platform = _journey.state == JourneyDirector.State.HALTED and _player.position.x < -1.8
 
+	if _player_state.neend >= _story.next_neend:
+		_deliver(_story.check_neend(_player_state.neend))
 	_update_post_fx(delta)
 	_update_ui(delta)
 
@@ -132,16 +156,7 @@ func _build_world_pipeline() -> void:
 
 	# Monsoon night environment with exponential depth fog
 	_world_env = WorldEnvironment.new()
-	var env: Environment = Environment.new()
-	env.background_mode = Environment.BG_COLOR
-	env.background_color = Color(0.016, 0.024, 0.046)
-	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color(0.08, 0.12, 0.18)
-	env.ambient_light_energy = 0.52
-	env.fog_enabled = true
-	env.fog_light_color = Color(0.035, 0.052, 0.086)
-	env.fog_density = 0.045
-	_world_env.environment = env
+	_world_env.environment = NightLook.make_environment()
 	_sub_viewport.add_child(_world_env)
 
 	_coach = CoachBuilder.new()
@@ -154,35 +169,66 @@ func _build_world_pipeline() -> void:
 	_player.position = Vector3(0.0, 0.1, 1.5)
 	_sub_viewport.add_child(_player)
 
-	# Two STRICTLY EXTERIOR rain emitters (|x| in [2.25, 6.45]) so zero drops enter the coach roof!
-	_rain_left = _make_exterior_rain(-4.35)
+	# Two exterior rain volumes, one per side of the coach (specs §9.8). They never overlap
+	# the coach, and they step outward past the platform roof while a station is alongside.
+	_rain_left = _make_exterior_rain()
 	_sub_viewport.add_child(_rain_left)
-	_rain_right = _make_exterior_rain(4.35)
+	_rain_right = _make_exterior_rain()
 	_sub_viewport.add_child(_rain_right)
+	_update_rain(0.0)
 
 
-func _make_exterior_rain(offset_x: float) -> GPUParticles3D:
+func _make_exterior_rain() -> GPUParticles3D:
 	var rp: GPUParticles3D = GPUParticles3D.new()
-	rp.position = Vector3(offset_x, 3.6, 0.0)
 	rp.amount = 420
-	rp.lifetime = 0.72
+	rp.lifetime = GameData.get_balance("weather", "rain_lifetime_s", 0.75)
+	var half_len: float = GameData.get_balance("weather", "rain_half_length_z", 14.0)
+	var outer: float = GameData.get_balance("weather", "rain_sheltered_outer_x", 11.0)
+	var top_y: float = GameData.get_balance("weather", "rain_top_y", 3.9)
+	# Generous cull box: drops fall ~10 m and drift up to ~20 m backwards at full speed.
+	rp.visibility_aabb = AABB(Vector3(-outer, -top_y - 8.0, -half_len - 24.0), Vector3(outer * 2.0, top_y + 10.0, half_len * 2.0 + 48.0))
 	var pm: ParticleProcessMaterial = ParticleProcessMaterial.new()
 	pm.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
-	pm.emission_box_extents = Vector3(2.05, 0.35, 12.0)
-	pm.direction = Vector3(0.0, -1.0, 0.42)
-	pm.spread = 4.0
-	pm.initial_velocity_min = 11.0
-	pm.initial_velocity_max = 15.0
+	pm.spread = 3.0
+	# Streaks tilt along their velocity, so rain slants past the windows as the train moves.
+	pm.particle_flag_align_y = true
 	rp.process_material = pm
-	var rm: BoxMesh = BoxMesh.new()
-	rm.size = Vector3(0.012, 0.48, 0.012)
-	var rmat: StandardMaterial3D = StandardMaterial3D.new()
-	rmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	rmat.albedo_color = Color(0.62, 0.78, 0.92, 0.34)
-	rmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	rm.material = rmat
+	var rm: BoxMesh = NightLook.make_rain_mesh()
 	rp.draw_pass_1 = rm
 	return rp
+
+
+## Re-aims both rain volumes for the current train speed and station shelter.
+## Only touches the particle materials when the 1 m/s speed bucket or shelter side changes.
+func _update_rain(speed_mps: float) -> void:
+	if _rain_left == null or _rain_right == null:
+		return
+	var shelter: float = _scroller.get_shelter_side(GameData.get_balance("weather", "shelter_range_m", 45.0)) if _scroller != null else 0.0
+	var bucket: int = int(speed_mps)
+	if bucket == _rain_speed_bucket and shelter == _rain_shelter_side:
+		return
+	_rain_speed_bucket = bucket
+	_rain_shelter_side = shelter
+	var spd: float = float(bucket)
+	var fall: float = GameData.get_balance("weather", "rain_fall_mps", 13.0)
+	var top_y: float = GameData.get_balance("weather", "rain_top_y", 3.9)
+	var half_len: float = GameData.get_balance("weather", "rain_half_length_z", 14.0)
+	var lifetime: float = GameData.get_balance("weather", "rain_lifetime_s", 0.75)
+	# In the coach's frame the air (and the rain in it) rushes backwards (+Z) at train speed.
+	var vel: Vector3 = Vector3(0.0, -fall, spd)
+	for i: int in range(2):
+		var rp: GPUParticles3D = _rain_left if i == 0 else _rain_right
+		var side: float = -1.0 if i == 0 else 1.0
+		var sheltered: bool = shelter == side
+		var inner: float = GameData.get_balance("weather", "rain_sheltered_inner_x" if sheltered else "rain_inner_x", 6.7 if sheltered else 2.45)
+		var outer: float = GameData.get_balance("weather", "rain_sheltered_outer_x" if sheltered else "rain_outer_x", 11.0 if sheltered else 6.4)
+		# Spawn further forward at speed so the drift keeps rain alongside the coach.
+		rp.position = Vector3(side * (inner + outer) * 0.5, top_y, -spd * lifetime * 0.5)
+		var pm: ParticleProcessMaterial = rp.process_material as ParticleProcessMaterial
+		pm.emission_box_extents = Vector3((outer - inner) * 0.5, 0.35, half_len)
+		pm.direction = vel.normalized()
+		pm.initial_velocity_min = vel.length() * 0.9
+		pm.initial_velocity_max = vel.length() * 1.1
 
 
 func _build_directors() -> void:
@@ -204,155 +250,39 @@ func _build_directors() -> void:
 
 
 func _build_ui() -> void:
-	var ui: CanvasLayer = CanvasLayer.new()
-	add_child(ui)
-
-	# Tiny subtle centre dot
-	var dot: ColorRect = ColorRect.new()
-	dot.color = Color(0.9, 0.94, 0.95, 0.42)
-	dot.custom_minimum_size = Vector2(4.0, 4.0)
-	dot.set_anchors_preset(Control.PRESET_CENTER)
-	dot.offset_left = -2.0
-	dot.offset_top = -2.0
-	dot.offset_right = 2.0
-	dot.offset_bottom = 2.0
-	ui.add_child(dot)
-
-	_prompt_label = Label.new()
-	_prompt_label.set_anchors_preset(Control.PRESET_CENTER)
-	_prompt_label.offset_left = -240.0
-	_prompt_label.offset_top = 36.0
-	_prompt_label.offset_right = 240.0
-	_prompt_label.offset_bottom = 72.0
-	_prompt_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_prompt_label.add_theme_font_size_override("font_size", 18)
-	_prompt_label.add_theme_color_override("font_color", Color(0.98, 0.88, 0.56))
-	ui.add_child(_prompt_label)
-
-	# Subtitle bar
-	_subtitle_label = Label.new()
-	_subtitle_label.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
-	_subtitle_label.offset_left = 120.0
-	_subtitle_label.offset_right = -120.0
-	_subtitle_label.offset_top = -92.0
-	_subtitle_label.offset_bottom = -28.0
-	_subtitle_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_subtitle_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_subtitle_label.add_theme_font_size_override("font_size", 17)
-	_subtitle_label.add_theme_color_override("font_color", Color(0.95, 0.96, 0.92))
-	ui.add_child(_subtitle_label)
-
-	_caption_label = Label.new()
-	_caption_label.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
-	_caption_label.offset_top = -120.0
-	_caption_label.offset_bottom = -94.0
-	_caption_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_caption_label.add_theme_font_size_override("font_size", 14)
-	_caption_label.add_theme_color_override("font_color", Color(0.75, 0.82, 0.9))
-	ui.add_child(_caption_label)
-
-	# Phone UI (Pudhil Station app)
-	_phone_panel = _make_overlay_panel(ui, Vector2(290.0, 420.0), Color(0.03, 0.05, 0.07, 0.94))
-	_phone_panel.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-	_phone_panel.offset_left = -318.0
-	_phone_panel.offset_top = -448.0
-	_phone_panel.offset_right = -28.0
-	_phone_panel.offset_bottom = -28.0
-	_phone_panel.visible = false
-	_phone_body = Label.new()
-	_phone_body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_phone_body.add_theme_font_size_override("font_size", 15)
-	_phone_panel.add_child(_phone_body)
-
-	# Ticket inspection panel
-	_ticket_panel = _make_overlay_panel(ui, Vector2(360.0, 210.0), Color(0.86, 0.82, 0.68, 0.96))
-	_ticket_panel.set_anchors_preset(Control.PRESET_CENTER)
-	_ticket_panel.offset_left = -180.0
-	_ticket_panel.offset_top = -105.0
-	_ticket_panel.offset_right = 180.0
-	_ticket_panel.offset_bottom = 105.0
-	_ticket_panel.visible = false
-	_ticket_body = Label.new()
-	_ticket_body.add_theme_color_override("font_color", Color(0.12, 0.1, 0.08))
-	_ticket_body.add_theme_font_size_override("font_size", 16)
-	_ticket_panel.add_child(_ticket_body)
-
-	# Pause overlay with full Controls card
-	_pause_panel = _make_overlay_panel(ui, Vector2(440.0, 390.0), Color(0.03, 0.04, 0.07, 0.96))
-	_pause_panel.set_anchors_preset(Control.PRESET_CENTER)
-	_pause_panel.offset_left = -220.0
-	_pause_panel.offset_top = -195.0
-	_pause_panel.offset_right = 220.0
-	_pause_panel.offset_bottom = 195.0
-	_pause_panel.visible = false
-	var pv: VBoxContainer = VBoxContainer.new()
-	pv.add_theme_constant_override("separation", 10)
-	_pause_panel.add_child(pv)
-	var p_ctrl: Label = Label.new()
-	p_ctrl.text = (
-		"CONTROLS\n"
-		+ "WASD: Walk   •   Mouse: Look   •   Shift: Run   •   C: Crouch\n"
-		+ "E: Sit / Strap / Open Door / Alight / Escape Coach 13\n"
-		+ "Tab: Phone   •   F: Torch   •   T: Ticket   •   Space: Breathe\n"
-		+ "1 / 2: Chai / Water   •   H: Toggle Key Hint   •   F3: Perf Stats"
-	)
-	p_ctrl.add_theme_font_size_override("font_size", 13)
-	p_ctrl.add_theme_color_override("font_color", Color(0.82, 0.88, 0.92))
-	pv.add_child(p_ctrl)
-	var p_res: Button = Button.new()
-	p_res.text = tr("UI_PAUSE_RESUME")
-	p_res.pressed.connect(_toggle_pause)
-	pv.add_child(p_res)
-	var p_sway: CheckButton = CheckButton.new()
-	p_sway.text = tr("UI_SETTINGS_SWAY")
-	p_sway.button_pressed = Config.camera_sway_enabled
-	p_sway.toggled.connect(func(on: bool) -> void: Config.camera_sway_enabled = on; Config.save_settings())
-	pv.add_child(p_sway)
-	var p_flick: CheckButton = CheckButton.new()
-	p_flick.text = tr("UI_SETTINGS_REDUCE_FLICKER")
-	p_flick.button_pressed = Config.reduce_flicker
-	p_flick.toggled.connect(func(on: bool) -> void: Config.reduce_flicker = on; Config.save_settings())
-	pv.add_child(p_flick)
-	var p_menu: Button = Button.new()
-	p_menu.text = tr("UI_PAUSE_MENU")
-	p_menu.pressed.connect(func() -> void: SceneRouter.change_to("res://scenes/menu/main_menu.tscn"))
-	pv.add_child(p_menu)
-
-	# Brief fade-away controls chip on bottom-left (toggle anytime with [H])
-	_controls_panel = _make_overlay_panel(ui, Vector2(350.0, 82.0), Color(0.02, 0.03, 0.05, 0.72))
-	_controls_panel.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
-	_controls_panel.offset_left = 18.0
-	_controls_panel.offset_top = -100.0
-	_controls_panel.offset_right = 368.0
-	_controls_panel.offset_bottom = -18.0
-	var c_lbl: Label = Label.new()
-	c_lbl.text = "WASD Move  •  Mouse Look  •  E Interact  •  Tab Phone\nF Torch  •  T Ticket  •  Space Breathe  •  Esc Pause  •  H Hide"
-	c_lbl.add_theme_font_size_override("font_size", 12)
-	c_lbl.add_theme_color_override("font_color", Color(0.84, 0.90, 0.94, 0.9))
-	_controls_panel.add_child(c_lbl)
-
-	# Debug / Perf overlay (F3)
-	_debug_label = Label.new()
-	_debug_label.position = Vector2(14.0, 12.0)
-	_debug_label.add_theme_font_size_override("font_size", 13)
-	_debug_label.add_theme_color_override("font_color", Color(0.58, 0.96, 0.65))
-	_debug_label.visible = false
-	ui.add_child(_debug_label)
+	_hud = Hud.new()
+	add_child(_hud)
+	_hud.resume_requested.connect(_toggle_pause)
+	_hud.menu_requested.connect(func() -> void:
+		get_tree().paused = false
+		SceneRouter.change_to("res://scenes/menu/main_menu.tscn"))
 
 
 func _connect_signals() -> void:
 	_player.interaction_requested.connect(_on_player_interact)
+	_audio_dir.rail_joint_crossed.connect(_on_rail_joint_crossed)
+	_player.footstep.connect(_audio_dir.play_footstep)
+	_player.breath.connect(_audio_dir.play_breath)
 	_anomaly_dir.anomaly_effect_requested.connect(_on_anomaly_effect)
-	Events.interact_prompt_changed.connect(func(t: String) -> void: _prompt_label.text = t)
-	Events.subtitle_shown.connect(_on_subtitle)
-	Events.sound_caption_shown.connect(_on_caption)
+	Events.interact_prompt_changed.connect(func(t: String) -> void: _hud.set_prompt(t))
+	Events.subtitle_shown.connect(_hud.show_subtitle)
+	Events.sound_caption_shown.connect(_hud.show_caption)
 	Events.station_approaching.connect(_on_station_approaching)
 	Events.blink_started.connect(func(_d: float) -> void: _blink_target = 1.0)
 	Events.blink_ended.connect(func() -> void: _blink_target = 0.0)
-	Events.coach13_entered.connect(func() -> void: _coach.set_coach13_mode(true))
+	Events.coach13_entered.connect(func() -> void:
+		_coach.set_coach13_mode(true)
+		_audio_dir.play_stinger(&"drop"))
 	Events.coach13_escaped.connect(func() -> void: _coach.set_coach13_mode(false))
 	Events.ending_triggered.connect(func(_id: String) -> void: SceneRouter.change_to("res://scenes/endings/ending_screen.tscn"))
 	Events.graphics_preset_changed.connect(func(_p: StringName) -> void: _apply_graphics_preset())
+
+
+func _on_rail_joint_crossed(intensity: float) -> void:
+	if _coach != null:
+		_coach.add_rail_jolt(intensity)
+	if _player != null:
+		_player.add_jolt(intensity)
 
 
 func _on_player_interact(action: StringName) -> void:
@@ -391,12 +321,17 @@ func _on_anomaly_effect(anom_def: Dictionary, active: bool) -> void:
 		_audio_dir.rhythm_anomaly_mode = "skip" if active else ""
 	elif aid == "anom_rhythm_double":
 		_audio_dir.rhythm_anomaly_mode = "double" if active else ""
+	elif aid == "anom_fan_stop_all":
+		_audio_dir.set_fans_on(not active)
 	elif aid == "anom_horn_double" and active:
 		_audio_dir.play_horn(2)
 	elif aid == "anom_ticket_corrupt_date" and active:
 		_player_state.ticket.corrupt("date", "19-12-2016")
 	if active:
 		_player_state.add_dhadkan(8.0)
+		if not _first_anomaly_seen:
+			_first_anomaly_seen = true
+			_deliver(_story.fire("anomaly_first"))
 
 
 func _on_station_approaching(station_code: String, door_side: StringName) -> void:
@@ -404,20 +339,6 @@ func _on_station_approaching(station_code: String, door_side: StringName) -> voi
 	var biome: String = _journey.get_current_biome()
 	_scroller.set_biome(biome)
 	_swap_lut_for_biome(biome)
-
-
-func _on_subtitle(speaker: String, language: String, text: String, duration_s: float) -> void:
-	if not Config.subtitles_enabled:
-		return
-	_subtitle_label.text = "[%s] (%s) %s" % [speaker, language, text]
-	_subtitle_timer = duration_s
-
-
-func _on_caption(text: String, duration_s: float) -> void:
-	if not Config.subtitles_enabled:
-		return
-	_caption_label.text = text
-	_caption_timer = duration_s
 
 
 func _update_post_fx(delta: float) -> void:
@@ -435,66 +356,23 @@ func _update_post_fx(delta: float) -> void:
 	_post_mat.set_shader_parameter("vignette_strength", 0.34 + dhadkan_n * 0.42)
 	_post_mat.set_shader_parameter("chromatic_aberration", 0.0 if Config.reduce_flicker else (0.001 + neend_n * 0.0045))
 	_post_mat.set_shader_parameter("neend_blur", maxf(0.0, (neend_n - 0.35) / 0.65) if bool(spec["neend_blur"]) else 0.0)
-	_post_mat.set_shader_parameter("lens_rain", door_p * 0.85 if not _journey.in_coach13 else 0.0)
+	# Water on the lens only when actually braced in the open doorway of a moving train,
+	# not merely sitting near a door (that smeared "rain" across the coach interior).
+	var lens_min_spd: float = GameData.get_balance("weather", "lens_rain_min_speed_mps", 1.0)
+	var at_door: bool = _player_state.posture == &"door" and _train.current_speed_mps > lens_min_spd
+	_post_mat.set_shader_parameter("lens_rain", door_p * 0.85 if at_door and not _journey.in_coach13 else 0.0)
 	_post_mat.set_shader_parameter("coach13_tint", 1.0 if _journey.in_coach13 else 0.0)
 
 
-func _update_ui(delta: float) -> void:
-	if _subtitle_timer > 0.0:
-		_subtitle_timer -= delta
-		if _subtitle_timer <= 0.0:
-			_subtitle_label.text = ""
-	if _caption_timer > 0.0:
-		_caption_timer -= delta
-		if _caption_timer <= 0.0:
-			_caption_label.text = ""
-	if _controls_timer > 0.0 and _controls_panel != null:
-		_controls_timer -= delta
-		if _controls_timer <= 0.0:
-			_controls_panel.visible = false
-
-	if _phone_panel.visible:
-		var mins: int = int(_journey.clock_minutes)
-		var next_code: String = _journey.get_next_stop_code()
-		var next_name: String = "TERMINUS" if next_code == "" else str((Network.get_station(next_code)["name"] as Dictionary)["en"])
-		_phone_body.text = (
-			"PUDHIL STATION\n"
-			+ "------------------------\n"
-			+ "TIME:  %02d:%02d\n"
-			+ "BATT:  %.0f%%\n"
-			+ "NEXT:  %s\n"
-			+ "TORCH: %s [F]\n\n"
-			+ "Aai (23:48):\nGhar pahunch ke message karna.\n\n"
-			+ "Neend: %.0f%% | Dhadkan: %.0f%%\n"
-			+ "[1] Chai  [2] Water  [T] Ticket"
-		) % [
-			(mins / 60) % 24, mins % 60,
-			_player_state.battery,
-			next_name,
-			"ON" if _player_state.torch_on else "OFF",
-			_player_state.neend,
-			_player_state.dhadkan,
-		]
-
-	if _ticket_panel.visible:
-		var t: Ticket = _player_state.ticket
-		_ticket_body.text = (
-			"MUMBAI SUBURBAN RAIL\n"
-			+ "SECOND CLASS  •  SINGLE\n"
-			+ "-----------------------------\n"
-			+ "FROM:  %s\n"
-			+ "TO:    %s\n"
-			+ "DATE:  %s\n"
-			+ "STATUS: %s\n\n"
-			+ "[T] Close Ticket"
-		) % [t.from_code, t.to_code, t.date_text, "VALID" if t.is_valid_for(_journey.route.destination) else "DATE MISMATCH"]
-
+func _update_ui(_delta: float) -> void:
+	if _hud.is_phone_open():
+		_hud.update_phone(_phone_data())
 	if _debug_visible:
 		var static_mb: float = float(Performance.get_monitor(Performance.MEMORY_STATIC)) / (1024.0 * 1024.0)
 		var vram_mb: float = float(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED)) / (1024.0 * 1024.0)
 		var draws: int = int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME))
 		var prims: int = int(Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME))
-		_debug_label.text = (
+		_hud.set_debug(true, (
 			"FPS: %d  |  Static RAM: %.1f MB  |  VRAM: %.1f MB\n"
 			+ "Draws: %d  |  Prims: %d  |  Preset: %s (%dx%d)\n"
 			+ "Neend: %.1f  |  Dhadkan: %.1f  |  Speed: %.1f m/s  |  Active Anom: %d\n"
@@ -506,7 +384,40 @@ func _update_ui(delta: float) -> void:
 			_player_state.neend, _player_state.dhadkan,
 			_train.current_speed_mps, _anomaly_dir.active_anomalies.size(),
 			_journey.rng_streams.seed_text,
-		]
+		])
+	else:
+		_hud.set_debug(false, "")
+
+
+func _phone_data() -> Dictionary:
+	var mins: int = int(_journey.clock_minutes)
+	var next_code: String = _journey.get_next_stop_code()
+	var names: Dictionary = (Network.get_station(next_code).get("name", {}) as Dictionary) if next_code != "" else {}
+	var stops: PackedStringArray = _journey.route.all_stops
+	var idx: int = stops.find(next_code)
+	var upcoming: PackedStringArray = PackedStringArray()
+	if idx >= 0:
+		for i: int in range(idx + 1, mini(idx + 4, stops.size())):
+			upcoming.append("·  " + str((Network.get_station(stops[i]).get("name", {}) as Dictionary).get("en", stops[i])))
+	return {
+		"time": "%02d:%02d" % [(mins / 60) % 24, mins % 60],
+		"battery": _player_state.battery,
+		"next_en": "TERMINUS" if next_code == "" else str(names.get("en", next_code)),
+		"next_mr": str(names.get("mr", "")),
+		"progress": "" if idx < 0 else "stop %d of %d  ·  to %s" % [idx, stops.size() - 1,
+			str((Network.get_station(_journey.route.destination).get("name", {}) as Dictionary).get("en", ""))],
+		"upcoming": "\n".join(upcoming),
+		"torch": _player_state.torch_on,
+		"neend": _player_state.neend,
+		"dhadkan": _player_state.dhadkan,
+	}
+
+
+func _ticket_text(t: Ticket) -> String:
+	var from_name: String = str((Network.get_station(t.from_code).get("name", {}) as Dictionary).get("en", t.from_code))
+	var to_name: String = str((Network.get_station(t.to_code).get("name", {}) as Dictionary).get("en", t.to_code))
+	return "SECOND CLASS   ADULT   ×1\n\nFROM  %s\nTO    %s\nVIA   ---\nDATE  %s\nFARE  ₹ 10.00" % [
+		from_name.to_upper(), to_name.to_upper(), t.date_text]
 
 
 func _apply_graphics_preset() -> void:
@@ -526,7 +437,10 @@ func _apply_graphics_preset() -> void:
 	if _rain_right != null:
 		_rain_right.amount = maxi(120, int(spec["rain_count"]) / 2)
 	if _world_env != null and _world_env.environment != null:
-		_world_env.environment.fog_density = float(spec["fog_density"])
+		_world_env.environment.fog_density = float(spec["fog_density"]) * GameData.get_balance("render", "fog_density_scale", 1.0)
+		_world_env.environment.glow_enabled = bool(spec.get("glow", false))
+	if _coach != null:
+		_coach.apply_light_budget(int(spec["max_lights"]))
 	if _post_mat != null:
 		_post_mat.set_shader_parameter("enable_full_fx", bool(spec["post_full"]))
 
@@ -544,21 +458,5 @@ func _swap_lut_for_biome(biome_id: String) -> void:
 
 func _toggle_pause() -> void:
 	_paused = not _paused
-	_pause_panel.visible = _paused
+	_hud.set_paused(_paused)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if _paused else Input.MOUSE_MODE_CAPTURED
-
-
-func _make_overlay_panel(parent: Node, min_size: Vector2, bg_col: Color) -> PanelContainer:
-	var p: PanelContainer = PanelContainer.new()
-	p.custom_minimum_size = min_size
-	var sb: StyleBoxFlat = StyleBoxFlat.new()
-	sb.bg_color = bg_col
-	sb.border_color = Color(0.28, 0.36, 0.42)
-	sb.set_border_width_all(2)
-	sb.content_margin_left = 16
-	sb.content_margin_right = 16
-	sb.content_margin_top = 14
-	sb.content_margin_bottom = 14
-	p.add_theme_stylebox_override("panel", sb)
-	parent.add_child(p)
-	return p
