@@ -38,6 +38,10 @@ var _rail_idx: int = 0
 var _step_players: Array[AudioStreamPlayer] = []
 var _step_idx: int = 0
 var _sfx_chime: AudioStreamPlayer = null
+var _sfx_door_open: AudioStreamPlayer = null
+var _sfx_door_close: AudioStreamPlayer = null
+var _sfx_door_locked: AudioStreamPlayer = null
+var _sfx_whistle: AudioStreamPlayer = null
 var _sfx_horn: AudioStreamPlayer = null
 var _sfx_heart: AudioStreamPlayer = null
 var _sfx_squeal: AudioStreamPlayer = null
@@ -123,6 +127,23 @@ func update_mix(delta: float, speed_mps: float, neend: float, dhadkan: float, do
 ## Plays the station announcement chime.
 func play_chime() -> void:
 	_play(_sfx_chime)
+
+
+## Connecting door sliding open (true) or shut (false).
+func play_door(open: bool) -> void:
+	_play(_sfx_door_open if open else _sfx_door_close)
+
+
+## A locked door's handle rattling.
+func play_door_locked() -> void:
+	_play(_sfx_door_locked)
+	Events.sound_caption_shown.emit("[handle rattles — locked]", 2.0)
+
+
+## The guard's two-tone whistle: the train is about to leave.
+func play_whistle() -> void:
+	_play(_sfx_whistle)
+	Events.sound_caption_shown.emit("[guard's whistle — train leaving]", 2.6)
 
 
 ## Plays one or two long horn blasts.
@@ -342,6 +363,10 @@ func _setup_players() -> void:
 	for i: int in range(2):
 		_append(_sfx_thunder, _make_player(SFX + "sfx_thunder_%02d.wav" % (i + 1), "Exterior"))
 	_sfx_chime = _make_player(SFX + "sfx_announce_chime.wav", "Announce")
+	_sfx_door_open = _make_player(SFX + "sfx_door_slide_open.wav", "Coach")
+	_sfx_door_close = _make_player(SFX + "sfx_door_slide_close.wav", "Coach")
+	_sfx_door_locked = _make_player(SFX + "sfx_door_locked.wav", "Coach")
+	_sfx_whistle = _make_player(SFX + "sfx_guard_whistle.wav", "Platform")
 	_sfx_horn = _make_player(SFX + "sfx_horn_long.wav", "Exterior", _f("horn_db"))
 	_sfx_heart = _make_player(SFX + "sfx_heartbeat.wav", "Body")
 	_sfx_squeal = _make_player(SFX + "sfx_brake_squeal.wav", "Rail", _f("brake_squeal_db"))

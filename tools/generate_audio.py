@@ -352,6 +352,68 @@ def sfx_brakes() -> None:
     oneshot(SFX_DIR / "sfx_brake_air_release.wav", x, -5.0)
 
 
+def sfx_doors() -> None:
+    """Connecting door: latch clunk + roller rumble + end thud (open/close), a locked-handle rattle,
+    and the guard's two-tone departure whistle (all fictional, synthesised)."""
+    def clunk(rng: np.random.Generator, n: int, f_scale: float = 1.0) -> Array:
+        t = t_axis(n)
+        body = modal(rng, n, [(180 * f_scale, 0.8, 0.06), (410 * f_scale, 0.5, 0.05), (930 * f_scale, 0.35, 0.03),
+                              (1720 * f_scale, 0.2, 0.02), (2900 * f_scale, 0.1, 0.012)], detune=0.04)
+        return body + 0.4 * bp(white(rng, n), 300, 4000) * np.exp(-t / 0.01)
+
+    for name, seed, close in (("sfx_door_slide_open", 700, False), ("sfx_door_slide_close", 701, True)):
+        rng = np.random.default_rng(seed)
+        dur = 1.25
+        n = int(dur * SR)
+        t = t_axis(n)
+        x = np.zeros(n)
+        slide0, slide1 = (0.12, 0.85) if not close else (0.05, 0.82)
+        # Roller rumble: low band noise with wheel-flat ticks, swelling over the slide.
+        roll_env = np.clip((t - slide0) / 0.08, 0, 1) * np.clip((slide1 - t) / 0.12, 0, 1)
+        rumble = bp(brown(rng, n), 60, 700) * (1 + 0.35 * np.sin(2 * np.pi * 23 * t))
+        ticks = bp(white(rng, n) * (rng.random(n) < 0.004), 800, 5000)
+        x += roll_env * (0.9 * rumble / (np.max(np.abs(rumble)) + 1e-9) + 0.5 * ticks)
+        # Rubber seal squeak, faint and rising
+        sq_f = 900 + 500 * np.clip((t - slide0) / (slide1 - slide0), 0, 1)
+        x += 0.05 * roll_env * np.sin(2 * np.pi * np.cumsum(sq_f) / SR)
+        if not close:
+            x[: int(0.25 * SR)] += 0.9 * clunk(rng, int(0.25 * SR), 1.0)  # latch release
+            i0 = int(slide1 * SR)
+            x[i0:i0 + int(0.3 * SR)] += 0.45 * clunk(rng, int(0.3 * SR), 0.7)[: n - i0]  # soft stop in the pocket
+        else:
+            i0 = int(slide1 * SR)
+            m = min(int(0.4 * SR), n - i0)
+            x[i0:i0 + m] += 1.3 * clunk(rng, m, 0.62) + 0.6 * bp(white(rng, m), 50, 300) * np.exp(-t_axis(m) / 0.05)
+        ir = reverb_ir(rng, 0.7, 5000, 0.01, stereo=False)
+        oneshot(SFX_DIR / f"{name}.wav", bp(reverb_oneshot(x, ir, 0.18)[:n], 40, 10000), -3.0)
+
+    rng = np.random.default_rng(702)
+    n = int(0.9 * SR)
+    x = np.zeros(n)
+    for k, st in enumerate((0.0, 0.13, 0.24, 0.41, 0.52)):
+        i0 = int(st * SR)
+        m = n - i0
+        x[i0:] += (0.9 - 0.12 * k) * clunk(rng, m, 1.25 + 0.1 * rng.uniform(-1, 1))
+    oneshot(SFX_DIR / "sfx_door_locked.wav", bp(x, 80, 9000), -4.0)
+
+    rng = np.random.default_rng(703)
+    dur = 1.6
+    n = int(dur * SR)
+    t = t_axis(n)
+    # Pea whistle: two short blasts, the pea makes a ~32 Hz trill (AM + FM)
+    x = np.zeros(n)
+    for st, ln, f0 in ((0.0, 0.32, 2850.0), (0.45, 0.95, 2650.0)):
+        on = (t >= st) & (t < st + ln)
+        tt = t - st
+        trill = 0.55 + 0.45 * np.sin(2 * np.pi * 32 * tt)
+        fm = f0 * (1 + 0.012 * np.sin(2 * np.pi * 32 * tt + 0.7))
+        ph = 2 * np.pi * np.cumsum(fm) / SR
+        env = np.clip(tt / 0.02, 0, 1) * np.clip((ln - tt) / 0.05, 0, 1)
+        x += on * env * trill * (np.sin(ph) + 0.18 * np.sin(2 * ph) + 0.25 * bp(white(rng, n), 2000, 6000))
+    ir = reverb_ir(rng, 1.8, 6000, 0.04, stereo=False)
+    oneshot(SFX_DIR / "sfx_guard_whistle.wav", reverb_oneshot(x, ir, 0.3)[:n], -4.0)
+
+
 def sfx_thunder() -> None:
     for i in range(2):
         rng = np.random.default_rng(700 + i)
@@ -752,7 +814,7 @@ GENERATORS: dict[str, Callable[[], None]] = {
     "ticket": sfx_ticket_punch, "phone": sfx_phone, "stingers": sfx_stingers, "whispers": sfx_whispers,
     "breath": sfx_breath, "motor": amb_motor, "roar": amb_rail_roar, "rain": amb_rain,
     "roof": amb_rain_roof, "fan": amb_fan, "wind": amb_door_wind, "platform": amb_platform,
-    "coach13": mus_coach13, "menu": mus_menu,
+    "coach13": mus_coach13, "menu": mus_menu, "doors": sfx_doors,
 }
 
 

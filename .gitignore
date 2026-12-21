@@ -20,3 +20,6 @@ source_assets/textures_src/
 *.blend1
 # CC0 MakeHuman source cache (re-downloaded by tools/blender/fetch_makehuman.py)
 source_assets/makehuman_src/
+
+# Intro cinematic render frames (rebuilt by tools/blender/build_intro_cinematic.py)
+source_assets/video/

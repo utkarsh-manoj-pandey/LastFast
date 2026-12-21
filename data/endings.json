@@ -6,28 +6,50 @@
       "title_key": "END_GHAR_TITLE",
       "body_key": "END_GHAR_BODY",
       "kind": "good",
-      "condition": { "type": "reached_destination_valid", "value": true }
+      "condition": {
+        "type": "reached_destination_valid",
+        "value": true
+      }
     },
     {
       "id": "ending_carshed",
       "title_key": "END_CARSHED_TITLE",
       "body_key": "END_CARSHED_BODY",
       "kind": "bad",
-      "condition": { "type": "past_destination_terminus", "value": true }
+      "condition": {
+        "type": "past_destination_terminus",
+        "value": true
+      }
     },
     {
       "id": "ending_pass_holder",
       "title_key": "END_PASS_HOLDER_TITLE",
       "body_key": "END_PASS_HOLDER_BODY",
       "kind": "bad",
-      "condition": { "type": "coach13_failed", "value": true }
+      "condition": {
+        "type": "coach13_failed",
+        "value": true
+      }
     },
     {
       "id": "ending_first_local",
       "title_key": "END_FIRST_LOCAL_TITLE",
       "body_key": "END_FIRST_LOCAL_BODY",
       "kind": "neutral",
-      "condition": { "type": "clock_reached_dawn", "value": 240 }
+      "condition": {
+        "type": "clock_reached_dawn",
+        "value": 240
+      }
+    },
+    {
+      "id": "ending_ghost_platform",
+      "title_key": "END_GHOST_PLATFORM_TITLE",
+      "body_key": "END_GHOST_PLATFORM_BODY",
+      "kind": "bad",
+      "condition": {
+        "type": "left_behind_on_platform",
+        "value": true
+      }
     }
   ]
 }

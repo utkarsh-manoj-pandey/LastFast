@@ -1,12 +1,24 @@
-## The prologue (README §2, scenes 1–5): the night you missed the last train, told on black with
-## Aai's chat, cards, the LED board, the chaiwala and the platform-zero announcement, ending in
-## the board / walk-away choice. Beats live in data/lore/prologue.json. Esc skips to the choice.
+## The prologue (README §2, scenes 1–5): the night you missed the last train. When the rendered
+## intro film exists (assets/video/intro_cinematic.ogv, tools/build_intro_video.py) it plays full
+## screen and the story text (Aai's chat, the ticket with your stations, subtitles) is overlaid at
+## the times in data/lore/prologue.json → video_cues, so it stays localisable and route-specific.
+## Without the film, the same story is told on black from `beats`. Either way it ends in the
+## board / walk-away choice. Esc skips to the choice.
 extends Control
 
 const DATA_PATH: String = "res://data/lore/prologue.json"
 const SFX: String = "res://assets/audio/sfx/"
 
 var _beats: Array = []
+var _cues: Array = []
+var _cue_idx: int = 0
+var _video_path: String = ""
+var _video: VideoStreamPlayer = null
+var _video_mode: bool = false
+var _caption: Label = null
+var _phone_card: PanelContainer = null
+var _phone_title: Label = null
+var _phone_text: Label = null
 var _walk_lines: Array = []
 var _walk_count: int = 0
 var _skipping: bool = false
@@ -35,11 +47,16 @@ func _ready() -> void:
 	if doc is Dictionary:
 		_beats = (doc as Dictionary).get("beats", []) as Array
 		_walk_lines = (doc as Dictionary).get("walk_away_lines", []) as Array
+		_cues = (doc as Dictionary).get("video_cues", []) as Array
+		_video_path = str((doc as Dictionary).get("video", ""))
 	_vars = _placeholders()
 	_build_ui()
 	_build_audio()
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
-	_run.call_deferred()
+	if _video_path != "" and ResourceLoader.exists(_video_path):
+		_start_video.call_deferred()
+	else:
+		_run.call_deferred()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -52,7 +69,92 @@ func _unhandled_input(event: InputEvent) -> void:
 			_walk_away()
 		return
 	if event.is_action_pressed("ui_cancel"):
-		_skipping = true
+		if _video_mode:
+			_end_video()
+		else:
+			_skipping = true
+
+
+func _process(_delta: float) -> void:
+	if not _video_mode or _video == null or not _video.is_playing():
+		return
+	var t: float = _video.stream_position
+	while _cue_idx < _cues.size() and float((_cues[_cue_idx] as Dictionary).get("t", 0.0)) <= t:
+		_play_cue(_cues[_cue_idx] as Dictionary)
+		_cue_idx += 1
+
+
+# --------------------------------------------------------------------------- film
+func _start_video() -> void:
+	var stream: VideoStream = load(_video_path) as VideoStream
+	if stream == null:
+		_run()
+		return
+	_video_mode = true
+	# Keep the picture clear: Aai's chat on the left, the ticket on the right.
+	_chat_box.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	_chat_box.grow_vertical = Control.GROW_DIRECTION_END
+	_chat_box.position = Vector2(64.0, 104.0)
+	_chat_box.custom_minimum_size = Vector2(440.0, 0.0)
+	_ticket.set_anchors_preset(Control.PRESET_CENTER_RIGHT)
+	_ticket.position = Vector2(-520.0, -150.0)
+	_video = VideoStreamPlayer.new()
+	_video.stream = stream
+	_video.expand = true
+	_video.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_video.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_video)
+	move_child(_video, 1)  # above the ink background, below every overlay
+	_video.finished.connect(_end_video)
+	_video.play()
+
+
+## Film over (or skipped): clear the overlays and offer the choice on the last, dark frame.
+func _end_video() -> void:
+	if not _video_mode:
+		return
+	_video_mode = false
+	if _video != null:
+		_video.stop()
+		var tw: Tween = create_tween()
+		tw.tween_property(_video, "modulate:a", 0.0, 0.6)
+	for c: CanvasItem in [_caption, _phone_card, _ticket, _line_speaker.get_parent() as CanvasItem, _chat_box]:
+		c.modulate.a = 0.0
+	for c: Node in _chat_box.get_children():
+		c.queue_free()
+	_chat_box.modulate.a = 1.0
+	await _play_beat({"kind": "choice"})
+
+
+## One timed overlay; never blocks the film (each presentation runs as its own coroutine).
+func _play_cue(b: Dictionary) -> void:
+	var hold: float = float(b.get("hold", 3.0))
+	match str(b.get("kind", "")):
+		"chat":
+			_add_chat(str(b.get("sender", "")), _fmt(str(b.get("text", ""))), str(b.get("sub", "")), str(b.get("time", "")))
+		"seen", "clear", "ticket", "line":
+			_play_beat(b)
+		"caption":
+			_show_caption(_fmt(str(b.get("text", ""))), hold)
+		"phone":
+			_show_phone(_fmt(str(b.get("title", ""))), _fmt(str(b.get("text", ""))), hold)
+
+
+func _show_caption(text: String, hold: float) -> void:
+	_caption.text = text
+	await _fade_in(_caption, 0.5)
+	await _wait(hold)
+	await _fade_out(_caption)
+
+
+func _show_phone(title: String, text: String, hold: float) -> void:
+	_phone_title.text = title
+	_phone_text.text = text
+	var tw: Tween = create_tween().set_parallel(true)
+	tw.tween_property(_phone_card, "modulate:a", 1.0, 0.3)
+	tw.tween_property(_phone_card, "offset_top", 36.0, 0.35).from(12.0).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	await _wait(hold)
+	await _fade_out(_phone_card)
 
 
 func _run() -> void:
@@ -98,7 +200,8 @@ func _play_beat(b: Dictionary) -> void:
 		"line":
 			await _show_line(str(b.get("speaker", "")), _fmt(str(b.get("text", ""))), str(b.get("sub", "")), hold)
 		"ticket":
-			_play_sfx("ticket")
+			if not _video_mode:
+				_play_sfx("ticket")  # the film has its own print sound
 			_ticket_text.text = _fmt(str(b.get("text", "")))
 			await _fade_in(_ticket, 0.6)
 			await _wait(hold)
@@ -323,6 +426,35 @@ func _build_ui() -> void:
 	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_hint.modulate.a = 0.0
 	add_child(_hint)
+
+	# Film-mode overlays: a narration caption in the lower letterbox, a phone notification top-right
+	_caption = UiTheme.label("", 21, Color(0.92, 0.9, 0.84), UiTheme.FONT_MEDIUM)
+	_caption.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	_caption.custom_minimum_size = Vector2(1000, 40)
+	_caption.position = Vector2(-500, -64)
+	_caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_caption.add_theme_constant_override("outline_size", 6)
+	_caption.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.8))
+	_caption.modulate.a = 0.0
+	add_child(_caption)
+	_phone_card = PanelContainer.new()
+	_phone_card.add_theme_stylebox_override("panel", UiTheme.flat(Color(0.03, 0.035, 0.05, 0.92), UiTheme.LINE, 1, 16, 16.0))
+	_phone_card.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	_phone_card.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	_phone_card.offset_right = -36.0
+	_phone_card.offset_top = 36.0
+	_phone_card.custom_minimum_size = Vector2(400, 0)
+	_phone_card.modulate.a = 0.0
+	add_child(_phone_card)
+	var pv: VBoxContainer = VBoxContainer.new()
+	pv.add_theme_constant_override("separation", 4)
+	_phone_card.add_child(pv)
+	_phone_title = UiTheme.label("", 14, UiTheme.AMBER, UiTheme.FONT_BOLD)
+	_phone_text = UiTheme.label("", 19, UiTheme.TEXT, UiTheme.FONT_MEDIUM)
+	_phone_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	pv.add_child(_phone_title)
+	pv.add_child(_phone_text)
 
 	var skip: Label = UiTheme.label("Esc  skip", 14, UiTheme.TEXT_FAINT, UiTheme.FONT_MONO)
 	skip.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)

@@ -32,6 +32,10 @@ var _paused: bool = false
 var _current_lut_biome: String = ""
 var _story: StoryTriggers = StoryTriggers.new()
 var _first_anomaly_seen: bool = false
+var _changing_coach: bool = false
+var _departure_warned: bool = false
+var _halt_station_name: String = ""
+var _dest_name: String = ""
 
 
 func _ready() -> void:
@@ -51,6 +55,15 @@ func _ready() -> void:
 		seed_text = RngStreams.make_seed_text("CSMT", "CLA", &"slow", 48213)
 
 	_journey.start(route, seed_text, _train, _player_state, _anomaly_dir, _rules_sys, _announce_sys, _audio_dir)
+	_journey.coach_number = int(GameData.get_balance("train", "start_coach", 7.0))
+	_player.coach_number = _journey.coach_number
+	_player.rake_coaches = int(GameData.get_balance("train", "rake_coaches", 12.0))
+	_coach.set_coach_number(_journey.coach_number)
+	# The origin platform is alongside as the run begins, and slides away as the train pulls out.
+	_scroller.spawn_station(route.origin, _journey.get_door_side_for_stop(route.origin), int(_journey.clock_minutes), 0.0)
+	_scroller.release_station()
+	_dest_name = _station_en(route.destination)
+	_hud.set_objective(tr("OBJ_REACH") % _dest_name)
 	_coach.set_rules_text(_rules_sys.active_rules)
 	var entity_rng: RandomNumberGenerator = _journey.rng_streams.stream("entities")
 	_coach.setup_animation(entity_rng, _player.get_look_target())
@@ -122,13 +135,15 @@ func _physics_process(delta: float) -> void:
 	_journey.tick(delta)
 	var spd: float = _train.current_speed_mps
 	_player.train_speed_mps = spd
-	_player.set_context(_journey.in_coach13, _journey.state == JourneyDirector.State.HALTED)
+	var halted: bool = _journey.state == JourneyDirector.State.HALTED
+	_player.set_context(_journey.in_coach13, halted, _scroller.platform_side if halted else 0.0, _halt_station_name)
 	_scroller.tick(delta, spd)
 	_update_rain(spd)
 	_coach.tick(delta, spd, Config.reduce_flicker, _player.global_position, _passengers_stare)
 	_audio_dir.set_halted(_journey.state == JourneyDirector.State.HALTED)
 	_audio_dir.update_mix(delta, spd, _player_state.neend, _player_state.dhadkan, _player.get_door_proximity(), _journey.in_coach13)
-	_journey.player_on_platform = _journey.state == JourneyDirector.State.HALTED and _player.position.x < -1.8
+	_journey.player_on_platform = halted and _player.is_outside()
+	_update_halt_ui(halted)
 
 	if _player_state.neend >= _story.next_neend:
 		_deliver(_story.check_neend(_player_state.neend))
@@ -268,6 +283,8 @@ func _connect_signals() -> void:
 	Events.subtitle_shown.connect(_hud.show_subtitle)
 	Events.sound_caption_shown.connect(_hud.show_caption)
 	Events.station_approaching.connect(_on_station_approaching)
+	Events.station_arrived.connect(_on_station_arrived)
+	Events.station_departed.connect(_on_station_departed)
 	Events.blink_started.connect(func(_d: float) -> void: _blink_target = 1.0)
 	Events.blink_ended.connect(func() -> void: _blink_target = 0.0)
 	Events.coach13_entered.connect(func() -> void:
@@ -303,9 +320,19 @@ func _on_player_interact(action: StringName) -> void:
 			_player_state.set_posture(next_p)
 			_anomaly_dir.try_resolve_with_action("stand_at_door")
 		&"alight":
-			_player.position.x = -3.1
+			# Step across the gap onto the platform, square to the nearest doorway.
+			var side: float = _scroller.platform_side
+			_player_state.set_posture(&"stand")
+			_player.step_to(Vector3(side * 2.7, _player.position.y, _nearest_door_z(_player.position.z)), GameData.get_balance("train", "step_off_s", 0.55))
+			_audio_dir.play_footstep(false)
 		&"board":
-			_player.position.x = -1.1
+			var side_b: float = signf(_player.position.x)
+			_player.step_to(Vector3(side_b * 1.1, _player.position.y, _nearest_door_z(_player.position.z)), GameData.get_balance("train", "step_off_s", 0.55))
+			_audio_dir.play_footstep(false)
+		&"coach_forward":
+			_change_coach(true)
+		&"coach_back":
+			_change_coach(false)
 		&"escape_coach13":
 			_journey.escape_coach13()
 
@@ -335,10 +362,110 @@ func _on_anomaly_effect(anom_def: Dictionary, active: bool) -> void:
 
 
 func _on_station_approaching(station_code: String, door_side: StringName) -> void:
-	_scroller.spawn_station(station_code, door_side, int(_journey.clock_minutes))
+	# The platform appears exactly at the train's stopping mark, so it glides in and stops alongside.
+	_scroller.spawn_station(station_code, door_side, int(_journey.clock_minutes), _train.stop_remaining_m)
+	var names: Dictionary = Network.get_station(station_code).get("name", {}) as Dictionary
+	var stops_left: int = _journey.route.all_stops.size() - 1 - (_journey.current_stop_index + 1)
+	var kicker: String = tr("HUD_NEXT_IS_YOURS") if station_code == _journey.route.destination else tr("HUD_NEXT_STATION") % [stops_left, _dest_name.to_upper()]
+	_hud.show_station_banner(kicker, str(names.get("en", station_code)).to_upper(), str(names.get("mr", "")), _line_color(), GameData.get_balance("story", "banner_hold_s", 4.0))
 	var biome: String = _journey.get_current_biome()
 	_scroller.set_biome(biome)
 	_swap_lut_for_biome(biome)
+
+
+func _on_station_arrived(station_code: String) -> void:
+	_halt_station_name = _station_en(station_code)
+	_departure_warned = false
+	var side_key: String = "SIDE_RIGHT" if _scroller.platform_side > 0.0 else "SIDE_LEFT"
+	var names: Dictionary = Network.get_station(station_code).get("name", {}) as Dictionary
+	_hud.show_station_banner(tr("HUD_ARRIVED") % tr(side_key), _halt_station_name.to_upper(), str(names.get("mr", "")), _line_color(), GameData.get_balance("story", "banner_hold_s", 4.0))
+	_audio_dir.play_door(true)
+	if station_code == _journey.route.destination:
+		_hud.set_objective(tr("OBJ_YOUR_STOP") % tr(side_key))
+
+
+func _on_station_departed(_station_code: String) -> void:
+	_scroller.release_station()
+	_halt_station_name = ""
+	_hud.set_halt_status("", false)
+	_hud.set_objective(tr("OBJ_REACH") % _dest_name)
+
+
+## Halt countdown chip, the guard's whistle before departure, and a shout if you're still outside.
+func _update_halt_ui(halted: bool) -> void:
+	if not halted:
+		return
+	var left: float = _journey.get_halt_remaining()
+	var warn_s: float = GameData.get_balance("train", "departure_warning_s", 7.0)
+	var urgent: bool = left <= warn_s
+	_hud.set_halt_status("%s  ·  %s" % [_halt_station_name.to_upper(), tr("HUD_DEPARTS_IN") % int(ceil(left))], urgent)
+	if urgent and not _departure_warned:
+		_departure_warned = true
+		_audio_dir.play_whistle()
+		if _player.is_outside() and not _journey.is_at_destination():
+			_hud.set_objective(tr("OBJ_GET_BACK_ON"))
+
+
+## Walks through a connecting door into the neighbouring coach of the rake (the cab and the
+## last coach's doors are locked). The leaf slides open (Blender clip), the player steps into
+## the gangway, and arrives through the far coach's door, which slides shut behind them.
+func _change_coach(forward: bool) -> void:
+	if _changing_coach or _player.is_stepping():
+		return
+	var target: int = _journey.coach_number + (-1 if forward else 1)
+	if target < 1 or target > _player.rake_coaches:
+		_audio_dir.play_door_locked()
+		_hud.notify(tr("HUD_COACH") % _journey.coach_number, tr("MSG_CAB_LOCKED" if forward else "MSG_REAR_LOCKED"), 3.0)
+		return
+	_changing_coach = true
+	_player_state.set_posture(&"stand")
+	_player.is_locked_in_seat = false
+	var open_s: float = _coach.set_end_door(forward, true)
+	_audio_dir.play_door(true)
+	await get_tree().create_timer(open_s * 0.7).timeout
+	var end_z: float = (-1.0 if forward else 1.0) * (CoachBuilder.HALF_L + 0.6)
+	var fade_s: float = GameData.get_balance("train", "coach_change_fade_s", 0.35)
+	_player.step_to(Vector3(0.0, _player.position.y, end_z), 0.7)
+	await get_tree().create_timer(0.7 - fade_s).timeout
+	await _hud.fade_to(1.0, fade_s).finished
+	_journey.coach_number = target
+	_player.coach_number = target
+	_coach.set_coach_number(target)
+	_coach.reset_end_doors()
+	# Enter the new coach through the opposite bulkhead, already a step inside.
+	_player.position = Vector3(0.0, _player.position.y, (1.0 if forward else -1.0) * (CoachBuilder.HALF_L - 1.1))
+	_hud.fade_to(0.0, fade_s)
+	_hud.show_caption(tr("HUD_COACH") % target, 2.0)
+	_coach.snap_end_door(not forward, true)
+	await get_tree().create_timer(0.25).timeout
+	_coach.set_end_door(not forward, false)
+	_audio_dir.play_door(false)
+	_changing_coach = false
+
+
+func _nearest_door_z(z: float) -> float:
+	var best: float = CoachBuilder.DOOR_Z[0]
+	for dz: float in CoachBuilder.DOOR_Z:
+		if absf(dz - z) < absf(best - z):
+			best = dz
+	return best
+
+
+func _station_en(code: String) -> String:
+	return str((Network.get_station(code).get("name", {}) as Dictionary).get("en", code))
+
+
+func _line_color() -> Color:
+	if _journey.route == null or _journey.route.legs.is_empty():
+		return UiTheme.AMBER
+	var leg: RouteLeg = _journey.route.legs[0]
+	for l: RouteLeg in _journey.route.legs:
+		if l.stops.has(_journey.get_next_stop_code()) or l.stops.has(_journey.get_current_stop_code()):
+			leg = l
+			break
+	var line: Dictionary = Network.get_line(leg.line_id)
+	var hex: String = str(line.get("color", ""))
+	return Color.from_string(hex, UiTheme.AMBER) if hex != "" else UiTheme.AMBER
 
 
 func _update_post_fx(delta: float) -> void:

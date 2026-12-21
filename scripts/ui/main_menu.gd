@@ -225,7 +225,7 @@ func _add_row(parent: Control, text: String, caption: String, cb: Callable) -> v
 	b.custom_minimum_size = Vector2(0.0, 44.0)
 	b.add_theme_font_override("font", UiTheme.font(UiTheme.FONT_MONO_BOLD))
 	b.add_theme_font_size_override("font_size", 24)
-	b.add_theme_color_override("font_color", Color(UiTheme.LED, 0.42))
+	b.add_theme_color_override("font_color", Color(UiTheme.LED, 0.72))
 	b.add_theme_color_override("font_hover_color", UiTheme.LED)
 	b.add_theme_color_override("font_focus_color", UiTheme.LED)
 	b.add_theme_color_override("font_pressed_color", Color(1.0, 0.75, 0.45))
@@ -241,7 +241,7 @@ func _add_row(parent: Control, text: String, caption: String, cb: Callable) -> v
 	b.pressed.connect(cb)
 	b.mouse_entered.connect(func() -> void: b.grab_focus())
 	if caption != "":
-		var cap: Label = UiTheme.label(caption.to_upper(), 12, Color(UiTheme.LED, 0.38), UiTheme.FONT_MONO)
+		var cap: Label = UiTheme.label(caption.to_upper(), 12, Color(UiTheme.LED, 0.6), UiTheme.FONT_MONO)
 		cap.set_anchors_preset(Control.PRESET_CENTER_RIGHT)
 		cap.offset_left = -300.0
 		cap.offset_right = -12.0

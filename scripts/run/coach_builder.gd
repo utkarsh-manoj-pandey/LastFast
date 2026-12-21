@@ -18,6 +18,9 @@ const PATH_EXTERIOR: String = "res://assets/models/train/trn_coach_exterior.glb"
 const PATH_COACH13: String = "res://assets/models/train/trn_coach_13_overlay.glb"
 const PATH_FAN: String = "res://assets/models/train/trn_ceiling_fan.glb"
 const PATH_STRAP: String = "res://assets/models/train/trn_grab_strap.glb"
+const PATH_END_DOOR: String = "res://assets/models/train/trn_door_end.glb"
+## Connecting-door opening width (twin of tools/blender/build_coach.py END_DOOR_W).
+const END_DOOR_W: float = 0.92
 
 var fan_pivots: Array[Node3D] = []
 var fan_spin_dir: float = 1.0
@@ -39,6 +42,10 @@ var tc_entity: Node3D = null
 var darwaza_entity: Node3D = null
 var hawker_entity: Node3D = null
 var strap_pivots: Array[Node3D] = []
+## Connecting doors: index 0 = front (−Z), 1 = rear (+Z). Each plays the Blender `open` clip.
+var end_door_players: Array[AnimationPlayer] = [null, null]
+var _end_door_open: Array[bool] = [false, false]
+var _coach_number: int = 7
 
 ## Background commuters: [glb, position, yaw, resting clip, variations]. The resting clip is
 ## what they mostly do; IdleVariety occasionally swaps in a variation (tools/blender/lf_anim.py).
@@ -196,6 +203,55 @@ func set_rules_text(rules: Array[Dictionary]) -> void:
 	rules_wall_label.text = "\n".join(lines)
 
 
+## Slides a connecting door open or shut (the Blender `open` clip, played backwards to close).
+## Returns the clip length in seconds, or 0.0 when nothing had to move.
+func set_end_door(front: bool, open: bool) -> float:
+	var i: int = 0 if front else 1
+	var ap: AnimationPlayer = end_door_players[i]
+	if ap == null or not ap.has_animation(&"open") or _end_door_open[i] == open:
+		return 0.0
+	_end_door_open[i] = open
+	if open:
+		ap.play(&"open")
+	else:
+		ap.play_backwards(&"open")
+	return ap.get_animation(&"open").length
+
+
+## Snaps both connecting doors shut without animating (used when the player arrives in a new coach).
+func reset_end_doors() -> void:
+	snap_end_door(true, false)
+	snap_end_door(false, false)
+
+
+## Puts one connecting door fully open or shut at once, without playing the slide.
+func snap_end_door(front: bool, open: bool) -> void:
+	var i: int = 0 if front else 1
+	var ap: AnimationPlayer = end_door_players[i]
+	_end_door_open[i] = open
+	if ap == null or not ap.has_animation(&"open"):
+		return
+	ap.play(&"open")
+	ap.seek(ap.get_animation(&"open").length if open else 0.0, true)
+	ap.pause()
+
+
+## Re-dresses the coach as coach `n` of the rake: number plates, and the commuters sit
+## mirrored in even coaches, so walking through a connecting door lands in a different-looking coach.
+func set_coach_number(n: int) -> void:
+	_coach_number = n
+	if not _coach13_mode:
+		for lbl: Label3D in coach_number_labels:
+			lbl.text = "%02d" % n
+	var mirrored: bool = n % 2 == 0
+	for i: int in range(mini(passengers.size(), SEATS.size())):
+		var cfg: Array = SEATS[i] as Array
+		var base: Vector3 = cfg[1] as Vector3
+		var yaw: float = float(cfg[2])
+		passengers[i].position = Vector3(-base.x, base.y, -base.z) if mirrored else base
+		passengers[i].rotation.y = yaw + PI if mirrored else yaw
+
+
 ## Applies visual anomaly changes using cheap swaps (specs §9.2).
 func apply_anomaly(anom_def: Dictionary, active: bool) -> void:
 	var aid: String = str(anom_def.get("id", ""))
@@ -206,7 +262,7 @@ func apply_anomaly(anom_def: Dictionary, active: bool) -> void:
 			fan_spin_dir = 0.0 if active else 1.0
 		"anom_coach_number_13":
 			for lbl: Label3D in coach_number_labels:
-				lbl.text = "13" if active else "07"
+				lbl.text = "13" if active else "%02d" % _coach_number
 		"anom_lights_flicker_heavy":
 			_flicker_rate = 3.4 if active else 0.35
 		"anom_lights_blackout":
@@ -250,7 +306,7 @@ func set_coach13_mode(enabled: bool) -> void:
 	if hawker_entity != null:
 		hawker_entity.visible = not enabled
 	for lbl: Label3D in coach_number_labels:
-		lbl.text = "13" if enabled else "07"
+		lbl.text = "13" if enabled else "%02d" % _coach_number
 	if coach13_door_mat != null:
 		coach13_door_mat.emission_enabled = enabled
 		coach13_door_mat.emission = Color(0.9, 0.08, 0.08)
@@ -291,6 +347,19 @@ func _build_coach_models() -> void:
 	var exterior: Node3D = _instantiate_glb(PATH_EXTERIOR, "CoachExteriorGLB")
 	if exterior != null:
 		add_child(exterior)
+		# We ride a middle coach of the rake: no cab nose or end walls (they would block the
+		# connecting doors' gangways), no cab glass, wipers or head/marker lights.
+		for part: String in ["CoachExteriorEnds", "CabWindscreens", "CabWipersHorns", "CabDestinationStrip", "Headlights", "MarkerLights"]:
+			_hide_named_mesh(exterior, part)
+
+	# Walk-through connecting doors at both bulkheads (front as built, rear turned around).
+	for i: int in range(2):
+		var door: Node3D = _instantiate_glb(PATH_END_DOOR, "EndDoorFront" if i == 0 else "EndDoorRear")
+		if door == null:
+			continue
+		door.rotation.y = 0.0 if i == 0 else PI
+		add_child(door)
+		end_door_players[i] = door.find_child("AnimationPlayer", true, false) as AnimationPlayer
 
 	coach13_overlay = _instantiate_glb(PATH_COACH13, "Coach13OverlayGLB")
 	if coach13_overlay != null:
@@ -405,12 +474,12 @@ func _rc(key: String) -> Color:
 func _build_signage() -> void:
 	for z_end: float in [-HALF_L + 0.19, HALF_L - 0.19]:
 		var lbl: Label3D = Label3D.new()
-		lbl.text = "07"
-		lbl.font_size = 64
+		lbl.text = "%02d" % _coach_number
+		lbl.font_size = 56
 		lbl.modulate = Color(0.98, 0.78, 0.18)
 		lbl.outline_size = 8
 		lbl.outline_modulate = Color(0.06, 0.04, 0.01)
-		lbl.position = Vector3(-0.98, 2.08, z_end)
+		lbl.position = Vector3(0.0, 2.24, z_end)
 		lbl.rotation.y = 0.0 if z_end < 0.0 else PI
 		add_child(lbl)
 		coach_number_labels.append(lbl)
@@ -435,14 +504,28 @@ func _build_signage() -> void:
 
 	rules_wall_label = Label3D.new()
 	rules_wall_label.text = "RULES OF THE LAST FAST"
-	rules_wall_label.font_size = 16
+	rules_wall_label.font_size = 22
+	rules_wall_label.pixel_size = 0.0015
 	rules_wall_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	rules_wall_label.modulate = Color(0.86, 0.88, 0.82)
 	rules_wall_label.outline_size = 3
 	rules_wall_label.outline_modulate = Color(0.05, 0.05, 0.05)
-	rules_wall_label.position = Vector3(-1.32, 1.56, -HALF_L + 0.21)
+	# Fits the painted rules sheet on the front bulkhead (build_coach.py poster: x −1.26, 0.58 × 0.88 m),
+	# on a dark scratched-paint plate so the printed texture underneath doesn't double up.
+	rules_wall_label.position = Vector3(-1.53, 1.48, -HALF_L + 0.185)
+	var plate: MeshInstance3D = MeshInstance3D.new()
+	var pq: QuadMesh = QuadMesh.new()
+	pq.size = Vector2(0.58, 0.88)
+	plate.mesh = pq
+	plate.position = Vector3(-1.26, 1.48, -HALF_L + 0.178)
+	var pm: StandardMaterial3D = StandardMaterial3D.new()
+	pm.albedo_color = Color(0.10, 0.11, 0.10)
+	pm.roughness = 0.86
+	plate.material_override = pm
+	add_child(plate)
 	rules_wall_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	rules_wall_label.width = 320.0
+	rules_wall_label.width = 360.0
+	rules_wall_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	add_child(rules_wall_label)
 	# Printed / painted text takes the coach's light like any surface; unshaded text glows like a HUD.
 	for l: Label3D in [route_sticker_label, ad_poster_label, rules_wall_label] + coach_number_labels:

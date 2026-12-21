@@ -61,3 +61,23 @@ END_PASS_HOLDER_TITLE,PASS HOLDER,पास धारक,पास धारक
 END_PASS_HOLDER_BODY,You stopped trying to wake up. Someone else will see your face asleep on the bench tomorrow night.,आपने जागने की कोशिश छोड़ दी. कल रात कोई और आपका सोता चेहरा देखेगा.,तुम्ही जागे होण्याचा प्रयत्न थांबवला. उद्या रात्री कोणीतरी तुमचा झोपलेला चेहरा पाहील.
 END_FIRST_LOCAL_TITLE,FIRST LOCAL,पहली लोकल,पहिली लोकल
 END_FIRST_LOCAL_BODY,04:00. Blue light spills across the harbour. Commuters step straight through you.,04:00. नीली रोशनी फैलती है. यात्री आपके आर-पार चले जाते हैं.,04:00. निळा प्रकाश पसरतो. प्रवासी तुमच्या आरपार जातात.
+UI_PROMPT_ALIGHT_AT,[E] Step off at %s,[E] %s पर उतरें,[E] %s येथे उतरा
+UI_PROMPT_BOARD_TRAIN,[E] Board the train,[E] ट्रेन में चढ़ें,[E] गाडीत चढा
+UI_PROMPT_COACH_FWD,[E] Go forward to coach %02d,[E] आगे डिब्बा %02d में जाएं,[E] पुढे डबा %02d मध्ये जा
+UI_PROMPT_COACH_BACK,[E] Go back to coach %02d,[E] पीछे डिब्बा %02d में जाएं,[E] मागे डबा %02d मध्ये जा
+UI_PROMPT_CAB_LOCKED,[E] Motorman's cab — try the door,[E] मोटरमैन केबिन — दरवाजा आज़माएं,[E] मोटरमन केबिन — दार उघडून पाहा
+UI_PROMPT_REAR_LOCKED,[E] Last coach — try the door,[E] आखिरी डिब्बा — दरवाजा आज़माएं,[E] शेवटचा डबा — दार उघडून पाहा
+MSG_CAB_LOCKED,Locked. The motorman's door is always locked.,बंद है. मोटरमैन का दरवाजा हमेशा बंद रहता है.,बंद आहे. मोटरमनचे दार नेहमी बंद असते.
+MSG_REAR_LOCKED,Chained shut. Someone scratched 13 into the paint.,जंजीर से बंद. किसी ने पेंट में 13 खुरच दिया है.,साखळीने बंद. कोणीतरी रंगावर 13 कोरले आहे.
+OBJ_REACH,Get off at %s  ·  stay awake,%s पर उतरना है  ·  जागते रहो,%s येथे उतरायचे  ·  जागे राहा
+OBJ_YOUR_STOP,YOUR STOP — step off on the %s before it leaves,आपका स्टेशन — छूटने से पहले %s ओर उतरें,तुमचे स्टेशन — गाडी सुटण्याआधी %s बाजूला उतरा
+OBJ_GET_BACK_ON,Get back on — the train is leaving!,वापस चढ़ो — ट्रेन छूट रही है!,परत चढा — गाडी सुटत आहे!
+HUD_NEXT_STATION,NEXT STATION  ·  %d STOPS TO %s,अगला स्टेशन  ·  %d स्टेशन बाकी — %s,पुढील स्टेशन  ·  %d थांबे बाकी — %s
+HUD_NEXT_IS_YOURS,NEXT STATION  ·  YOUR STOP,अगला स्टेशन  ·  आपका स्टेशन,पुढील स्टेशन  ·  तुमचे स्टेशन
+HUD_ARRIVED,ARRIVED  ·  PLATFORM ON THE %s,पहुंच गए  ·  प्लेटफॉर्म %s ओर,पोहोचलो  ·  प्लॅटफॉर्म %s बाजूला
+HUD_DEPARTS_IN,Departs in %d s,%d सेकंड में रवाना,%d सेकंदात सुटेल
+HUD_COACH,COACH %02d,डिब्बा %02d,डबा %02d
+SIDE_LEFT,LEFT,बाईं,डाव्या
+SIDE_RIGHT,RIGHT,दाईं,उजव्या
+END_GHOST_PLATFORM_TITLE,GHOST PLATFORM,भूतिया प्लेटफॉर्म,भुताटकी प्लॅटफॉर्म
+END_GHOST_PLATFORM_BODY,"The doors close without you. The tail lamp shrinks into the rain, and the indicator board goes on showing a train that will never come back.","दरवाजे आपके बिना बंद हो जाते हैं. पीछे की लाल बत्ती बारिश में खो जाती है, और इंडिकेटर बोर्ड एक ऐसी ट्रेन दिखाता रहता है जो कभी नहीं लौटेगी.","दरवाजे तुमच्याशिवाय बंद होतात. मागचा लाल दिवा पावसात हरवतो, आणि इंडिकेटर बोर्ड कधीच परत न येणारी गाडी दाखवत राहतो."

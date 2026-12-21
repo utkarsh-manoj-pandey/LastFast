@@ -54,6 +54,10 @@ var _controls_timer: float = 12.0
 var _debug: Label = null
 var _fade: ColorRect = null
 var _objective: Label = null
+var _halt_chip: PanelContainer = null
+var _halt_label: Label = null
+var _halt_style: StyleBoxFlat = null
+var _halt_urgent: bool = false
 var _t: float = 0.0
 var _phone_tw: Tween = null
 var _ticket_tw: Tween = null
@@ -80,12 +84,13 @@ func _ready() -> void:
 	_prompt_row.offset_bottom = 80.0
 	add_child(_prompt_row)
 
-	_objective = UiTheme.label("", 15, UiTheme.TEXT_DIM, UiTheme.FONT_MEDIUM)
+	_objective = UiTheme.label("", 17, UiTheme.TEXT, UiTheme.FONT_MEDIUM)
 	_objective.position = Vector2(30.0, 26.0)
 	_objective.add_theme_constant_override("outline_size", 6)
 	_objective.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.7))
 	add_child(_objective)
 
+	_build_halt_chip()
 	_build_subtitles()
 	_build_phone()
 	_build_ticket()
@@ -122,6 +127,8 @@ func _process(delta: float) -> void:
 		_controls_timer -= delta
 		if _controls_timer <= 0.0:
 			create_tween().tween_property(_controls, "modulate:a", 0.0, 0.8)
+	if _halt_urgent and _halt_chip.visible:
+		_halt_chip.modulate.a = 0.72 + 0.28 * sin(_t * 9.0)
 	if _phone_open and Config.camera_sway_enabled and (_phone_tw == null or not _phone_tw.is_running()):
 		# held in a hand: tiny breathing drift
 		_phone.rotation = -0.035 + sin(_t * 1.3) * 0.006
@@ -211,6 +218,41 @@ func set_objective(text: String) -> void:
 	_objective.text = ("◆  " + text) if text != "" else ""
 	_objective.modulate.a = 0.0
 	create_tween().tween_property(_objective, "modulate:a", 1.0, 0.6)
+
+
+## Top-right departure chip during a halt ("KURLA  ·  Departs in 12 s"); urgent = pulsing red.
+## Empty text hides it.
+func set_halt_status(text: String, urgent: bool) -> void:
+	if text == "":
+		if _halt_chip.visible:
+			_halt_chip.visible = false
+		return
+	if not _halt_chip.visible:
+		_halt_chip.visible = true
+		_halt_chip.modulate.a = 0.0
+		create_tween().tween_property(_halt_chip, "modulate:a", 1.0, 0.3)
+	_halt_label.text = text
+	if urgent != _halt_urgent:
+		_halt_urgent = urgent
+		_halt_style.border_color = UiTheme.DANGER if urgent else UiTheme.AMBER_DEEP
+		_halt_label.add_theme_color_override("font_color", Color(1.0, 0.78, 0.74) if urgent else UiTheme.AMBER)
+		if not urgent:
+			_halt_chip.modulate.a = 1.0
+
+
+func _build_halt_chip() -> void:
+	_halt_style = UiTheme.flat(Color(0.02, 0.025, 0.04, 0.82), UiTheme.AMBER_DEEP, 2, 8, 14.0)
+	_halt_chip = PanelContainer.new()
+	_halt_chip.add_theme_stylebox_override("panel", _halt_style)
+	_halt_chip.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	_halt_chip.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	_halt_chip.offset_top = 24.0
+	_halt_chip.offset_right = -28.0
+	_halt_chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_halt_chip.visible = false
+	add_child(_halt_chip)
+	_halt_label = UiTheme.label("", 18, UiTheme.AMBER, UiTheme.FONT_BOLD)
+	_halt_chip.add_child(_halt_label)
 
 
 # --- phone ------------------------------------------------------------------------------------

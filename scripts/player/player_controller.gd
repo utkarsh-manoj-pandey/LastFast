@@ -32,6 +32,22 @@ var _jolt_roll: float = 0.0
 var _was_breathing: bool = false
 var _base_fov: float = 72.0
 var _cam: Dictionary = {} # balance.json → camera
+## −1 / +1 while halted at a platform on that side, else 0 (set by Run every physics frame).
+var _platform_side: float = 0.0
+var _station_name: String = ""
+## Coach of the 12-car rake the player is riding in, and the rake length (balance → train).
+var coach_number: int = 7
+var rake_coaches: int = 12
+var _stepping: bool = false
+var _last_prompt: String = ""
+var _step_dip: float = 0.0
+var _step_tween: Tween = null
+
+## Half-width of the coach body; beyond it the player is out on the platform.
+const COACH_HALF_W: float = 1.83
+## Connecting doors are reachable from this |z| inwards of the bulkheads, within END_DOOR_REACH_X of the aisle.
+const END_DOOR_REACH_Z: float = 8.7
+const END_DOOR_REACH_X: float = 0.75
 
 
 func _ready() -> void:
@@ -54,10 +70,40 @@ func add_jolt(intensity: float) -> void:
 	_jolt_roll += sin(_idle_time * 37.0) * intensity * _c("jolt_roll_rad")
 
 
-## Sets whether Coach 13 exit interaction or station halt exit is available.
-func set_context(in_coach13: bool, is_halted: bool) -> void:
+## Sets whether Coach 13 exit interaction or station halt exit is available, and which side
+## (−1 left / +1 right / 0 none) the platform is on, with the station's display name.
+func set_context(in_coach13: bool, is_halted: bool, platform_side: float = 0.0, station_name: String = "") -> void:
 	_in_coach13 = in_coach13
 	_is_halted = is_halted
+	_platform_side = platform_side if is_halted else 0.0
+	_station_name = station_name
+
+
+## True when standing out on the platform rather than inside the coach.
+func is_outside() -> bool:
+	return absf(position.x) > COACH_HALF_W + 0.05
+
+
+## Smoothly carries the player to `target` (stepping off / on the train, walking through a
+## connecting door) with a little head dip for the step. Movement input is ignored meanwhile.
+func step_to(target: Vector3, seconds: float) -> void:
+	if _stepping:
+		return
+	_stepping = true
+	_move_vel = Vector2.ZERO
+	velocity = Vector3.ZERO
+	_step_tween = create_tween()
+	_step_tween.tween_property(self, "position", target, seconds).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_step_tween.parallel().tween_method(func(t: float) -> void: _step_dip = sin(t * PI) * _c("step_dip_m"), 0.0, 1.0, seconds)
+	_step_tween.tween_callback(func() -> void:
+		_stepping = false
+		_step_dip = 0.0
+		footstep.emit(false))
+
+
+## True while a scripted step (alight / board / coach change) is carrying the player.
+func is_stepping() -> bool:
+	return _stepping
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -87,6 +133,10 @@ func _physics_process(delta: float) -> void:
 	if _torch != null:
 		_torch.visible = _player_state.torch_on and _player_state.battery > 0.0
 
+	if _stepping:
+		_update_camera_motion(delta, false)
+		return
+
 	var input_vec: Vector2 = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	var running: bool = Input.is_action_pressed("run") and not is_locked_in_seat
 	var target_spd: float = 0.0
@@ -110,13 +160,16 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 
-	# Keep player inside coach/platform envelope during rides
-	if not _is_halted:
-		position.x = clampf(position.x, -1.55, 1.55)
-		position.z = clampf(position.z, -9.5, 9.5)
-	else:
-		position.x = clampf(position.x, -4.8, 1.55)
-		position.z = clampf(position.z, -12.0, 12.0)
+	# Keep the player inside the coach while riding; at a halt the platform side opens up
+	# (the coach walls are colliders, so the doorways are the only way out).
+	var x_lo: float = -1.55
+	var x_hi: float = 1.55
+	if _platform_side < 0.0:
+		x_lo = -_c("platform_reach_x")
+	elif _platform_side > 0.0:
+		x_hi = _c("platform_reach_x")
+	position.x = clampf(position.x, x_lo, x_hi)
+	position.z = clampf(position.z, -9.5, 9.5)
 
 	# Smooth eye height
 	if _player_state.posture == &"sit":
@@ -164,7 +217,7 @@ func _update_camera_motion(delta: float, running: bool) -> void:
 
 	_jolt_offset = move_toward(_jolt_offset, 0.0, delta * 0.16)
 	_jolt_roll = lerpf(_jolt_roll, 0.0, delta * 10.0)
-	_head.position.y = lerpf(_head.position.y, _target_eye_y, delta * 9.0) - _jolt_offset
+	_head.position.y = lerpf(_head.position.y, _target_eye_y, delta * 9.0) - _jolt_offset - _step_dip
 	if _camera != null:
 		_camera.position = Vector3(bob_x, bob_y + breath_y, 0.0)
 
@@ -207,18 +260,28 @@ func _update_context_prompt() -> void:
 	var action: StringName = &""
 	var prompt: String = ""
 
-	if _in_coach13 and position.z > 7.8:
+	if _stepping:
+		action = &""
+	elif _in_coach13 and position.z > 7.8:
 		action = &"escape_coach13"
 		prompt = tr("UI_PROMPT_COACH13")
 	elif is_locked_in_seat:
 		action = &"stand"
 		prompt = tr("UI_PROMPT_STAND")
-	elif _is_halted and position.x < -1.8:
-		action = &"board"
-		prompt = tr("UI_PROMPT_BOARD")
-	elif _is_halted and get_door_proximity() > 0.55 and position.x < 0.0:
+	elif is_outside():
+		if absf(position.x) < _c("board_reach_x"):
+			action = &"board"
+			prompt = tr("UI_PROMPT_BOARD_TRAIN")
+	elif _platform_side != 0.0 and signf(position.x) == _platform_side and get_door_proximity() > 0.45:
 		action = &"alight"
-		prompt = tr("UI_PROMPT_ALIGHT")
+		prompt = tr("UI_PROMPT_ALIGHT_AT") % _station_name if _station_name != "" else tr("UI_PROMPT_ALIGHT")
+	elif not _in_coach13 and absf(position.z) > END_DOOR_REACH_Z and absf(position.x) < END_DOOR_REACH_X:
+		if position.z < 0.0:
+			action = &"coach_forward"
+			prompt = tr("UI_PROMPT_COACH_FWD") % (coach_number - 1) if coach_number > 1 else tr("UI_PROMPT_CAB_LOCKED")
+		else:
+			action = &"coach_back"
+			prompt = tr("UI_PROMPT_COACH_BACK") % (coach_number + 1) if coach_number < rake_coaches else tr("UI_PROMPT_REAR_LOCKED")
 	elif get_door_proximity() > 0.58 and not _is_halted:
 		action = &"toggle_door"
 		prompt = tr("UI_PROMPT_DOOR") if _player_state.posture != &"door" else tr("UI_PROMPT_STAND")
@@ -229,8 +292,9 @@ func _update_context_prompt() -> void:
 		action = &"toggle_strap"
 		prompt = tr("UI_PROMPT_STRAP") if _player_state.posture != &"strap" else tr("UI_PROMPT_STAND")
 
-	if action != current_interact_action:
+	if action != current_interact_action or prompt != _last_prompt:
 		current_interact_action = action
+		_last_prompt = prompt
 		Events.interact_prompt_changed.emit(prompt)
 
 

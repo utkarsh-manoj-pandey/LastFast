@@ -20,6 +20,7 @@ from lf_common import (
     bm_add_box,
     bm_add_cyl,
     bm_add_quad_uv,
+    bm_add_sphere,
     bm_add_torus,
     count_collection_tris,
     export_collection_glb,
@@ -42,6 +43,11 @@ HEIGHT = 2.52
 DOOR_YS = (-6.4, 0.0, 6.4)
 DOOR_W = 1.85
 DOOR_H = 2.08
+# Connecting (end-bulkhead) door between coaches; runtime twin: CoachBuilder.END_DOOR_* (keep equal).
+END_DOOR_W = 0.92
+END_DOOR_H = 2.0
+END_DOOR_SLIDE = 0.98
+END_DOOR_OPEN_FRAMES = 18
 
 
 def build_materials() -> dict[str, bpy.types.Material]:
@@ -67,6 +73,10 @@ def build_materials() -> dict[str, bpy.types.Material]:
         "amber_emi": make_solid_mat("mat_amber_emi", (1.0, 0.56, 0.12), roughness=0.15, emission=(1.0, 0.52, 0.10), emission_strength=8.0),
         "rust_chain": make_solid_mat("mat_rust_chain", (0.28, 0.12, 0.07), roughness=0.72, metallic=0.68),
         "cab_glass": make_solid_mat("mat_cab_windscreen", (0.015, 0.02, 0.025), roughness=0.06, metallic=0.0),
+        # Connecting door: worn grey-green railway paint; the next coach's window glows tubelight-warm.
+        "door_paint": make_solid_mat("mat_end_door_paint", (0.20, 0.24, 0.22), roughness=0.48, metallic=0.32),
+        "far_window_emi": make_solid_mat("mat_far_window_emi", (0.78, 0.86, 0.80), roughness=0.2, emission=(0.80, 0.92, 0.86), emission_strength=2.2),
+        "bulb_emi": make_solid_mat("mat_gangway_bulb_emi", (1.0, 0.78, 0.48), roughness=0.2, emission=(1.0, 0.70, 0.38), emission_strength=6.0),
     }
 
 
@@ -195,16 +205,20 @@ def build_coach_interior(col: bpy.types.Collection, mats: dict[str, bpy.types.Ma
             bm_add_cyl(bm_rubber, 0.058, 0.05, (px, dy, 2.40), segs=10)
 
     # 4. End Bulkheads: Front Motorman Cab (+Y = +10.3) and Rear Vestibule/Coach 13 (-Y = -10.3)
+    # A real walk-through opening (END_DOOR_W × END_DOOR_H) in each bulkhead; the sliding leaf and
+    # the gangway behind it are the separate animated trn_door_end.glb (build_end_door).
+    side_w = (WIDTH - END_DOOR_W) * 0.5
     for end_s in (1.0, -1.0):
         ey = end_s * (HALF_L - 0.08)
-        bm_add_box(bm_wall, (WIDTH, 0.16, HEIGHT), (0.0, ey, HEIGHT * 0.5))
-        # Doorway framing recess
-        bm_add_box(bm_rubber, (1.16, 0.20, 2.08), (0.0, ey - end_s * 0.03, 1.04))
-        bm_add_box(bm_steel_trim, (0.98, 0.22, 1.98), (0.0, ey - end_s * 0.04, 0.99))
-        # Bulkhead door viewport window + handle + conduit pipe
-        bm_add_box(bm_rubber, (0.58, 0.24, 0.52), (0.0, ey - end_s * 0.05, 1.48))
-        bm_add_box(bm_glass, (0.48, 0.25, 0.42), (0.0, ey - end_s * 0.05, 1.48))
-        bm_add_box(bm_steel_trim, (0.04, 0.08, 0.22), (0.36, ey - end_s * 0.16, 1.02))
+        for sx_e in (-1.0, 1.0):
+            bm_add_box(bm_wall, (side_w, 0.16, HEIGHT), (sx_e * (END_DOOR_W * 0.5 + side_w * 0.5), ey, HEIGHT * 0.5))
+        bm_add_box(bm_wall, (END_DOOR_W, 0.16, HEIGHT - END_DOOR_H), (0.0, ey, END_DOOR_H + (HEIGHT - END_DOOR_H) * 0.5))
+        # Rubber-lined stainless door frame around the opening (jambs + head), sill plate
+        for sx_e in (-1.0, 1.0):
+            bm_add_box(bm_rubber, (0.07, 0.22, END_DOOR_H + 0.04), (sx_e * (END_DOOR_W * 0.5 + 0.035), ey - end_s * 0.03, END_DOOR_H * 0.5))
+            bm_add_box(bm_steel_trim, (0.035, 0.24, END_DOOR_H), (sx_e * (END_DOOR_W * 0.5 + 0.09), ey - end_s * 0.04, END_DOOR_H * 0.5))
+        bm_add_box(bm_rubber, (END_DOOR_W + 0.14, 0.22, 0.07), (0.0, ey - end_s * 0.03, END_DOOR_H + 0.035))
+        bm_add_box(bm_steel_trim, (END_DOOR_W, 0.30, 0.012), (0.0, ey, 0.006))
         # Electrical breaker cabinet next to bulkhead door
         bm_add_box(bm_ribs_tmp, (0.42, 0.12, 0.56), (1.18, ey - end_s * 0.12, 1.48), bevel=0.01)
         bm_add_cyl(bm_steel_trim, 0.018, HEIGHT - 0.2, (-1.18, ey - end_s * 0.11, HEIGHT * 0.5), segs=6)
@@ -377,6 +391,83 @@ def build_standalone_strap(col: bpy.types.Collection, mats: dict[str, bpy.types.
     finalize_mesh(bm_r, "GrabStrapHandle", col, mats["strap_ring"], smooth=True, ao_min=0.75)
 
 
+def build_end_door(col: bpy.types.Collection, mats: dict[str, bpy.types.Material]) -> None:
+    """Connecting door at the front (+Y) bulkhead: a sliding leaf (animated, action `open`) plus the
+    short rubber-bellows gangway behind it, ending in the next coach's closed, lit door.
+    The game places one at each end (the rear one rotated 180°) and plays `open` / backwards."""
+    face_y = HALF_L  # outer face of the bulkhead
+    # --- sliding leaf (object origin on the hinge-free sliding axis; mesh local to it)
+    bm_leaf = bmesh.new()
+    bm_kick = bmesh.new()
+    bm_gask = bmesh.new()
+    bm_lglass = bmesh.new()
+    lw, lt = END_DOOR_W + 0.06, 0.045
+    win_w, win_z0, win_z1 = 0.54, 1.22, 1.80
+    bm_add_box(bm_leaf, (lw, lt, win_z0), (0.0, 0.0, win_z0 * 0.5), bevel=0.006)
+    bm_add_box(bm_leaf, (lw, lt, END_DOOR_H - win_z1), (0.0, 0.0, (win_z1 + END_DOOR_H) * 0.5), bevel=0.006)
+    stile = (lw - win_w) * 0.5
+    for sx in (-1.0, 1.0):
+        bm_add_box(bm_leaf, (stile, lt, win_z1 - win_z0), (sx * (win_w * 0.5 + stile * 0.5), 0.0, (win_z0 + win_z1) * 0.5))
+        # Rubber window gasket
+        bm_add_box(bm_gask, (0.026, lt + 0.012, win_z1 - win_z0), (sx * (win_w * 0.5 - 0.013), 0.0, (win_z0 + win_z1) * 0.5))
+    for gz in (win_z0 + 0.013, win_z1 - 0.013):
+        bm_add_box(bm_gask, (win_w, lt + 0.012, 0.026), (0.0, 0.0, gz))
+    bm_add_box(bm_lglass, (win_w - 0.04, 0.010, win_z1 - win_z0 - 0.04), (0.0, 0.0, (win_z0 + win_z1) * 0.5))
+    # Stainless kick plate both faces + vertical pull handles on the leading (−X) edge
+    for fy in (-1.0, 1.0):
+        bm_add_box(bm_kick, (lw - 0.04, 0.004, 0.24), (0.0, fy * (lt * 0.5 + 0.002), 0.14))
+        bm_add_cyl(bm_kick, 0.013, 0.34, (-lw * 0.5 + 0.09, fy * (lt * 0.5 + 0.045), 1.02), segs=8)
+        for hz in (0.87, 1.17):
+            bm_add_cyl(bm_kick, 0.009, 0.045, (-lw * 0.5 + 0.09, fy * (lt * 0.5 + 0.022), hz), (math.pi * 0.5, 0.0, 0.0), segs=6)
+    leaf_loc = (0.0, face_y + 0.035, 0.0)
+    leaf = finalize_mesh(bm_leaf, "EndDoorLeaf", col, mats["door_paint"], uv_scale=0.9, ao_min=0.6, location=leaf_loc)
+    for bm_part, nm, mat, ao in ((bm_kick, "EndDoorLeafSteel", mats["steel"], True), (bm_gask, "EndDoorLeafGasket", mats["rubber"], True), (bm_lglass, "EndDoorLeafGlass", mats["glass"], False)):
+        part = finalize_mesh(bm_part, nm, col, mat, smooth=(nm == "EndDoorLeafSteel"), bake_ao=ao, ao_min=0.7)
+        part.parent = leaf
+
+    # --- gangway: tread floor, rubber bellows ribs, roof, a caged bulb and the next coach's door
+    gw_len = 1.15
+    gw_w = END_DOOR_W + 0.30
+    bm_gw = bmesh.new()
+    bm_floor = bmesh.new()
+    bm_add_box(bm_floor, (gw_w, gw_len, 0.04), (0.0, face_y + gw_len * 0.5, -0.02))
+    for i in range(9):
+        y = face_y + 0.08 + i * (gw_len - 0.16) / 8.0
+        depth = 0.10 if i % 2 == 0 else 0.04
+        for sx in (-1.0, 1.0):
+            bm_add_box(bm_gw, (depth, 0.07, END_DOOR_H + 0.25), (sx * (gw_w * 0.5 + depth * 0.5), y, (END_DOOR_H + 0.25) * 0.5))
+        bm_add_box(bm_gw, (gw_w + 0.2, 0.07, depth), (0.0, y, END_DOOR_H + 0.25 + depth * 0.5))
+    finalize_mesh(bm_gw, "GangwayBellows", col, mats["rubber"], uv_scale=1.0, ao_min=0.3)
+    finalize_mesh(bm_floor, "GangwayFloor", col, mats["floor"], uv_scale=1.1, ao_min=0.35)
+    # The neighbouring coach's own (closed) door, lit warm from inside
+    bm_far = bmesh.new()
+    far_y = face_y + gw_len + 0.03
+    bm_add_box(bm_far, (gw_w + 0.4, 0.06, END_DOOR_H + 0.4), (0.0, far_y + 0.03, (END_DOOR_H + 0.4) * 0.5))
+    finalize_mesh(bm_far, "GangwayFarDoor", col, mats["door_paint"], uv_scale=0.9, ao_min=0.35)
+    bm_far_win = bmesh.new()
+    bm_add_box(bm_far_win, (win_w - 0.04, 0.012, win_z1 - win_z0 - 0.04), (0.0, far_y - 0.004, (win_z0 + win_z1) * 0.5))
+    finalize_mesh(bm_far_win, "GangwayFarWindow", col, mats["far_window_emi"], bake_ao=False)
+    bm_bulb = bmesh.new()
+    bm_add_sphere(bm_bulb, 0.05, (0.0, face_y + gw_len * 0.5, END_DOOR_H + 0.12), segs=8, rings=6)
+    finalize_mesh(bm_bulb, "GangwayBulb", col, mats["bulb_emi"], smooth=True, bake_ao=False)
+
+    # --- animation: unlatch nudge, then slide into the bulkhead pocket (24 fps, Godot plays it backwards to close)
+    scene = bpy.context.scene
+    scene.render.fps = 24
+    leaf.animation_data_create()
+    keys = ((1, 0.0), (4, 0.035), (7, 0.02), (END_DOOR_OPEN_FRAMES, END_DOOR_SLIDE))
+    for frame, x in keys:
+        leaf.location.x = x
+        leaf.keyframe_insert(data_path="location", index=0, frame=frame)
+    leaf.location.x = 0.0
+    act = leaf.animation_data.action
+    act.name = "open"
+    leaf.animation_data.action = None
+    track = leaf.animation_data.nla_tracks.new()
+    track.name = "open"
+    track.strips.new("open", 1, act)
+
+
 def build_coach13_overlay(col: bpy.types.Collection, mats: dict[str, bpy.types.Material]) -> None:
     """Horror overlay delta for Coach 13 (<= 3,000 tris): rusted chains, red strobes, Coach 13 glowing sign."""
     bm_chain = bmesh.new()
@@ -432,13 +523,17 @@ def build_coach_exterior(col: bpy.types.Collection, mats: dict[str, bpy.types.Ma
         prev_row = row
 
     # Front motorman cab nose (+Y) with flush roof cap, sloped mask, recessed windshield & wipers
-    # Cab front: lower nose block + raked upper face with two windscreen openings (glass added below)
-    bm_add_box(bm_body, (WIDTH + 0.04, 0.30, 1.22), (0.0, HALF_L + 0.14, 0.53), bevel=0.05, segments=2)
+    # Cab front: lower nose block + raked upper face with two windscreen openings (glass added below).
+    # The ends are their own object (CoachExteriorEnds): the game rides a middle coach and hides them
+    # so its connecting doors open into the gangway; the intro film's lead coach keeps its cab.
+    bm_ends = bmesh.new()
+    bm_add_box(bm_ends, (WIDTH + 0.04, 0.30, 1.22), (0.0, HALF_L + 0.14, 0.53), bevel=0.05, segments=2)
     rake = 0.12  # the windscreen band leans back ~7°
     for wx0, wx1 in ((-HALF_W - 0.02, -1.42), (-0.07, 0.07), (1.42, HALF_W + 0.02)):  # side posts + centre pillar
-        bm_add_box(bm_body, (wx1 - wx0, 0.22, 0.86), ((wx0 + wx1) * 0.5, HALF_L + 0.13, 1.57), (rake, 0.0, 0.0), bevel=0.02)
-    bm_add_box(bm_body, (WIDTH + 0.04, 0.24, 0.36), (0.0, HALF_L + 0.08, 2.17), (rake, 0.0, 0.0), bevel=0.04, segments=2)  # header
-    bm_add_box(bm_body, (WIDTH + 0.04, 0.16, 2.16), (0.0, -HALF_L - 0.08, 1.00), bevel=0.03)
+        bm_add_box(bm_ends, (wx1 - wx0, 0.22, 0.86), ((wx0 + wx1) * 0.5, HALF_L + 0.13, 1.57), (rake, 0.0, 0.0), bevel=0.02)
+    bm_add_box(bm_ends, (WIDTH + 0.04, 0.24, 0.36), (0.0, HALF_L + 0.08, 2.17), (rake, 0.0, 0.0), bevel=0.04, segments=2)  # header
+    bm_add_box(bm_ends, (WIDTH + 0.04, 0.16, 2.16), (0.0, -HALF_L - 0.08, 1.00), bevel=0.03)
+    finalize_mesh(bm_ends, "CoachExteriorEnds", col, mats["ext"], uv_scale=0.18, ao_min=0.45)
     obj_ext = finalize_mesh(bm_body, "CoachExteriorBody", col, mats["ext"], uv_scale=0.18, box_uv=False, ao_min=0.45)
     # Height-aligned UV projection so ochre livery stripe & corrugated lower skirt wrap cleanly!
     bm_uv = bmesh.new()
@@ -524,6 +619,7 @@ def main(render_dir: Path | None = None) -> dict:
     col_ext = get_or_create_collection("trn_coach_exterior")
     col_fan = get_or_create_collection("trn_ceiling_fan")
     col_str = get_or_create_collection("trn_grab_strap")
+    col_door = get_or_create_collection("trn_door_end")
     col_cam = get_or_create_collection("_preview_stage")
 
     build_coach_interior(col_int, mats)
@@ -537,6 +633,7 @@ def main(render_dir: Path | None = None) -> dict:
     build_coach_exterior(col_ext, mats)
     build_standalone_fan(col_fan, mats)
     build_standalone_strap(col_str, mats)
+    build_end_door(col_door, mats)
 
     # Position standalone exports off-origin only if previewing? Better: keep at origin and hide during preview!
     col_fan.hide_render = True
@@ -555,13 +652,14 @@ def main(render_dir: Path | None = None) -> dict:
     blend_path = BLEND_DIR / "coach_interior.blend"
     bpy.ops.wm.save_as_mainfile(filepath=str(blend_path))
 
-    # Export all 5 GLBs cleanly!
+    # Export all 6 GLBs
     exports = [
         export_collection_glb("trn_coach_interior", "train/trn_coach_interior.glb"),
         export_collection_glb("trn_coach_13_overlay", "train/trn_coach_13_overlay.glb"),
         export_collection_glb("trn_coach_exterior", "train/trn_coach_exterior.glb"),
         export_collection_glb("trn_ceiling_fan", "train/trn_ceiling_fan.glb"),
         export_collection_glb("trn_grab_strap", "train/trn_grab_strap.glb"),
+        export_collection_glb("trn_door_end", "train/trn_door_end.glb"),
     ]
 
     # Render stunning interior & exterior preview shots

@@ -75,6 +75,11 @@ func get_station(code: String) -> Dictionary:
 	return GameData.stations_by_code.get(code, {})
 
 
+## Returns the line dictionary (name, colour, branches…) by line id, e.g. "HB".
+func get_line(line_id: String) -> Dictionary:
+	return GameData.lines_by_id.get(line_id, {}) as Dictionary
+
+
 ## Computes the lowest-cost route between two stations using Dijkstra.
 func find_route(from_code: String, to_code: String, mode: StringName = &"slow", preferred_line: String = "") -> Route:
 	if not _built:

@@ -70,7 +70,7 @@ First-person psychological horror · rule-based anomaly horror · light stealth 
 
 ## 2. The Intro Story
 
-The intro is a **playable prologue (~8–10 minutes)**, not a cutscene. It teaches movement, the phone, the ticket, and the core idea: *stay awake.*
+The intro is a **rendered film (~1 minute, made in Blender from the game's own models)** that tells scenes 1–5 below — the office, the road, the dog, the ticket, the platform, the rain stopping and the train on platform zero — with Aai's messages, your ticket and the subtitles overlaid live by the game (so they show *your* stations and your language). It ends on the player's choice in scene 5. The run then teaches movement, the phone, the ticket, and the core idea: *stay awake.*
 
 ### Scene 0 — Title screen
 - A **station indicator board** (the orange/red LED kind) glows in the dark.
@@ -334,7 +334,8 @@ Examples (all built from cheap swaps of existing assets/materials — performanc
 
 ### 5.5 Station halts
 - Halts are ~20–30 seconds; the **indicator** on the platform and the **sound** of the brake release tell you when it's leaving.
-- Mumbai locals mostly don't close their doors → you can step off and on freely. **AC Local variants** (random, or chosen) have automatic doors: claustrophobic, and once closed, you're trapped with whatever is inside.
+- Mumbai locals mostly don't close their doors → you can step off and on freely. The platform glides in and stops right alongside your doorway; a banner names the station and the platform side, and a countdown shows when the train leaves (the guard's whistle is your last warning). Stay on the platform of a station that isn't yours and the train leaves without you.
+- **Connecting doors.** Real Mumbai locals have no doors between coaches. The Last Fast does — its first lie. Walk to either end of the coach and slide the door open to move up or down the 12-coach rake (the motorman's cab is always locked, and so is the door behind the last coach). **AC Local variants** (random, or chosen) have automatic doors: claustrophobic, and once closed, you're trapped with whatever is inside.
 - On the platform you can:
   - Move to a different coach (escaping an entity, following a rule).
   - Buy from vendors (chai, vada pav, water, power bank, ticket at ATVM).
@@ -366,7 +367,7 @@ At an interchange you must **physically change trains**: walk off, climb the **f
 ### 5.8 Coach 13 — the fail state that isn't Game Over
 When Neend hits 100% or you're "taken" by an entity:
 - You wake up in **Coach 13**: same coach geometry, but deep-red light, everyone asleep, windows showing only darkness, the fan stopped, perfect silence except for breathing.
-- You must **find the way out** — the connecting door to the next coach (Mumbai locals don't have connecting doors — that's the point), a seat with your own sleeping body on it, or a ticket with your name.
+- You must **find the way out** — the connecting door to the next coach, a seat with your own sleeping body on it, or a ticket with your name.
 - Escaping returns you to the ride with penalties (lost items, lower battery, harder night).
 - Failing in Coach 13 → **ending** "Pass Holder" (see [§8](#ending-3--pass-holder-regular)).
 - Visiting Coach 13 a few times across runs is **required** for the True Ending. Failure is content.

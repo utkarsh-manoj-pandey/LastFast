@@ -21,6 +21,7 @@ var coach_number: int = 7
 var _last_clock_int: int = -1
 var _dawn_min: float = 240.0
 var _approach_lead_s: float = 15.0
+var _arrival_grace_s: float = 60.0
 var _train: TrainController = null
 var _player_state: PlayerState = null
 var _anomaly_dir: AnomalyDirector = null
@@ -52,6 +53,7 @@ func start(
 	clock_minutes = GameData.get_balance("clock", "start_min", 34.0)
 	_dawn_min = GameData.get_balance("clock", "dawn_min", 240.0)
 	_approach_lead_s = GameData.get_balance("train", "approach_lead_s", 15.0)
+	_arrival_grace_s = GameData.get_balance("train", "arrival_grace_s", 60.0)
 	current_stop_index = 0
 	run_elapsed_s = 0.0
 	coach13_escapes = 0
@@ -100,7 +102,7 @@ func tick(delta: float) -> void:
 		if not approach_announced and remaining <= _approach_lead_s:
 			approach_announced = true
 			state = State.APPROACHING
-			_train.begin_braking()
+			_train.begin_braking(maxf(_train.stopping_distance(), GameData.get_balance("train", "min_approach_m", 70.0)))
 			var next_code: String = get_next_stop_code()
 			var corr: String = _get_pending_announcement_corruption()
 			var door_side: StringName = get_door_side_for_stop(next_code)
@@ -108,7 +110,8 @@ func tick(delta: float) -> void:
 			_announce_sys.announce_next(next_code, door_side, corr)
 			Events.station_approaching.emit(next_code, door_side)
 
-		if segment_elapsed_s >= segment_duration_s or _train.current_speed_mps <= 0.05 and approach_announced:
+		# Arrive when the train rests on the platform's stopping mark (the timer is only a safety net).
+		if approach_announced and (_train.is_stopped_at_mark() or segment_elapsed_s >= segment_duration_s + _arrival_grace_s):
 			_arrive_at_next_stop()
 
 	_anomaly_dir.tick(delta, false)
@@ -137,13 +140,43 @@ func get_current_biome() -> String:
 	return str(st.get("biome", "harbour_docks"))
 
 
-## Returns the configured door opening side for a station.
+## Returns the platform side (&"left" / &"right" / &"both" / &"none") at a station for the
+## route leg the train is on there: stations.json keys are "<LINE>_<BRANCH>:<up|down>".
 func get_door_side_for_stop(station_code: String) -> StringName:
 	var st: Dictionary = Network.get_station(station_code)
-	var ds: Dictionary = st.get("door_side", {})
-	if ds.has("HB_MAIN:down"):
-		return StringName(str(ds["HB_MAIN:down"]))
+	var ds: Dictionary = st.get("door_side", {}) as Dictionary
+	var leg: RouteLeg = _leg_arriving_at(station_code)
+	if leg != null:
+		var suffix: String = ":" + leg.direction
+		for k: Variant in ds.keys():
+			var key: String = str(k)
+			if key.begins_with(leg.line_id + "_") and key.ends_with(suffix):
+				return StringName(str(ds[k]))
 	return &"left"
+
+
+## The route leg on which the train pulls into `station_code` (the boarding leg at the origin).
+func _leg_arriving_at(station_code: String) -> RouteLeg:
+	if route == null:
+		return null
+	for leg: RouteLeg in route.legs:
+		var idx: int = leg.stops.find(station_code)
+		if idx > 0:
+			return leg
+	for leg: RouteLeg in route.legs:
+		if leg.stops.has(station_code):
+			return leg
+	return null
+
+
+## Seconds before the train leaves the current halt (0 when not halted).
+func get_halt_remaining() -> float:
+	return _train.get_halt_remaining() if state == State.HALTED and _train != null else 0.0
+
+
+## True while halted at the run's destination station.
+func is_at_destination() -> bool:
+	return state == State.HALTED and route != null and get_current_stop_code() == route.destination
 
 
 ## Escapes Coach 13 back into the ride with a night-clock penalty.
@@ -222,6 +255,11 @@ func _on_halt_completed() -> void:
 		else:
 			_audio_dir.play_horn(1)
 			trigger_ending("ending_carshed")
+		return
+	if player_on_platform:
+		# Off the train at an intermediate station when it pulls out: left behind on a
+		# platform the Last Fast never comes back to (README §8, Ending 5).
+		trigger_ending("ending_ghost_platform")
 		return
 	Events.station_departed.emit(code)
 	_begin_next_segment()

@@ -27,6 +27,10 @@ var _current_biome: String = "harbour_docks"
 var _beacon_mats: Array[StandardMaterial3D] = []
 var _station_slot: Node3D = null
 var _station_active: bool = false
+## True from spawn until departure: the platform glides in and rests exactly at z = 0.
+var _station_docking: bool = false
+## −1 platform on the left (−X), +1 on the right, 0 when no station is alongside.
+var platform_side: float = 0.0
 var _station_name_label: Label3D = null
 var _station_indicator_label: Label3D = null
 var _water_plane: MeshInstance3D = null
@@ -73,13 +77,16 @@ func tick(delta: float, speed_mps: float) -> void:
 		bm.emission_energy_multiplier = 3.2 * blink
 
 	if _station_active and _station_slot != null:
-		if _station_slot.position.z < 0.0:
+		# The train brakes onto the mark (TrainController.begin_braking), so the platform
+		# reaches z = 0 just as the coach stops; after departure it scrolls away behind.
+		if _station_docking:
 			_station_slot.position.z = minf(0.0, _station_slot.position.z + move_z)
-		elif speed_mps > 0.2:
+		else:
 			_station_slot.position.z += move_z
 			if _station_slot.position.z > 75.0:
 				_station_slot.visible = false
 				_station_active = false
+				platform_side = 0.0
 
 	if _water_plane != null:
 		_water_plane.position.y = lerpf(_water_plane.position.y, _water_target_y, delta * 1.4)
@@ -89,8 +96,9 @@ func tick(delta: float, speed_mps: float) -> void:
 		_tick_station_npcs(delta)
 
 
-## Spawns the approaching modular Blender station aligned cleanly beside open coach doors.
-func spawn_station(station_code: String, door_side: StringName, clock_min: int) -> void:
+## Spawns the approaching modular Blender station `distance_m` ahead (the train's stopping mark),
+## on the platform side. 0 m docks it alongside at once (the origin station at run start).
+func spawn_station(station_code: String, door_side: StringName, clock_min: int, distance_m: float = 56.0) -> void:
 	if _station_slot == null:
 		return
 	var st: Dictionary = Network.get_station(station_code)
@@ -105,11 +113,15 @@ func spawn_station(station_code: String, door_side: StringName, clock_min: int) 
 		var mm: int = clock_min % 60
 		_station_indicator_label.text = "%02d:%02d  S  %s  13" % [hh, mm, station_code]
 
-	_station_slot.position.x = -4.25 if door_side != &"right" else 4.25
-	_station_slot.scale.x = 1.0 if door_side != &"right" else -1.0
-	_station_slot.position.z = -56.0
+	# Right-hand platforms are the same kit turned 180° (never mirrored: a negative scale flips the
+	# deck's trimesh collider inside out, so the player fell through it, and mirrors the board text).
+	platform_side = 1.0 if door_side == &"right" else -1.0
+	_station_slot.position.x = platform_side * 4.25
+	_station_slot.rotation.y = PI if platform_side > 0.0 else 0.0
+	_station_slot.position.z = -maxf(distance_m, 0.0)
 	_station_slot.visible = true
 	_station_active = true
+	_station_docking = true
 	# The dog greets the train; the chaiwala is mid-pour as the doors line up.
 	if _dog_ca != null:
 		_dog_ca.play(&"act")
@@ -117,6 +129,11 @@ func spawn_station(station_code: String, door_side: StringName, clock_min: int) 
 	if _chaiwala_ca != null:
 		_chaiwala_ca.play(&"act")
 		_chai_timer = _chaiwala_ca.clip_seconds(&"act")
+
+
+## The train has left: the platform stops holding at z = 0 and scrolls away behind the coach.
+func release_station() -> void:
+	_station_docking = false
 
 
 ## Returns −1 (left) or +1 (right) when a roofed station platform is near enough

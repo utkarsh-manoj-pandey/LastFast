@@ -9,7 +9,15 @@
       30.0
     ],
     "interchange_extra_halt_s": 10.0,
-    "approach_lead_s": 15.0
+    "approach_lead_s": 15.0,
+    "stop_tolerance_m": 0.05,
+    "min_approach_m": 70.0,
+    "arrival_grace_s": 60.0,
+    "departure_warning_s": 7.0,
+    "step_off_s": 0.55,
+    "rake_coaches": 12,
+    "start_coach": 7,
+    "coach_change_fade_s": 0.35
   },
   "segment": {
     "base_s": 28.0,
@@ -200,14 +208,17 @@
     "door_sway_mult": 1.8,
     "jolt_max_m": 0.032,
     "jolt_per_hit_m": 0.014,
-    "jolt_roll_rad": 0.006
+    "jolt_roll_rad": 0.006,
+    "step_dip_m": 0.07,
+    "platform_reach_x": 6.0,
+    "board_reach_x": 3.4
   },
   "render": {
     "_doc": "Night look (specs §9.3). Colours are linear RGB arrays. Coach light count = preset max_lights + coach_extra_lights (≤ 5 bays).",
     "background_color": [
-      0.035,
-      0.03,
-      0.028
+      0.15,
+      0.1,
+      0.07
     ],
     "ambient_color": [
       0.19,
@@ -216,9 +227,9 @@
     ],
     "ambient_energy": 0.42,
     "fog_color": [
-      0.1,
-      0.075,
-      0.055
+      0.19,
+      0.125,
+      0.08
     ],
     "fog_energy": 1.0,
     "fog_density_scale": 0.7,
