@@ -1,0 +1,23 @@
+{"schema_version": 1, "commuters": [
+ {"id": "clerk", "glb": "chr_pax_clerk", "pose": "sit", "rest": ["sit_read"], "extras": ["sit_yawn", "sit_watch", "sit"]},
+ {"id": "coder", "glb": "chr_pax_coder", "pose": "sit", "rest": ["sit_phone"], "extras": ["sit_yawn", "sit_look_window"]},
+ {"id": "manager", "glb": "chr_pax_manager", "pose": "sit", "rest": ["doze"], "extras": []},
+ {"id": "grandfather", "glb": "chr_pax_grandfather", "pose": "sit", "rest": ["sit", "sit_look_window"], "extras": ["sit_talk", "sit_yawn"]},
+ {"id": "courier", "glb": "chr_pax_courier", "pose": "sit", "rest": ["sit_call", "sit_phone"], "extras": ["sit_phone", "sit"]},
+ {"id": "fitter", "glb": "chr_pax_fitter", "pose": "sit", "rest": ["doze"], "extras": []},
+ {"id": "uncle", "glb": "chr_pax_uncle", "pose": "sit", "rest": ["sit", "sit_talk"], "extras": ["sit_watch", "sit_yawn"]},
+ {"id": "student", "glb": "chr_pax_student", "pose": "sit", "rest": ["sit", "sit_look_window"], "extras": ["sit_yawn"]},
+ {"id": "nurse", "glb": "chr_pax_nurse", "pose": "sit", "rest": ["sit", "sit_look_window"], "extras": ["sit_watch", "sit_yawn", "sit_talk"]},
+ {"id": "grandmother", "glb": "chr_pax_grandmother", "pose": "sit", "rest": ["sit", "sit_talk"], "extras": ["sit_yawn"]},
+ {"id": "designer", "glb": "chr_pax_designer", "pose": "sit", "rest": ["sit_phone"], "extras": ["sit_call", "sit_look_window"]},
+ {"id": "banker", "glb": "chr_pax_banker", "pose": "sit", "rest": ["doze"], "extras": []},
+ {"id": "cook", "glb": "chr_pax_cook", "pose": "sit", "rest": ["doze"], "extras": []},
+ {"id": "graduate", "glb": "chr_pax_graduate", "pose": "sit", "rest": ["sit_phone"], "extras": ["sit_yawn", "sit"]},
+ {"id": "watchman", "glb": "chr_pax_watchman", "pose": "sit", "rest": ["sit", "sit_talk"], "extras": ["sit_watch", "sit_yawn", "sit_look_window"]},
+ {"id": "drifter", "glb": "chr_pax_drifter", "pose": "sit", "rest": ["doze"], "extras": []},
+ {"id": "stand_clerk", "glb": "chr_pax_stand_clerk", "pose": "stand", "rest": ["stand_strap", "stand_strap_look"], "extras": [], "hand": [0.17, 1.695, -0.27]},
+ {"id": "stand_driver", "glb": "chr_pax_stand_driver", "pose": "stand", "rest": ["stand_strap_phone"], "extras": ["stand_strap_look"], "hand": [0.17, 1.695, -0.27]},
+ {"id": "stand_teacher", "glb": "chr_pax_stand_teacher", "pose": "stand", "rest": ["stand_strap"], "extras": ["stand_strap_look"], "hand": [0.17, 1.695, -0.27]},
+ {"id": "stand_student", "glb": "chr_pax_stand_student", "pose": "stand", "rest": ["stand_strap_phone", "stand_strap"], "extras": ["stand_strap_look"], "hand": [0.17, 1.695, -0.27]},
+ {"id": "stand_elder", "glb": "chr_pax_stand_elder", "pose": "stand", "rest": ["stand_strap"], "extras": ["stand_strap_look"], "hand": [0.17, 1.695, -0.27]}
+]}

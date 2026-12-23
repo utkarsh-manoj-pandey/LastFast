@@ -229,7 +229,7 @@
       "min_rating": 0,
       "cost": 1,
       "requires_out_of_view": true,
-      "apply": { "type": "swap_texture_text", "target_group": "ticket", "param": "date", "value": "19-12-2016" },
+      "apply": { "type": "swap_texture_text", "target_group": "ticket", "param": "date", "value": "15-07-2016" },
       "correct_response": "check_ticket",
       "escalation": "",
       "timeout_s": 100,

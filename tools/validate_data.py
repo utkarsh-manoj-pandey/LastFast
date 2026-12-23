@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Validates all LAST FAST JSON data files and runs Dijkstra route-finding smoke tests."""
+import csv
 import heapq
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -105,12 +107,60 @@ def find_route(stations_by_code, lines_by_id, services_data, origin, dest, mode=
     return path, dist[best_goal]
 
 
+def check_references(loaded, errors):
+    """Every text key has its three languages, every sound, model and picture named in data/ is there."""
+    with open(ROOT / "localization/strings.csv", encoding="utf-8", newline="") as f:
+        rows = list(csv.reader(f))
+    for r in rows:
+        if len(r) != 4 or not all(c.strip() for c in r):
+            errors.append(f"strings.csv: {r[:1]} needs a key and three languages")
+    keys = {r[0]: r[1:] for r in rows if len(r) == 4}
+    for k, texts in keys.items():
+        marks = [sorted(re.findall(r"%[ds]", t)) for t in texts]
+        if marks[0] != marks[1] or marks[0] != marks[2]:
+            errors.append(f"strings.csv: {k} has different placeholders per language")
+
+    def walk(node, where):
+        if isinstance(node, dict):
+            for k, v in node.items():
+                if k.endswith("_key") and isinstance(v, str) and v and v not in keys:
+                    errors.append(f"{where}: no text for {k} {v}")
+                walk(v, where)
+        elif isinstance(node, list):
+            for v in node:
+                walk(v, where)
+
+    for name, doc in loaded.items():
+        walk(doc, name)
+    guide = loaded["guide.json"]
+    said = [*guide["clues"].values(), *guide["actions"].values(), *guide["constable_lines"], *guide["chaiwala_lines"]]
+    errors += [f"guide.json: no text for {k}" for k in said if k not in keys]
+    wanted = {a["correct_response"] for a in loaded["anomalies.json"]["anomalies"] if a.get("correct_response")}
+    errors += [f"guide.json: nothing tells the player how to '{a}'" for a in sorted(wanted - set(guide["actions"]))]
+
+    levels = loaded["balance.json"]["audio"]
+    for sid, d in {**loaded["sounds.json"]["sfx"], **loaded["sounds.json"]["beds"]}.items():
+        files = [d["file"] % (i + 1) for i in range(d["count"])] if "%" in d["file"] else [d["file"]]
+        errors += [f"sounds.json: {sid}: missing {f}" for f in files if not (ROOT / "assets/audio" / f).exists()]
+        if "db" in d and d["db"] not in levels:
+            errors.append(f"sounds.json: {sid}: no level {d['db']} in balance.json")
+    scenery = loaded["scenery.json"]
+    for biome in sorted({st["biome"] for st in loaded["stations.json"]["stations"]}):
+        if scenery["biomes"].get(biome, scenery["default"]) not in scenery["kits"]:
+            errors.append(f"scenery.json: biome {biome} has no land")
+    for kit, d in scenery["kits"].items():
+        errors += [f"scenery.json: missing scn_{kit}_{v}.glb" for v in d["variants"] if not (ROOT / f"assets/models/scn/scn_{kit}_{v}.glb").exists()]
+    errors += [f"commuters.json: missing {c['glb']}.glb" for c in loaded["commuters.json"]["commuters"] if not (ROOT / f"assets/models/chr/{c['glb']}.glb").exists()]
+    errors += [f"endings.json: {e['id']}: missing {e['art']}" for e in loaded["endings.json"]["endings"] if not (ROOT / e["art"].removeprefix("res://")).exists()]
+
+
 def main():
     errors = []
     files = [
         "lines.json", "stations.json", "services.json", "balance.json",
         "rules.json", "anomalies.json", "entities.json", "items.json",
-        "endings.json", "lore/messages.json", "lore/lost_items.json",
+        "endings.json", "lore/messages.json", "lore/lost_items.json", "lore/prologue.json",
+        "guide.json", "sounds.json", "scenery.json", "commuters.json",
     ]
     loaded = {}
     for f in files:
@@ -177,6 +227,8 @@ def main():
                 errors.append(f"Route {a} -> {b} ({mode}) failed predicate: {path}")
             else:
                 print(f"OK {a} -> {b} ({mode}): {len(path)} steps, {tr} transfers, {km:.1f} km, ~{cost:.0f} min")
+
+    check_references(loaded, errors)
 
     if errors:
         print("VALIDATION FAILED:")

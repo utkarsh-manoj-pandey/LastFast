@@ -1062,4 +1062,8 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    # Kept for reference: it would write over the assets that tools/blender/build_film.py make now.
+    if "--force" not in sys.argv:
+        raise SystemExit("Superseded by tools/blender/build_film.py. Add --force to run it anyway.")
+    sys.argv.remove("--force")
     main()

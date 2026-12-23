@@ -1,16 +1,14 @@
 shader_type canvas_item;
 
-// Single-pass Monsoon PSX+ post-process shader (specs §9.5) + cheap halation glow.
-// Runs over the low-res SubViewportContainer with zero extra render targets / VRAM.
+// Single-pass lens and film finish over the already tone-mapped 3D view (specs §9.5): light grade,
+// halation, vignette, eyelids, rain on the lens. No tone curve here: the Environment does that once.
 
 uniform sampler2D lut_tex : filter_linear, repeat_disable;
-uniform float lut_strength : hint_range(0.0, 1.0) = 0.85;
-uniform float grain_strength : hint_range(0.0, 0.2) = 0.04;
-uniform float dither_strength : hint_range(0.0, 1.0) = 0.35;
-uniform float dither_levels : hint_range(8.0, 64.0) = 40.0;
+uniform float lut_strength : hint_range(0.0, 1.0) = 0.12;
+uniform float grain_strength : hint_range(0.0, 0.2) = 0.018;
 uniform float vignette_strength : hint_range(0.0, 1.0) = 0.42;
 uniform float chromatic_aberration : hint_range(0.0, 0.01) = 0.0012;
-uniform float bloom_strength : hint_range(0.0, 1.5) = 0.55;
+uniform float bloom_strength : hint_range(0.0, 1.5) = 0.16;
 uniform float blink_amount : hint_range(0.0, 1.0) = 0.0;
 uniform float lens_rain : hint_range(0.0, 1.0) = 0.0;
 uniform float neend_blur : hint_range(0.0, 1.0) = 0.0;
@@ -22,19 +20,6 @@ float hash12(vec2 p) {
 	vec3 p3 = fract(vec3(p.xyx) * 0.1031);
 	p3 += dot(p3, p3.yzx + 33.33);
 	return fract((p3.x + p3.y) * p3.z);
-}
-
-float bayer4x4(vec2 pos) {
-	int x = int(mod(pos.x, 4.0));
-	int y = int(mod(pos.y, 4.0));
-	int index = x + y * 4;
-	float m[16] = float[16](
-		 0.0,  8.0,  2.0, 10.0,
-		12.0,  4.0, 14.0,  6.0,
-		 3.0, 11.0,  1.0,  9.0,
-		15.0,  7.0, 13.0,  5.0
-	);
-	return (m[index] / 16.0) - 0.5;
 }
 
 vec3 sample_lut(vec3 col) {
@@ -108,11 +93,6 @@ void fragment() {
 		}
 	}
 
-	// Filmic ACES-like tone curve for deep moody nights & bright glowing tubes
-	col = col * 1.18;
-	col = (col * (2.51 * col + 0.03)) / (col * (2.43 * col + 0.59) + 0.14);
-	col = pow(max(col, vec3(0.0)), vec3(0.95));
-
 	if (lut_strength > 0.01) {
 		vec3 graded = sample_lut(col);
 		col = mix(col, graded, lut_strength);
@@ -120,17 +100,14 @@ void fragment() {
 
 	if (coach13_tint > 0.01) {
 		float luma = dot(col, vec3(0.299, 0.587, 0.114));
-		vec3 red_col = vec3(luma * 1.42 + 0.04, luma * 0.14, luma * 0.12);
-		col = mix(col, red_col, coach13_tint * 0.84);
-	}
-
-	if (enable_full_fx && dither_strength > 0.01) {
-		float d = bayer4x4(FRAGCOORD.xy) / dither_levels;
-		col += vec3(d * dither_strength);
+		vec3 red_col = vec3(luma * 1.25 + 0.02, luma * 0.30, luma * 0.26);
+		col = mix(col, red_col, coach13_tint * 0.45);
 	}
 
 	if (enable_full_fx && grain_strength > 0.001) {
-		float g = (hash12(FRAGCOORD.xy + vec2(fract(time_sec * 17.3) * 191.0, fract(time_sec * 9.7) * 113.0)) - 0.5) * grain_strength;
+		// Triangular film grain, stronger in the shadows; it also hides 8-bit banding in the dark.
+		float g = (hash12(FRAGCOORD.xy + vec2(fract(time_sec * 17.3) * 191.0, fract(time_sec * 9.7) * 113.0)) - 0.5) * grain_strength
+			* (1.0 - 0.6 * dot(col, vec3(0.299, 0.587, 0.114)));
 		col += vec3(g);
 	}
 

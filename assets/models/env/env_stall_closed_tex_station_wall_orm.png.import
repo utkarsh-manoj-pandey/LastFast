@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dmky2tn6vh4xm"
-path="res://.godot/imported/env_stall_closed_tex_station_wall_orm.png-63749db154ef1abe96548df02d8e230e.ctex"
+path.s3tc="res://.godot/imported/env_stall_closed_tex_station_wall_orm.png-63749db154ef1abe96548df02d8e230e.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "aa57333c0759404ebe8979a464817d66"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/env/env_stall_closed_tex_station_wall_orm.png"
-dest_files=["res://.godot/imported/env_stall_closed_tex_station_wall_orm.png-63749db154ef1abe96548df02d8e230e.ctex"]
+dest_files=["res://.godot/imported/env_stall_closed_tex_station_wall_orm.png-63749db154ef1abe96548df02d8e230e.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -43,4 +44,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

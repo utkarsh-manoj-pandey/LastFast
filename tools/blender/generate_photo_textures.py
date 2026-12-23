@@ -46,7 +46,7 @@ SOURCES: tuple[str, ...] = (
     "rough_linen", "denim_fabric_04",
 )
 MAPS: tuple[tuple[str, str], ...] = (("Diffuse", "diff"), ("nor_gl", "nor"), ("arm", "arm"), ("Displacement", "disp"))
-USER_AGENT = {"User-Agent": "lastfast-asset-fetch/1.0"}
+USER_AGENT = {"User-Agent": "asset-fetch/1.0"}
 RES = "1k"
 
 

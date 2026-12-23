@@ -21,5 +21,7 @@ source_assets/textures_src/
 # CC0 MakeHuman source cache (re-downloaded by tools/blender/fetch_makehuman.py)
 source_assets/makehuman_src/
 
-# Intro cinematic render frames (rebuilt by tools/blender/build_intro_cinematic.py)
+# Intro film render frames (rebuilt by tools/blender/build_film.py)
 source_assets/video/
+# CC0 / licensed sound sources and voices (re-downloaded by tools/build_audio.py, build_score.py, build_announcements.py)
+source_assets/audio_src/

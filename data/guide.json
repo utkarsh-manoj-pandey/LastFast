@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "primer": [
+    { "id": "look", "keys": ["Mouse"], "title_key": "GUIDE_LOOK_T", "body_key": "GUIDE_LOOK_B" },
+    { "id": "walk", "keys": ["W A S D", "↑ ↓ ← →"], "title_key": "GUIDE_WALK_T", "body_key": "GUIDE_WALK_B" },
+    { "id": "rules", "keys": ["E"], "title_key": "GUIDE_RULES_T", "body_key": "GUIDE_RULES_B" },
+    { "id": "phone", "keys": ["Tab"], "title_key": "GUIDE_PHONE_T", "body_key": "GUIDE_PHONE_B" },
+    { "id": "ticket", "keys": ["T"], "title_key": "GUIDE_TICKET_T", "body_key": "GUIDE_TICKET_B" },
+    { "id": "sleep", "keys": ["E"], "title_key": "GUIDE_SLEEP_T", "body_key": "GUIDE_SLEEP_B" },
+    { "id": "gate", "keys": ["W"], "title_key": "GUIDE_GATE_T", "body_key": "GUIDE_GATE_B" },
+    { "id": "done", "keys": [], "title_key": "GUIDE_DONE_T", "body_key": "GUIDE_DONE_B" }
+  ],
+  "clues": {
+    "anom_fan_reverse": "CLUE_FAN_REVERSE",
+    "anom_fan_stop_all": "CLUE_FAN_STOP",
+    "anom_coach_number_13": "CLUE_NUMBER_13",
+    "anom_lights_flicker_heavy": "CLUE_FLICKER",
+    "anom_lights_blackout": "CLUE_BLACKOUT",
+    "anom_lights_red": "CLUE_RED",
+    "anom_passenger_extra": "CLUE_EXTRA",
+    "anom_passenger_missing": "CLUE_MISSING",
+    "anom_passenger_stare": "CLUE_STARE",
+    "anom_poster_name": "CLUE_POSTER",
+    "anom_route_sticker_wrong": "CLUE_ROUTE",
+    "anom_rhythm_skip": "CLUE_SKIP",
+    "anom_rhythm_double": "CLUE_DOUBLE",
+    "anom_announce_wrong_station": "CLUE_WRONG_STATION",
+    "anom_announce_both_doors": "CLUE_BOTH_DOORS",
+    "anom_announce_no_doors": "CLUE_NO_DOORS",
+    "anom_announce_pitch_drop": "CLUE_PITCH",
+    "anom_ticket_corrupt_date": "CLUE_TICKET",
+    "anom_horn_double": "CLUE_HORN",
+    "anom_water_rising": "CLUE_WATER"
+  },
+  "actions": {
+    "move_coach_forward_at_halt": "DO_FORWARD",
+    "stand_at_door": "DO_DOOR",
+    "turn_off_torch": "DO_TORCH",
+    "hold_breathe": "DO_BREATHE",
+    "look_away": "DO_LOOK_AWAY",
+    "check_phone": "DO_PHONE",
+    "hold_strap": "DO_STRAP",
+    "check_ticket": "DO_TICKET",
+    "stand_up": "DO_STAND",
+    "stay_away_door": "DO_AWAY_DOOR",
+    "stay_on_train": "DO_STAY_ON",
+    "look_down": "DO_LOOK_DOWN"
+  },
+  "action_hold_s": {
+    "turn_off_torch": 12.0,
+    "hold_breathe": 4.0,
+    "look_away": 6.0,
+    "look_down": 3.0,
+    "stay_away_door": 20.0,
+    "stand_up": 12.0,
+    "hold_strap": 1.5,
+    "stand_at_door": 2.5
+  },
+  "chaiwala_lines": ["SAY_CHAI_1", "SAY_CHAI_2", "SAY_CHAI_3", "SAY_CHAI_4"],
+ "constable_lines": ["SAY_COP_1", "SAY_COP_2", "SAY_COP_3", "SAY_COP_4", "SAY_COP_5"]
+}

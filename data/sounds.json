@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "_doc": "specs §11. Every sound the run plays: files (%02d = variant), bus, and the balance.json → audio key that sets its level. Beds loop.",
+  "sfx": {
+    "rail_joint": { "file": "sfx/sfx_rail_joint_%02d.wav", "count": 6, "bus": "Rail", "voices": 6 },
+    "footstep": { "file": "sfx/sfx_footstep_metal_%02d.wav", "count": 8, "bus": "Coach", "voices": 3, "pitch_jitter": 0.05 },
+    "brake_squeal": { "file": "sfx/sfx_brake_squeal.wav", "bus": "Rail", "db": "brake_squeal_db", "pitch_jitter": 0.06 },
+    "brake_air": { "file": "sfx/sfx_brake_air_release.wav", "bus": "Rail", "db": "air_release_db", "pitch_jitter": 0.04 },
+    "horn": { "file": "sfx/sfx_horn_long.wav", "bus": "Exterior", "db": "horn_db", "voices": 2, "pitch_jitter": 0.02 },
+    "door_open": { "file": "sfx/sfx_door_slide_open.wav", "bus": "Coach", "db": "door_db", "pitch_jitter": 0.04 },
+    "door_close": { "file": "sfx/sfx_door_slide_close.wav", "bus": "Coach", "db": "door_db", "pitch_jitter": 0.04 },
+    "door_locked": { "file": "sfx/sfx_door_locked.wav", "bus": "Coach", "db": "door_db" },
+    "alarm_chain": { "file": "sfx/sfx_alarm_chain.wav", "bus": "Coach", "db": "alarm_chain_db" },
+    "power_cut": { "file": "sfx/sfx_power_cut.wav", "bus": "Coach", "db": "power_db" },
+    "power_on": { "file": "sfx/sfx_power_on.wav", "bus": "Coach", "db": "power_db" },
+    "light_flicker": { "file": "sfx/sfx_light_flicker_%02d.wav", "count": 3, "bus": "Coach", "voices": 2, "db": "flicker_db", "pitch_jitter": 0.08 },
+    "whistle": { "file": "sfx/sfx_guard_whistle.wav", "bus": "Platform", "db": "whistle_db" },
+    "chime": { "file": "sfx/sfx_announce_chime.wav", "bus": "Announce", "db": "chime_db" },
+    "heartbeat": { "file": "sfx/sfx_heartbeat.wav", "bus": "Body" },
+    "breath_in": { "file": "sfx/sfx_breath_in.wav", "bus": "Body", "db": "breath_db", "pitch_jitter": 0.03 },
+    "breath_out": { "file": "sfx/sfx_breath_out.wav", "bus": "Body", "db": "breath_db", "pitch_jitter": 0.03 },
+    "cough": { "file": "sfx/sfx_cough_%02d.wav", "count": 3, "bus": "Coach", "db": "cough_db", "pitch_jitter": 0.10 },
+    "chai": { "file": "sfx/sfx_chai_glass.wav", "bus": "Body", "db": "chai_db" },
+    "paper": { "file": "sfx/sfx_paper_%02d.wav", "count": 2, "bus": "Body", "db": "paper_db", "pitch_jitter": 0.06 },
+    "ticket_punch": { "file": "sfx/sfx_ticket_punch_%02d.wav", "count": 3, "bus": "Coach", "db": "punch_db", "pitch_jitter": 0.04 },
+    "phone_buzz": { "file": "sfx/sfx_phone_buzz.wav", "bus": "Body", "db": "phone_db" },
+    "thunder": { "file": "sfx/sfx_thunder_%02d.wav", "count": 4, "bus": "Exterior", "voices": 2, "db": "thunder_db", "pitch_jitter": 0.12 },
+    "whisper": { "file": "sfx/sfx_whisper_%02d.wav", "count": 3, "bus": "Entities", "db": "whisper_db", "pitch_jitter": 0.06 },
+    "stinger_reveal": { "file": "sfx/sfx_stinger_screech.wav", "bus": "Music", "db": "stinger_db" },
+    "stinger_drop": { "file": "sfx/sfx_stinger_drop.wav", "bus": "Music", "db": "stinger_db" }
+  },
+  "beds": {
+    "motor": { "file": "amb/amb_coach_motor_loop.ogg", "bus": "Coach" },
+    "roar": { "file": "amb/amb_rail_roar_loop.ogg", "bus": "Rail" },
+    "rain": { "file": "amb/amb_monsoon_rain_loop.ogg", "bus": "Exterior" },
+    "roof": { "file": "amb/amb_rain_roof_loop.ogg", "bus": "Coach" },
+    "fan": { "file": "amb/amb_coach_fan_loop.ogg", "bus": "Coach" },
+    "wind": { "file": "amb/amb_door_wind_loop.ogg", "bus": "Exterior" },
+    "platform": { "file": "amb/amb_platform_night_loop.ogg", "bus": "Platform" },
+    "buzz": { "file": "amb/amb_tube_buzz_loop.ogg", "bus": "Coach" },
+    "drone": { "file": "mus/mus_drone_coach13_loop.ogg", "bus": "Music" }
+  }
+}

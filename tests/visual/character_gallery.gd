@@ -3,18 +3,13 @@
 ## Optional user arg --gallery=close frames the faces instead of the whole line-up.
 extends Node3D
 
-const CAST: Array = [
-	["res://assets/models/chr/chr_tc.glb", &"idle"],
-	["res://assets/models/chr/chr_passenger_a.glb", &"sit_phone"],
-	["res://assets/models/chr/chr_darwaza_wala.glb", &"idle"],
-	["res://assets/models/chr/chr_passenger_b.glb", &"sit"],
-	["res://assets/models/chr/chr_hawker.glb", &"act"],
-	["res://assets/models/chr/chr_passenger_sleeper.glb", &"doze"],
-	["res://assets/models/chr/chr_trackwalker.glb", &"idle"],
-	["res://assets/models/chr/chr_sleeper.glb", &"sit"],
-	["res://assets/models/chr/chr_chaiwala.glb", &"act"],
-	["res://assets/models/chr/chr_dog.glb", &"idle"],
+## Staff and the dog with the clip they show; the commuters come from data/commuters.json.
+const STAFF: Array = [
+	["chr_constable", &"idle"], ["chr_tc", &"idle"], ["chr_darwaza_wala", &"idle"], ["chr_trackwalker", &"walk"],
+	["chr_sleeper", &"doze"], ["chr_chaiwala", &"act"], ["chr_dog", &"sit"],
 ]
+const PER_ROW: int = 14
+const ROW_M: float = 1.6
 const SPACING: float = 0.95
 
 
@@ -38,18 +33,22 @@ func _ready() -> void:
 	fm.roughness = 0.6
 	floor_mesh.material_override = fm
 	add_child(floor_mesh)
-	var x0: float = -SPACING * float(CAST.size() - 1) * 0.5
-	for i: int in range(CAST.size()):
-		var path: String = str(CAST[i][0])
+	var cast: Array = STAFF.duplicate()
+	for c_var: Variant in CoachCrowd.cast_list():
+		var c: Dictionary = c_var as Dictionary
+		cast.append([str(c["glb"]), StringName(str((c["rest"] as Array)[0]))])
+	var x0: float = -SPACING * float(PER_ROW - 1) * 0.5
+	for i: int in range(cast.size()):
+		var path: String = "res://assets/models/chr/%s.glb" % str((cast[i] as Array)[0])
 		if not ResourceLoader.exists(path):
 			continue
 		var inst: Node3D = (load(path) as PackedScene).instantiate() as Node3D
-		inst.position = Vector3(x0 + SPACING * float(i), 0.0, 0.0)
+		inst.position = Vector3(x0 + SPACING * float(i % PER_ROW), 0.0, -ROW_M * float(i / PER_ROW))
 		inst.rotation.y = PI  # characters face −Z (glTF forward); turn them to the camera
 		add_child(inst)
 		var ca: CharacterAnimator = CharacterAnimator.attach(inst)
 		if ca != null:
-			ca.play(CAST[i][1] as StringName, 0.3)
+			ca.play((cast[i] as Array)[1] as StringName, 0.3)
 	for lx: float in [-3.0, 0.0, 3.0]:
 		var l: OmniLight3D = OmniLight3D.new()
 		l.position = Vector3(lx, 2.5, 1.2)

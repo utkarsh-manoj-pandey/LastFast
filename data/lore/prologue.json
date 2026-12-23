@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "_doc": "Prologue beats (README §2, scenes 1–5). Placeholders: {ORIGIN} {DEST} {DATE}. kinds: chat, seen, clear, card, board, line, ticket, sfx, ambience, wait, choice. video + video_cues: the rendered intro film and its timed overlays (t = seconds into the film; kinds chat, seen, clear, ticket, line, caption, phone). Timeline: python3 tools/build_intro_video.py --timeline-only.",
+  "_doc": "Prologue (README §2, scenes 1–5). video + video_cues: the rendered intro film and its timed overlays (t = seconds into the film, see python3 tools/build_film_cut.py --timeline; kinds chat, seen, clear, ticket, line, caption, phone; text = key in localization/strings.csv). beats: the same story told on black when the film is missing. Placeholders: {ORIGIN} {DEST} {DATE}. kinds: chat, seen, clear, card, board, line, ticket, sfx, ambience, wait, choice.",
   "walk_away_lines": [
     "You turn your back on it and walk out through the booking hall… and out onto the same platform.",
     "You walk faster this time. The stairs, the gate, the road… the same platform. The stove is still lit.",
@@ -164,121 +164,115 @@
   "video": "res://assets/video/intro_cinematic.ogv",
   "video_cues": [
     {
-      "t": 0.8,
+      "t": 0.6,
       "kind": "chat",
       "sender": "Aai",
       "time": "23:41",
       "text": "Jevlas ka?",
-      "sub": "Did you eat?"
+      "sub": "FILM_AAI_1"
     },
     {
-      "t": 2.4,
+      "t": 2.2,
       "kind": "chat",
       "sender": "Aai",
       "time": "23:46",
       "text": "Late ho raha hai. Last train mil jayegi na?",
-      "sub": "It's getting late. You'll make the last train, na?"
+      "sub": "FILM_AAI_2"
     },
     {
-      "t": 4.0,
+      "t": 3.8,
       "kind": "chat",
       "sender": "Aai",
       "time": "23:48",
       "text": "Ghar pahunch ke message karna.",
-      "sub": "Message me when you reach home."
+      "sub": "FILM_AAI_3"
     },
     {
-      "t": 5.2,
+      "t": 4.8,
       "kind": "seen",
-      "text": "Seen 23:48"
+      "text": "FILM_SEEN"
     },
     {
-      "t": 6.6,
+      "t": 5.3,
       "kind": "caption",
-      "text": "00:21. Overtime, again.",
-      "hold": 1.2
+      "text": "FILM_OVERTIME",
+      "hold": 1.3
     },
     {
-      "t": 7.2,
+      "t": 6.3,
       "kind": "clear"
     },
     {
-      "t": 9.5,
+      "t": 7.3,
       "kind": "phone",
-      "title": "9%  ·  PUDHIL STATION",
-      "text": "Last train from {ORIGIN} — 00:34. Walk time 11 min.",
-      "hold": 3.6
-    },
-    {
-      "t": 13.2,
-      "kind": "caption",
-      "text": "Behind you, the street lamps go out. One by one.",
-      "hold": 3.2
-    },
-    {
-      "t": 19.0,
-      "kind": "caption",
-      "text": "A stray dog walks you to the station. At the gate it stops, and will not come in.",
-      "hold": 3.8
-    },
-    {
-      "t": 24.4,
-      "kind": "caption",
-      "text": "Window closed. The machine still works.",
-      "hold": 1.4
-    },
-    {
-      "t": 26.0,
-      "kind": "ticket",
-      "text": "SECOND CLASS   ADULT   ×1\n\nFROM  {ORIGIN}\nTO    {DEST}\nDATE  {DATE}\nFARE  ₹ 10.00",
-      "hold": 1.6
-    },
-    {
-      "t": 30.2,
-      "kind": "line",
-      "speaker": "CHAIWALA",
-      "text": "Aakhri gaadi nikal gayi, beta. Ghar jao.",
-      "sub": "The last train has left, child. Go home.",
-      "hold": 3.0
-    },
-    {
-      "t": 33.6,
-      "kind": "phone",
-      "title": "PUDHIL STATION",
-      "text": "00:34  {ORIGIN} → {DEST}  ·  DEPARTED",
+      "title": "FILM_APP_LOW",
+      "text": "FILM_APP_LAST",
       "hold": 2.6
     },
     {
-      "t": 39.4,
+      "t": 10.3,
       "kind": "caption",
-      "text": "The rain stops. All at once. Completely.",
-      "hold": 3.0
+      "text": "FILM_LAMPS",
+      "hold": 1.7
     },
     {
-      "t": 44.0,
+      "t": 12.8,
       "kind": "caption",
-      "text": "A train is coming. On platform zero. With no horn.",
-      "hold": 3.0
+      "text": "FILM_DOG",
+      "hold": 1.2
     },
     {
-      "t": 52.6,
+      "t": 14.8,
+      "kind": "caption",
+      "text": "FILM_WINDOW",
+      "hold": 1.3
+    },
+    {
+      "t": 16.3,
+      "kind": "ticket",
+      "text": "FILM_TICKET",
+      "hold": 1.5
+    },
+    {
+      "t": 21.4,
+      "kind": "phone",
+      "title": "FILM_APP",
+      "text": "FILM_DEPARTED",
+      "hold": 2.6
+    },
+    {
+      "t": 25.9,
       "kind": "line",
-      "speaker": "ANNOUNCEMENT",
-      "text": "Platform kramaank shunya var yenaari gaadi… sarva stationavar thambel.",
-      "sub": "The train arriving on platform number zero… will stop at all stations.",
+      "speaker": "FILM_CHAIWALA",
+      "text": "Aakhri gaadi nikal gayi, beta. Ghar jao.",
+      "sub": "FILM_GO_HOME",
       "hold": 3.6
     },
     {
-      "t": 55.6,
+      "t": 34.4,
       "kind": "caption",
-      "text": "The chaiwala is gone. His stove is still lit.",
-      "hold": 2.2
+      "text": "FILM_RAIN_STOPS",
+      "hold": 2.6
     },
     {
-      "t": 58.6,
+      "t": 44.6,
       "kind": "caption",
-      "text": "Its doors — like all Mumbai locals — are open.",
-      "hold": 3.2
+      "text": "FILM_TRAIN",
+      "hold": 2.8
+    },
+    {
+      "t": 53.1,
+      "kind": "line",
+      "speaker": "FILM_PA",
+      "text": "Platform kramaank shunya var yenaari gaadi, sarva stationavar thambel.",
+      "sub": "FILM_PA_LINE",
+      "hold": 5.2
+    },
+    {
+      "t": 59.6,
+      "kind": "caption",
+      "text": "FILM_DOORS",
+      "hold": 1.5
     }
   ]
 }

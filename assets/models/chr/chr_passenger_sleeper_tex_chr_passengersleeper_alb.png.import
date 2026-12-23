@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dd8yjlfyifyft"
-path="res://.godot/imported/chr_passenger_sleeper_tex_chr_passengersleeper_alb.png-200108fc8e1e15ede4d96879d1a52c96.ctex"
+path.s3tc="res://.godot/imported/chr_passenger_sleeper_tex_chr_passengersleeper_alb.png-200108fc8e1e15ede4d96879d1a52c96.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "3d3a66d107b4859272f4ae20fc23275a"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/chr/chr_passenger_sleeper_tex_chr_passengersleeper_alb.png"
-dest_files=["res://.godot/imported/chr_passenger_sleeper_tex_chr_passengersleeper_alb.png-200108fc8e1e15ede4d96879d1a52c96.ctex"]
+dest_files=["res://.godot/imported/chr_passenger_sleeper_tex_chr_passengersleeper_alb.png-200108fc8e1e15ede4d96879d1a52c96.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -43,4 +44,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

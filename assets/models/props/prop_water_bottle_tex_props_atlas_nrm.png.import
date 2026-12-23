@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dhdymnqvxfyhe"
-path="res://.godot/imported/prop_water_bottle_tex_props_atlas_nrm.png-64c570463b6cb80b7dcf14ca1d2e03df.ctex"
+path.s3tc="res://.godot/imported/prop_water_bottle_tex_props_atlas_nrm.png-64c570463b6cb80b7dcf14ca1d2e03df.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "590c01b98b985517c2fb85397569a78e"
@@ -14,18 +15,18 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/props/prop_water_bottle_tex_props_atlas_nrm.png"
-dest_files=["res://.godot/imported/prop_water_bottle_tex_props_atlas_nrm.png-64c570463b6cb80b7dcf14ca1d2e03df.ctex"]
+dest_files=["res://.godot/imported/prop_water_bottle_tex_props_atlas_nrm.png-64c570463b6cb80b7dcf14ca1d2e03df.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
@@ -43,4 +44,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

@@ -1,4 +1,4 @@
-## Unit tests for AisleWalker: the hawker / TC aisle movement logic.
+## Unit tests for AisleWalker: how the constable and the ticket checker walk the aisle.
 extends GutTest
 
 const DT: float = 1.0 / 60.0

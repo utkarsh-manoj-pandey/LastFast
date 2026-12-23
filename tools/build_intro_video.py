@@ -13,6 +13,8 @@ Run after the frames exist (tools/blender/build_intro_cinematic.py):
 """
 from __future__ import annotations
 
+import sys
+
 import argparse
 import ast
 import json
@@ -277,4 +279,8 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    # Kept for reference: it would write over the assets that tools/build_film_cut.py make now.
+    if "--force" not in sys.argv:
+        raise SystemExit("Superseded by tools/build_film_cut.py. Add --force to run it anyway.")
+    sys.argv.remove("--force")
     main()

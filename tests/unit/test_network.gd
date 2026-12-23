@@ -38,3 +38,13 @@ func test_fast_stops_fewer_than_slow() -> void:
 	var slow_r: Route = Network.find_route("CCG", "BVI", &"slow")
 	var fast_r: Route = Network.find_route("CCG", "BVI", &"fast")
 	assert_lt(fast_r.all_stops.size(), slow_r.all_stops.size(), "Fast train should stop fewer times")
+
+
+func test_station_names_follow_the_language() -> void:
+	var was: String = TranslationServer.get_locale()
+	TranslationServer.set_locale("hi")
+	assert_eq(Network.local_name("CLA"), str((Network.get_station("CLA")["name"] as Dictionary)["hi"]))
+	TranslationServer.set_locale("en")
+	assert_eq(Network.local_name("CLA"), "Kurla")
+	assert_eq(Network.local_name("NOWHERE"), "NOWHERE", "an unknown code is shown as it is")
+	TranslationServer.set_locale(was)

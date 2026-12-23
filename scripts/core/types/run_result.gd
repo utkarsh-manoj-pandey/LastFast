@@ -12,3 +12,6 @@ var lore_found: Array[String] = []
 var rules_learned: Array[String] = []
 var coach13_escapes: int = 0
 var duration_s: float = 0.0
+var stops_ridden: int = 0
+var stops_total: int = 0
+var rules_broken: int = 0

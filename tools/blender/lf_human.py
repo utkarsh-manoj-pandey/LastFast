@@ -24,6 +24,7 @@ HEAD_TRIS = 560
 BONES: tuple[tuple[str, str | None], ...] = (
     ("root", None), ("hips", "root"), ("spine", "hips"), ("chest", "spine"), ("head", "chest"),
     ("arm_l", "chest"), ("forearm_l", "arm_l"), ("arm_r", "chest"), ("forearm_r", "arm_r"),
+    ("hand_l", "forearm_l"), ("hand_r", "forearm_r"),
     ("leg_l", "hips"), ("shin_l", "leg_l"), ("leg_r", "hips"), ("shin_r", "leg_r"),
 )
 
@@ -83,8 +84,9 @@ def bone_layout(p: Pose) -> dict[str, tuple[tuple[float, float, float], tuple[fl
         "spine": (J["waist"], J["chest"]),
         "chest": (J["chest"], J["neck_base"]),
         "head": (J["neck_base"], (J["head_c"][0], J["head_c"][1], J["head_c"][2] + 0.14)),
-        "arm_l": (J["shoulder_l"], J["elbow_l"]), "forearm_l": (J["elbow_l"], J["hand_l"]),
-        "arm_r": (J["shoulder_r"], J["elbow_r"]), "forearm_r": (J["elbow_r"], J["hand_r"]),
+        "arm_l": (J["shoulder_l"], J["elbow_l"]), "forearm_l": (J["elbow_l"], J["wrist_l"]),
+        "arm_r": (J["shoulder_r"], J["elbow_r"]), "forearm_r": (J["elbow_r"], J["wrist_r"]),
+        "hand_l": (J["wrist_l"], J["hand_l"]), "hand_r": (J["wrist_r"], J["hand_r"]),
         "leg_l": (J["hip_l"], J["knee_l"]), "shin_l": (J["knee_l"], J["ankle_l"]),
         "leg_r": (J["hip_r"], J["knee_r"]), "shin_r": (J["knee_r"], J["ankle_r"]),
     }

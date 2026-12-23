@@ -11,13 +11,11 @@ Pose-space conventions for the lf_human rig (verified against the built armature
     for forearms +X bends the elbow, for shins -X bends the knee. Left arm/leg +Z = outward,
     right arm/leg -Z = outward.
   * Seated thighs point forward: +X lifts the knee. Seated forearms point forward: +X lifts the hand.
-  * Dog bones: body/head point forward (+X pitches up, Z yaws), legs point down (+X forward),
-    tail Z wags.
 
 Human clips: idle, walk (standing only), sit, sit_phone, doze (seated only), turn_head, act (per role).
 Commuter variety (passenger roles only): seated sit_call, sit_yawn, sit_read, sit_look_window;
 standing (passenger_standing) stand_strap, stand_phone.
-Dog clips: idle, walk, act.
+The dog has its own clips in build_dog.py.
 """
 from __future__ import annotations
 
@@ -108,11 +106,7 @@ def _add(p: Pose, bone: str, rot: tuple[float, float, float], loc: tuple[float, 
 # --- role arm overlays (what the hands are holding) -----------------------------------------
 
 def _role_hands(p: Pose, role: str, t: float) -> None:
-    if role == "hawker":  # both hands on the tray at the belly
-        for side in ("l", "r"):
-            _add(p, f"arm_{side}", (0.30, 0.0, -0.04 if side == "l" else 0.04))
-            _add(p, f"forearm_{side}", (0.95 + 0.03 * wave(t, 2.0), 0.0, 0.0))
-    elif role == "trackwalker":  # lantern hangs from the right hand, slightly forward
+    if role == "trackwalker":  # lantern hangs from the right hand, slightly forward
         _add(p, "arm_r", (0.12, 0.0, -0.08))
         _add(p, "forearm_r", (0.30, 0.0, 0.0))
     elif role == "chaiwala":  # kettle in the right hand
@@ -152,7 +146,7 @@ def _walk(role: str) -> Callable[[float], Pose]:
         knee = -(0.07 + 0.22 * bump(phase, 0.10, 0.07) + 0.80 * bump(phase, 0.70, 0.11))
         return thigh, knee
 
-    arm_amp = {"trackwalker": 0.18, "tc": 0.22, "hawker": 0.0}.get(role, 0.32)
+    arm_amp = {"trackwalker": 0.18, "tc": 0.22}.get(role, 0.32)
 
     def fn(t: float) -> Pose:
         p: Pose = {}
@@ -355,14 +349,6 @@ def _act(role: str, seated: bool) -> tuple[int, Callable[[float], Pose]]:
             _add(p, "chest", (-0.06 * e, 0.0, 0.0))
             return p
         return 48, fn
-    if role == "hawker":  # leans in with the tray, calling to both sides of the aisle
-        def fn(t: float) -> Pose:
-            p = _idle(role)(t * 0.33)
-            e = hold(t, 0.15, 0.85, 0.12)
-            _add(p, "spine", (-0.14 * e, 0.0, 0.0))
-            _add(p, "head", (0.08 * e, 0.55 * wave(t) * e, 0.0))
-            return p
-        return 72, fn
     if role == "darwaza":  # hangs on the door pole, leaning out into the wind
         def fn(t: float) -> Pose:
             p = _idle(role)(t * 0.33)
@@ -439,43 +425,3 @@ def add_human_actions(arm: bpy.types.Object, role: str, seated: bool) -> list[st
     frames, fn = _act(role, seated)
     make_clip(arm, "act", frames, fn); clips.append("act")
     return clips
-
-
-# --- dog ----------------------------------------------------------------------------------
-
-def _dog_idle(t: float) -> Pose:
-    p: Pose = {}
-    pant = wave(t, 12.0)
-    _add(p, "body", (0.012 * pant, 0.0, 0.0))
-    look = 0.45 * bump(t, 0.35, 0.08) - 0.35 * bump(t, 0.7, 0.06)
-    _add(p, "head", (0.05 * wave(t, 2.0) + 0.02 * pant, 0.0, look))
-    _add(p, "tail", (0.15, 0.0, 0.22 * wave(t, 3.0)))
-    return p
-
-
-def _dog_walk(t: float) -> Pose:
-    p: Pose = {}
-    for bone, ph in (("leg_fl", 0.0), ("leg_br", 0.0), ("leg_fr", 0.5), ("leg_bl", 0.5)):
-        _add(p, bone, (0.38 * math.cos(math.tau * (t + ph)), 0.0, 0.0))
-    _add(p, "body", (0.0, 0.035 * wave(t), 0.0), (0.0, 0.0, 0.012 * math.cos(math.tau * 2.0 * t)))
-    _add(p, "head", (-0.05 * math.cos(math.tau * 2.0 * t), 0.0, 0.0))
-    _add(p, "tail", (0.20, 0.0, 0.18 * wave(t)))
-    return p
-
-
-def _dog_act(t: float) -> Pose:
-    p: Pose = {}
-    wag = wave(t, 6.0)
-    _add(p, "tail", (0.35, 0.0, 0.65 * wag))
-    _add(p, "body", (0.0, 0.05 * wag, 0.0))
-    _add(p, "head", (0.16 + 0.05 * bump(t, 0.5, 0.05), 0.0, 0.0))
-    _add(p, "head", (0.0, 0.28 * wave(t), 0.0))  # curious head tilt
-    _add(p, "leg_fl", (0.25 * bump(t, 0.5, 0.06), 0.0, 0.0))  # little paw lift
-    return p
-
-
-def add_dog_actions(arm: bpy.types.Object) -> list[str]:
-    make_clip(arm, "idle", 96, _dog_idle)
-    make_clip(arm, "walk", 24, _dog_walk, step=1)
-    make_clip(arm, "act", 48, _dog_act)
-    return ["idle", "walk", "act"]

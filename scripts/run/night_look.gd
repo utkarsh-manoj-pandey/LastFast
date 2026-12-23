@@ -9,8 +9,9 @@ extends RefCounted
 static func make_environment() -> Environment:
 	var r: Dictionary = GameData.balance.get("render", {}) as Dictionary
 	var env: Environment = Environment.new()
-	env.background_mode = Environment.BG_COLOR
-	env.background_color = _col(r, "background_color")
+	env.background_mode = Environment.BG_SKY
+	env.sky = make_sky()
+	env.reflected_light_source = Environment.REFLECTION_SOURCE_DISABLED
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.ambient_light_color = _col(r, "ambient_color")
 	env.ambient_light_energy = float(r.get("ambient_energy", 0.3))
@@ -18,7 +19,7 @@ static func make_environment() -> Environment:
 	env.fog_mode = Environment.FOG_MODE_EXPONENTIAL
 	env.fog_light_color = _col(r, "fog_color")
 	env.fog_light_energy = float(r.get("fog_energy", 1.0))
-	env.fog_sky_affect = 1.0
+	env.fog_sky_affect = 0.0
 	env.fog_density = 0.04 * float(r.get("fog_density_scale", 1.0))
 	match str(r.get("tonemap", "filmic")):
 		"agx":
@@ -29,6 +30,7 @@ static func make_environment() -> Environment:
 			env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	env.tonemap_exposure = float(r.get("exposure", 1.0))
 	env.tonemap_white = float(r.get("tonemap_white", 6.0))
+	env.set(&"tonemap_agx_contrast", float(r.get("agx_contrast", 1.25)))   # softer than the default: dark roofs keep their shape
 	env.glow_intensity = float(r.get("glow_intensity", 0.6))
 	env.glow_strength = float(r.get("glow_strength", 1.0))
 	env.glow_bloom = float(r.get("glow_bloom", 0.0))
@@ -39,6 +41,18 @@ static func make_environment() -> Environment:
 	env.adjustment_contrast = float(r.get("contrast", 1.0))
 	env.adjustment_saturation = float(r.get("saturation", 1.0))
 	return env
+
+
+## Low cloud lit from below by the city (assets/shaders/shd_night_sky.gdshader).
+static func make_sky() -> Sky:
+	var m: ShaderMaterial = ShaderMaterial.new()
+	m.shader = load("res://assets/shaders/shd_night_sky.gdshader") as Shader
+	m.set_shader_parameter("tex_cloud", load(MaterialLibrary.WET_MASK))
+	var sky: Sky = Sky.new()
+	sky.sky_material = m
+	sky.radiance_size = Sky.RADIANCE_SIZE_32
+	sky.process_mode = Sky.PROCESS_MODE_QUALITY
+	return sky
 
 
 ## Thin rain streaks lit by the scene (visible where coach/platform light falls, gone in the

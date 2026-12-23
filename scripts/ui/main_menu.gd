@@ -4,10 +4,12 @@ extends Control
 
 const BOARD_GLITCH_EVERY_S: float = 3.2
 const BOARD_GLITCH_HOLD_S: float = 0.22
+const MENU_DREAD: float = 40.0
+const MENU_COACH: int = 7
 const GLITCH_WORDS: PackedStringArray = ["KURLA", "PANVEL", "???", "THANE", "CARSHED", "???", "GHAR"]
 
 var _led_mat: ShaderMaterial = null
-var _post_mat: ShaderMaterial = null
+var _world: RunWorld = null
 var _coach: CoachBuilder = null
 var _scroller: WorldScroller = null
 var _camera: Camera3D = null
@@ -17,6 +19,7 @@ var _glitch_t: float = 0.0
 var _glitch_i: int = 0
 var _rows: Array[Button] = []
 var _overlay: Control = null
+var _return_row: Button = null
 var _menu_rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 
@@ -32,12 +35,12 @@ func _process(delta: float) -> void:
 	_time += delta
 	if _led_mat != null:
 		_led_mat.set_shader_parameter("time_sec", _time)
-	if _post_mat != null:
-		_post_mat.set_shader_parameter("time_sec", _time)
+	_world.update_post(delta, 0.0, MENU_DREAD, 0.0, 0.0, false)
 	if _coach != null:
 		_coach.tick(delta, 16.0, Config.reduce_flicker, Vector3.ZERO, false)
 	if _scroller != null:
 		_scroller.tick(delta, 16.0)
+		_world.update_sky(delta)
 	if _camera != null and Config.camera_sway_enabled:
 		_camera.rotation.z = sin(_time * 0.9) * 0.010
 		_camera.position.x = 0.42 + sin(_time * 0.45) * 0.06
@@ -60,63 +63,24 @@ func _tick_board(delta: float) -> void:
 
 
 func _build_live_3d_backdrop() -> void:
-	var svc: SubViewportContainer = SubViewportContainer.new()
-	svc.set_anchors_preset(Control.PRESET_FULL_RECT)
-	svc.stretch = true
-	svc.stretch_shrink = 2 if Config.graphics_preset == &"potato" else 1
-	svc.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-	svc.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(svc)
-
-	if ResourceLoader.exists("res://assets/shaders/shd_post_process.gdshader"):
-		_post_mat = ShaderMaterial.new()
-		_post_mat.shader = load("res://assets/shaders/shd_post_process.gdshader") as Shader
-		_post_mat.set_shader_parameter("bloom_strength", 0.7)
-		_post_mat.set_shader_parameter("vignette_strength", 0.55)
-		_post_mat.set_shader_parameter("lens_rain", 0.0)
-		if ResourceLoader.exists("res://assets/textures/lut/lut_harbour_docks.png"):
-			_post_mat.set_shader_parameter("lut_tex", load("res://assets/textures/lut/lut_harbour_docks.png"))
-		svc.material = _post_mat
-
-	var sv: SubViewport = SubViewport.new()
-	sv.size = Vector2i(1280, 720)
-	sv.render_target_update_mode = SubViewport.UPDATE_ALWAYS
-	svc.add_child(sv)
-
-	var we: WorldEnvironment = WorldEnvironment.new()
-	var env: Environment = NightLook.make_environment()
-	we.environment = env
-	sv.add_child(we)
-
+	_world = RunWorld.new()
+	_world.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_world)
+	_world.apply_preset()
+	_world.set_biome("harbour_docks")
 	_coach = CoachBuilder.new()
-	sv.add_child(_coach)
+	_world.view.add_child(_coach)
 	_scroller = WorldScroller.new()
-	sv.add_child(_scroller)
-
-	# Low, slightly off-axis shot down the aisle toward the open doorway on the right.
+	_world.view.add_child(_scroller)
+	_scroller.set_biome("harbour_docks", true)
+	# Low, slightly off-axis shot down the aisle toward the connecting door.
 	_camera = Camera3D.new()
-	_camera.position = Vector3(0.42, 1.44, 6.2)
-	_camera.look_at_from_position(Vector3(0.42, 1.44, 6.2), Vector3(-0.1, 1.3, -5.8), Vector3.UP)
 	_camera.fov = 62.0
-	sv.add_child(_camera)
-
-	for offset_x: float in [-4.35, 4.35]:
-		var rain: GPUParticles3D = GPUParticles3D.new()
-		rain.position = Vector3(offset_x, 3.6, 0.0)
-		rain.amount = 380
-		rain.lifetime = 0.72
-		var pm: ParticleProcessMaterial = ParticleProcessMaterial.new()
-		pm.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
-		pm.emission_box_extents = Vector3(2.05, 0.35, 12.0)
-		pm.direction = Vector3(0.0, -1.0, 0.42)
-		pm.spread = 4.0
-		pm.initial_velocity_min = 11.0
-		pm.initial_velocity_max = 15.0
-		pm.particle_flag_align_y = true
-		rain.process_material = pm
-		var rm: BoxMesh = NightLook.make_rain_mesh()
-		rain.draw_pass_1 = rm
-		sv.add_child(rain)
+	_world.view.add_child(_camera)
+	_camera.look_at_from_position(Vector3(0.42, 1.44, 6.2), Vector3(-0.1, 1.3, -5.8), Vector3.UP)
+	_coach.setup_animation(_menu_rng, _camera)
+	_coach.set_coach_number(MENU_COACH, GameData.get_balance("train", "fullness_end", 0.35))
+	_world.update_rain(16.0, 0.0)
 
 
 func _build_ui() -> void:
@@ -152,7 +116,7 @@ func _build_ui() -> void:
 	col.add_theme_constant_override("separation", 0)
 	margin.add_child(col)
 
-	col.add_child(UiTheme.label("MUMBAI SUBURBAN  ·  LAST SERVICE", 13, UiTheme.TEXT_FAINT, UiTheme.FONT_BOLD))
+	col.add_child(UiTheme.label(tr("MENU_KICKER"), 13, UiTheme.TEXT_FAINT, UiTheme.FONT_BOLD))
 	var title_font: FontVariation = FontVariation.new()
 	title_font.base_font = UiTheme.font(UiTheme.FONT_BOLD)
 	title_font.spacing_glyph = 6
@@ -193,12 +157,14 @@ func _build_ui() -> void:
 	bcol.add_child(gap2)
 
 	var runs: int = int(SeasonPass.data.get("runs_completed", 0))
-	_add_row(bcol, "NEW JOURNEY", "route map", func() -> void: SceneRouter.change_to("res://scenes/route_map/route_map.tscn"))
-	_add_row(bcol, "CONTINUE", "00:34 harbour · csmt → kurla", _on_quick_harbour)
-	_add_row(bcol, "PROLOGUE", "replay the night you missed it", _on_prologue)
-	_add_row(bcol, "SEASON PASS", "%d run%s" % [runs, "" if runs == 1 else "s"], _open_season_pass)
-	_add_row(bcol, "SETTINGS", "", _open_settings)
-	_add_row(bcol, "GET OFF", "", func() -> void: get_tree().quit())
+	var first: Route = _first_route()
+	_add_row(bcol, tr("MENU_PLAY"), tr("MENU_PLAY_SUB") % (JourneyDirector.play_minutes(first) if first != null else 0), _on_quick_harbour)
+	_add_row(bcol, tr("MENU_ROUTE"), tr("MENU_ROUTE_SUB") % GameData.stations.size(), func() -> void: SceneRouter.change_to("res://scenes/route_map/route_map.tscn"))
+	_add_row(bcol, tr("MENU_HELP"), "", _open_help)
+	_add_row(bcol, tr("MENU_PASS"), tr("MENU_PASS_SUB") % runs, _open_season_pass)
+	_add_row(bcol, tr("MENU_SETTINGS"), "", _open_settings)
+	_add_row(bcol, tr("MENU_INTRO"), "", _on_prologue)
+	_add_row(bcol, tr("MENU_QUIT"), "", func() -> void: get_tree().quit())
 
 	var spacer: Control = Control.new()
 	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -206,11 +172,10 @@ func _build_ui() -> void:
 
 	var foot: HBoxContainer = HBoxContainer.new()
 	col.add_child(foot)
-	var quote: Label = UiTheme.label("“Ghar pahunch ke message karna.”  — Aai, 23:48", 15, UiTheme.TEXT_DIM)
+	var quote: Label = UiTheme.label(tr("MENU_FOOT"), 15, UiTheme.TEXT_DIM)
 	quote.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	foot.add_child(quote)
-	var ver: Label = UiTheme.label("v%s  ·  headphones recommended  ·  %s" % [
-		str(ProjectSettings.get_setting("application/config/version", "0.1")), String(Config.graphics_preset).to_upper()], 13, UiTheme.TEXT_FAINT)
+	var ver: Label = UiTheme.label("%s  ·  v%s" % [tr("MENU_HEADPHONES"), str(ProjectSettings.get_setting("application/config/version", "0.1"))], 13, UiTheme.TEXT_FAINT)
 	foot.add_child(ver)
 
 	_rows[0].grab_focus.call_deferred()
@@ -238,6 +203,7 @@ func _add_row(parent: Control, text: String, caption: String, cb: Callable) -> v
 	b.add_theme_stylebox_override("focus", lit)
 	b.add_theme_stylebox_override("pressed", lit)
 	b.material = _led_mat
+	b.pressed.connect(func() -> void: _return_row = b)
 	b.pressed.connect(cb)
 	b.mouse_entered.connect(func() -> void: b.grab_focus())
 	if caption != "":
@@ -289,13 +255,32 @@ func _close_overlay() -> void:
 	var tw: Tween = create_tween()
 	tw.tween_property(o, "modulate:a", 0.0, 0.18)
 	tw.tween_callback(o.queue_free)
-	_rows[0].grab_focus()
+	_focus_row()
+
+
+## Closing a page puts you back on the row that opened it.
+func _focus_row() -> void:
+	(_return_row if _return_row != null else _rows[0]).grab_focus()
 
 
 func _open_settings() -> void:
 	var s: SettingsPanel = SettingsPanel.new()
-	s.closed.connect(_close_overlay)
+	var spoken: String = Config.locale_code
+	s.closed.connect(func() -> void:
+		if Config.locale_code != spoken:
+			get_tree().reload_current_scene()  # every line of the menu, in the new language
+		else:
+			_close_overlay())
 	_show_overlay(s)
+
+
+func _open_help() -> void:
+	var h: HelpOverlay = HelpOverlay.new()
+	h.back_key = "SET_BACK"
+	h.closed.connect(func() -> void:
+		h.queue_free()
+		_focus_row())
+	add_child(h)
 
 
 func _open_season_pass() -> void:
@@ -305,27 +290,26 @@ func _open_season_pass() -> void:
 	var col: VBoxContainer = VBoxContainer.new()
 	col.add_theme_constant_override("separation", 10)
 	p.add_child(col)
-	col.add_child(UiTheme.label("SEASON PASS", 26, UiTheme.AMBER, UiTheme.FONT_BOLD))
-	col.add_child(UiTheme.label("मासिक पास  ·  valid until you wake up", 14, UiTheme.TEXT_DIM))
+	col.add_child(UiTheme.label(tr("MENU_PASS"), 26, UiTheme.AMBER, UiTheme.FONT_BOLD))
+	col.add_child(UiTheme.label(tr("PASS_LINE"), 14, UiTheme.TEXT_DIM))
 	var d: Dictionary = SeasonPass.data
 	var found: Array = d.get("endings", [])
-	var lines: PackedStringArray = [
-		"Runs completed      %d" % int(d.get("runs_completed", 0)),
-		"Coach 13 escapes    %d" % int(d.get("coach13_escapes", 0)),
-		"Stamps collected    %d" % (d.get("stamps", []) as Array).size(),
-		"Lore found          %d" % (d.get("lore_found", []) as Array).size(),
-		"Rules learned       %d" % (d.get("rules_learned", []) as Array).size(),
-	]
-	var stats: Label = UiTheme.label("\n".join(lines), 17, UiTheme.TEXT, UiTheme.FONT_MONO)
-	col.add_child(stats)
-	col.add_child(UiTheme.label("ENDINGS", 13, UiTheme.TEXT_DIM, UiTheme.FONT_BOLD))
+	var g: GridContainer = GridContainer.new()
+	g.columns = 2
+	g.add_theme_constant_override("h_separation", 40)
+	col.add_child(g)
+	for row: Array in [["PASS_RUNS", int(d.get("runs_completed", 0))], ["PASS_ESC", int(d.get("coach13_escapes", 0))],
+			["PASS_STAMPS", (d.get("stamps", []) as Array).size()], ["PASS_LORE", (d.get("lore_found", []) as Array).size()]]:
+		g.add_child(UiTheme.label(tr(str(row[0])), 17))
+		g.add_child(UiTheme.label(str(row[1]), 17, UiTheme.AMBER, UiTheme.FONT_BOLD))
+	col.add_child(UiTheme.label(tr("PASS_ENDINGS") % [found.size(), GameData.endings.size()], 13, UiTheme.TEXT_DIM, UiTheme.FONT_BOLD))
 	for e_var: Variant in GameData.endings:
 		var e: Dictionary = e_var as Dictionary
 		var eid: String = str(e.get("id", ""))
 		var got: bool = found.has(eid)
-		var title_text: String = eid.trim_prefix("ending_").replace("_", " ").capitalize() if got else "? ? ?"
+		var title_text: String = tr(str(e.get("title_key", eid))) if got else "? ? ?"
 		col.add_child(UiTheme.label(("■  " if got else "□  ") + title_text, 17, UiTheme.AMBER if got else UiTheme.TEXT_FAINT, UiTheme.FONT_MEDIUM))
-	var back: Button = UiTheme.menu_button("BACK")
+	var back: Button = UiTheme.menu_button(tr("SET_BACK"))
 	back.custom_minimum_size = Vector2(0.0, 46.0)
 	back.pressed.connect(_close_overlay)
 	col.add_child(back)
@@ -339,8 +323,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		_close_overlay()
 
 
+## The ride a new player gets: short, all stops, along the docks.
+static func _first_route() -> Route:
+	return Network.find_route("CSMT", "CLA", &"slow", "HB")
+
+
 func _on_quick_harbour() -> void:
-	var route: Route = Network.find_route("CSMT", "CLA", &"slow", "HB")
+	var route: Route = _first_route()
 	if route == null:
 		return
 	var seed_text: String = RngStreams.make_seed_text("CSMT", "CLA", &"slow", Time.get_ticks_msec() % 100000)
@@ -348,7 +337,7 @@ func _on_quick_harbour() -> void:
 
 
 func _on_prologue() -> void:
-	var route: Route = Network.find_route("CSMT", "CLA", &"slow", "HB")
+	var route: Route = _first_route()
 	if route == null:
 		return
 	SceneRouter.pending_route = route

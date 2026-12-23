@@ -2,6 +2,9 @@
 class_name PlayerState
 extends Node
 
+## Posture changed by the player's own action.
+signal posture_set(posture: StringName)
+
 const MAX_SLOTS: int = 4
 
 var neend: float = 12.0
@@ -35,8 +38,8 @@ func setup(route: Route, rng: RandomNumberGenerator) -> void:
 	_blink_timer = 0.0
 	_blink_active_remaining = 0.0
 	inventory = ["item_chai", "item_water"]
-	# Prologue signature: printed ticket date starts one day off ("tomorrow").
-	ticket.configure(route.origin, route.destination, "21-12-2026", "20-12-2026")
+	# The ticket is dated tomorrow, and after midnight it is tomorrow: a good ticket.
+	ticket.configure(route.origin, route.destination, str(_story("ticket_date")), str(_story("ticket_date")))
 	Events.neend_changed.emit(neend)
 	Events.dhadkan_changed.emit(dhadkan)
 	Events.battery_changed.emit(battery)
@@ -133,6 +136,7 @@ func set_posture(new_posture: StringName) -> void:
 		return
 	posture = new_posture
 	Events.posture_changed.emit(posture)
+	posture_set.emit(posture)
 
 
 ## Uses an item from the 4-slot pocket inventory.
@@ -173,3 +177,7 @@ func _get_posture_neend_rate() -> float:
 			return GameData.get_balance("neend", "door_per_s", -1.4)
 		_:
 			return GameData.get_balance("neend", "stand_per_s", 0.08)
+
+
+static func _story(key: String) -> Variant:
+	return (GameData.balance.get("story", {}) as Dictionary).get(key, "")

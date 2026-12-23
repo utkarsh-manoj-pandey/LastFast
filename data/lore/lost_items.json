@@ -4,17 +4,35 @@
     {
       "id": "lore_tiffin_box",
       "title": "Steel Tiffin Box",
-      "text": "Three tiers. Still warm. A note taped to the lid reads: 'Dadar fast pakadna, 10:15 wali.'"
+      "text": "Three tiers. Still warm. A note taped to the lid reads: 'Dadar fast pakadna, 10:15 wali.'",
+      "title_key": "LOST_TIFFIN",
+      "text_key": "LOST_TIFFIN_BODY",
+      "got_key": "LOST_GOT_TIFFIN",
+      "prop": "prop_tiffin_box",
+      "effect": { "neend": -12 },
+      "coach_offsets": [-1]
     },
     {
       "id": "lore_old_season_pass",
       "title": "Faded Season Pass",
-      "text": "CSMT — KURLA. Valid until: TOMORROW. The photo is scratched cleanly off."
+      "text": "CSMT — KURLA. Valid until: TOMORROW. The photo is scratched cleanly off.",
+      "title_key": "LOST_PASS",
+      "text_key": "LOST_PASS_BODY",
+      "got_key": "LOST_GOT_PASS",
+      "prop": "prop_season_pass",
+      "effect": { "reveal_false_rule": true },
+      "coach_offsets": [-3, 2]
     },
     {
       "id": "lore_motorman_key",
       "title": "Brass Cab Key",
-      "text": "Stamped with a zero. No line code. Cold even inside your pocket."
+      "text": "Stamped with a zero. No line code. Cold even inside your pocket.",
+      "title_key": "LOST_KEY",
+      "text_key": "LOST_KEY_BODY",
+      "got_key": "LOST_GOT_KEY",
+      "prop": "prop_cab_key",
+      "effect": { "coach13_key": true },
+      "coach_offsets": [-5, 4]
     }
   ]
 }

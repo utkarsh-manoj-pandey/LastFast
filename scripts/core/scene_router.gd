@@ -10,7 +10,8 @@ const UI_SFX_COOLDOWN_MS: int = 60
 var pending_route: Route = null
 var pending_seed_text: String = ""
 var last_ending_id: String = ""
-var last_ending_summary: String = ""
+## What the ending page tells about the ride that just ended.
+var last_result: RunResult = null
 ## Set by the prologue so the Run opens with Aai's message and the title card.
 var play_run_intro: bool = false
 

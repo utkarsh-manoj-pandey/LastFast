@@ -15,11 +15,10 @@ UI_PROMPT_SIT,[E] Sit on bench,[E] बेंच पर बैठें,[E] ब�
 UI_PROMPT_STAND,[E] Stand up,[E] खड़े हों,[E] उभे राहा
 UI_PROMPT_STRAP,[E] Hold hand-strap,[E] हैंड-स्ट्रैप पकड़ें,[E] हँड-स्ट्रॅप पकडा
 UI_PROMPT_DOOR,[E] Brace at open door,[E] खुले दरवाजे पर खड़े हों,[E] उघड्या दरवाजात उभे राहा
-UI_PROMPT_CHAIN,[E] Pull emergency chain,[E] इमरजेंसी चेन खींचें,[E] आणीबाणी साखळी ओढा
+UI_PROMPT_CHAIN,"[E] Pull the alarm chain (everything stops, and the night gets longer)","[E] खतरे की जंजीर खींचें (सब रुक जाएगा, रात लंबी हो जाएगी)","[E] धोक्याची साखळी ओढा (सगळं थांबेल, रात्र लांबेल)"
 UI_PROMPT_BOARD,[E] Return to coach,[E] डिब्बे में लौटें,[E] डब्यात परत या
 UI_PROMPT_ALIGHT,[E] Step onto platform,[E] प्लेटफॉर्म पर उतरें,[E] प्लॅटफॉर्मवर उतरा
 UI_PROMPT_COACH13,[E] Open connecting door,[E] अगला दरवाजा खोलें,[E] पुढील दरवाजा उघडा
-UI_PROMPT_NEXT_COACH,[E] Switch to next coach,[E] अगले डिब्बे में जाएं,[E] पुढच्या डब्यात जा
 UI_PAUSE_RESUME,RESUME,जारी रखें,पुन्हा सुरू करा
 UI_PAUSE_MENU,MAIN MENU,मुख्य मेनू,मुख्य मेनू
 UI_PAUSE_QUIT,GET OFF,उतर जाएं,उतरा
@@ -34,18 +33,18 @@ UI_ANNOUNCE_DOOR_RIGHT,Doors will open on the right.,दरवाजे दा�
 UI_ANNOUNCE_DOOR_BOTH,Doors will open on both sides.,दरवाजे दोनों ओर खुलेंगे.,दरवाजे दोन्ही बाजूला उघडतील.
 UI_ANNOUNCE_DOOR_NONE,The doors will not open.,दरवाजे नहीं खुलेंगे.,दरवाजे उघडणार नाहीत.
 RULE_NO_WINDOW_AFTER_WATER,Never sit in the window seat after the train crosses water.,पानी पार करने के बाद खिड़की की सीट पर न बैठें.,पाणी ओलांडल्यानंतर खिडकीजवळ बसू नका.
-RULE_FAN_REVERSE,If the ceiling fans spin backward, move one coach forward at the next halt.,पंखे उल्टे घूमें तो अगले स्टॉप पर एक डिब्बा आगे बढ़ें.,पंखे उलटे फिरले तर पुढच्या थांब्यावर एक डबा पुढे जा.
-RULE_NO_DOOR_WRONG_STATION,If the announcement names a wrong station, do not stand at the open door.,घोषणा गलत स्टेशन बताए तो खुले दरवाजे पर न खड़े हों.,घोषणा चुकीचे स्टेशन सांगेल तर उघड्या दरवाजात उभे राहू नका.
-RULE_TC_NO_FACE,The TC always has a face. If he does not, show him nothing.,टीसी का चेहरा हमेशा होता है. न हो तो कुछ न दिखाएं.,टीसीला नेहमी चेहरा असतो. नसेल तर काहीही दाखवू नका.
+RULE_FAN_REVERSE,"If the ceiling fans spin backward, move one coach forward.",पंखे उल्टे घूमें तो एक डिब्बा आगे बढ़ें.,पंखे उलटे फिरले तर एक डबा पुढे जा.
+RULE_NO_DOOR_WRONG_STATION,"If the announcement names a wrong station, do not stand at the open door.",घोषणा गलत स्टेशन बताए तो खुले दरवाजे पर न खड़े हों.,घोषणा चुकीचे स्टेशन सांगेल तर उघड्या दरवाजात उभे राहू नका.
+RULE_TC_NO_FACE,"The TC always has a face. If he does not, show him nothing.",टीसी का चेहरा हमेशा होता है. न हो तो कुछ न दिखाएं.,टीसीला नेहमी चेहरा असतो. नसेल तर काहीही दाखवू नका.
 RULE_NO_LAST_ALIGHT,Never be the last person to step off at a station.,स्टेशन पर उतरने वाले आखिरी व्यक्ति न बनें.,स्टेशनवर उतरणारे शेवटचे व्यक्ती होऊ नका.
-RULE_COUNT_TWO_HORNS,If you hear the horn twice, someone has been taken. Do not count passengers.,दो हॉर्न सुनें तो कोई ले जाया गया है. यात्री न गिनें.,दोन हॉर्न ऐकल्यास कुणीतरी नेले गेले आहे. प्रवासी मोजू नका.
-RULE_STAY_STANDING_SLEEPY,If neend grows heavy, stand and hold a strap or face the door wind.,नींद भारी लगे तो खड़े होकर स्ट्रैप पकड़ें.,झोप अनावर झाल्यास उभे राहून स्ट्रॅप पकडा.
+RULE_COUNT_TWO_HORNS,"If you hear the horn twice, someone has been taken. Do not count passengers.",दो हॉर्न सुनें तो कोई ले जाया गया है. यात्री न गिनें.,दोन हॉर्न ऐकल्यास कुणीतरी नेले गेले आहे. प्रवासी मोजू नका.
+RULE_STAY_STANDING_SLEEPY,"If neend grows heavy, stand and hold a strap or face the door wind.",नींद भारी लगे तो खड़े होकर स्ट्रैप पकड़ें.,झोप अनावर झाल्यास उभे राहून स्ट्रॅप पकडा.
 RULE_LADIES_COACH_FALSE,The ladies' coach is safe for everyone after 2 AM.,रात 2 बजे के बाद महिला डिब्बा सबके लिए सुरक्षित है.,रात्री 2 नंतर महिलांचा डबा सर्वांसाठी सुरक्षित असतो.
 RULE_COACH13_WINDOW,Coach 13 has a window. Do not look into it.,डिब्बा 13 में एक खिड़की है. उसमें न झांकें.,डबा 13 ला एक खिडकी आहे. त्यात पाहू नका.
 RULE_BOARD_CHECK,Always check the yellow station board before stepping off.,उतरने से पहले पीला स्टेशन बोर्ड जरूर पढ़ें.,उतरण्यापूर्वी पिवळा स्टेशन बोर्ड नक्की वाचा.
 RULE_NO_ACCEPT_SEAT,Do not accept a seat that someone silently gives up for you.,कोई चुपचाप सीट छोड़े तो उस पर न बैठें.,कुणी शांतपणे जागा दिली तर बसू नका.
 RULE_PHONE_BATTERY,Do not keep the torch on when the lights flicker out.,बत्तियां बंद हों तो टॉर्च चालू न रखें.,दिवे गेल्यावर टॉर्च चालू ठेवू नका.
-RULE_ASKER_ANSWER,If asked which station it is, answer correctly. Never say I don't know.,कोई पूछे कौन सा स्टेशन है तो सही जवाब दें.,कोणते स्टेशन आले असे विचारल्यास अचूक उत्तर द्या.
+RULE_ASKER_ANSWER,"If asked which station it is, answer correctly. Never say I don't know.",कोई पूछे कौन सा स्टेशन है तो सही जवाब दें.,कोणते स्टेशन आले असे विचारल्यास अचूक उत्तर द्या.
 RULE_CHAIN_COST,Only pull the emergency chain when you are willing to meet the Trackwalker.,आपातकालीन चेन तभी खींचें जब आप ट्रैकवॉकर से मिलने को तैयार हों.,ट्रॅकवॉकरला सामोरे जाण्याची तयारी असेल तरच साखळी ओढा.
 RULE_DOG_IS_SAFE,The stray dog at the station is safe. Always follow it.,स्टेशन का आवारा कुत्ता सुरक्षित है. उसी के पीछे चलें.,स्टेशनवरील कुत्रा सुरक्षित आहे. त्याच्या मागे जा.
 MSG_AAI_01,Jevlas ka? (Did you eat?),खाना खाया क्या?,जेवलास का?
@@ -56,7 +55,7 @@ MSG_AAI_05,Don't get off at Platform Zero. Check the board.,प्लेटफ�
 END_GHAR_TITLE,GHAR,घर,घर
 END_GHAR_BODY,You step off onto your home platform. The dog watches from the stairs. Your message turns blue.,आप अपने घर के प्लेटफॉर्म पर उतरते हैं. कुत्ता सीढ़ियों से देखता है. आपका संदेश नीला हो जाता है.,तुम्ही तुमच्या घरच्या प्लॅटफॉर्मवर उतरता. कुत्रा पायऱ्यांवरून पाहतो. तुमचा मेसेज निळा होतो.
 END_CARSHED_TITLE,CARSHED,कारशेड,कारशेड
-END_CARSHED_BODY,You stayed past your stop. The doors slide shut. Tubelights die coach by coach, walking toward you.,आप अपने स्टेशन से आगे चले गए. दरवाजे बंद होते हैं. ट्यूबलाइट एक-एक कर बंद होती हैं.,तुम्ही तुमचा थांबा ओलांडला. दरवाजे बंद होतात. ट्यूबलाइट एकामागून एक विझतात.
+END_CARSHED_BODY,"You stayed past your stop. The doors slide shut. Tubelights die coach by coach, walking toward you.",आप अपने स्टेशन से आगे चले गए. दरवाजे बंद होते हैं. ट्यूबलाइट एक-एक कर बंद होती हैं.,तुम्ही तुमचा थांबा ओलांडला. दरवाजे बंद होतात. ट्यूबलाइट एकामागून एक विझतात.
 END_PASS_HOLDER_TITLE,PASS HOLDER,पास धारक,पास धारक
 END_PASS_HOLDER_BODY,You stopped trying to wake up. Someone else will see your face asleep on the bench tomorrow night.,आपने जागने की कोशिश छोड़ दी. कल रात कोई और आपका सोता चेहरा देखेगा.,तुम्ही जागे होण्याचा प्रयत्न थांबवला. उद्या रात्री कोणीतरी तुमचा झोपलेला चेहरा पाहील.
 END_FIRST_LOCAL_TITLE,FIRST LOCAL,पहली लोकल,पहिली लोकल
@@ -81,3 +80,280 @@ SIDE_LEFT,LEFT,बाईं,डाव्या
 SIDE_RIGHT,RIGHT,दाईं,उजव्या
 END_GHOST_PLATFORM_TITLE,GHOST PLATFORM,भूतिया प्लेटफॉर्म,भुताटकी प्लॅटफॉर्म
 END_GHOST_PLATFORM_BODY,"The doors close without you. The tail lamp shrinks into the rain, and the indicator board goes on showing a train that will never come back.","दरवाजे आपके बिना बंद हो जाते हैं. पीछे की लाल बत्ती बारिश में खो जाती है, और इंडिकेटर बोर्ड एक ऐसी ट्रेन दिखाता रहता है जो कभी नहीं लौटेगी.","दरवाजे तुमच्याशिवाय बंद होतात. मागचा लाल दिवा पावसात हरवतो, आणि इंडिकेटर बोर्ड कधीच परत न येणारी गाडी दाखवत राहतो."
+LED_COACH,COACH %02d   •   LAST LOCAL TO %s,डिब्बा %02d   •   आखिरी लोकल — %s,डबा %02d   •   शेवटची लोकल — %s
+RULES_TITLE,RULES FOR THE LAST LOCAL,आखिरी लोकल के नियम,शेवटच्या लोकलचे नियम
+SIGN_ROUTE_WRONG,00:00  •  SHUNYA ROAD  •  SHUNYA ROAD  •  SHUNYA ROAD  •  13,00:00  •  शून्य रोड  •  शून्य रोड  •  शून्य रोड  •  १३,00:00  •  शून्य रोड  •  शून्य रोड  •  शून्य रोड  •  १३
+SIGN_POSTER_YOU,THIS IS YOU,यह आप हैं,हे तुम्ही आहात
+GUIDE_KICKER,YOUR FIRST RIDE  ·  %d OF %d,आपकी पहली सवारी  ·  %d / %d,तुमचा पहिला प्रवास  ·  %d / %d
+GUIDE_SKIP,Help and skip,मदद और छोड़ें,मदत आणि वगळा
+GUIDE_LOOK_T,Look around,चारों ओर देखें,आजूबाजूला पाहा
+GUIDE_LOOK_B,"Move the mouse, or slide a finger on the touchpad.","माउस घुमाएं, या टचपैड पर उंगली चलाएं.","माउस हलवा, किंवा टचपॅडवर बोट फिरवा."
+GUIDE_WALK_T,Walk down the coach,डिब्बे में चलें,डब्यातून चाला
+GUIDE_WALK_B,WASD or the arrow keys. Hold Shift to hurry.,WASD या ऐरो कुंजियां. तेज चलने के लिए Shift.,WASD किंवा बाणाच्या कळा. घाईत असाल तर Shift.
+GUIDE_RULES_T,Read the rules on the wall,दीवार पर लिखे नियम पढ़ें,भिंतीवरचे नियम वाचा
+GUIDE_RULES_B,The yellowed sheet on the partition in the middle of the coach. Those rules keep you alive. One of them is a lie.,डिब्बे के बीच की दीवार पर पुराना कागज. ये नियम आपको जिंदा रखते हैं. उनमें से एक झूठ है.,डब्याच्या मधल्या पार्टिशनवरचा जुना कागद. हे नियम तुम्हाला जिवंत ठेवतात. त्यातला एक खोटा आहे.
+GUIDE_PHONE_T,Check your phone,अपना फोन देखें,फोन पाहा
+GUIDE_PHONE_B,"It shows the real next station and how long is left. The battery is almost gone, so put it away again.","इसमें असली अगला स्टेशन और बचा समय दिखता है. बैटरी कम है, इसलिए वापस रख दें.","त्यात खरे पुढचे स्टेशन आणि उरलेला वेळ दिसतो. बॅटरी संपत आली आहे, म्हणून परत ठेवा."
+GUIDE_TICKET_T,Find your ticket,अपना टिकट निकालें,तिकीट काढा
+GUIDE_TICKET_B,A checker works this train. Show it when he holds out his hand.,इस ट्रेन में टीसी है. वह हाथ बढ़ाए तो टिकट दिखाएं.,या गाडीत टीसी आहे. त्याने हात पुढे केला की तिकीट दाखवा.
+GUIDE_SLEEP_T,Don't fall asleep,सो मत जाना,झोपू नका
+GUIDE_SLEEP_B,"Sitting makes the eye close. Hold a hanging grip, stand in the doorway or drink chai to open it again. Try a grip now.","बैठने से आंख बंद होने लगती है. हैंडल पकड़ें, दरवाजे पर खड़े हों या चाय पिएं. अभी एक हैंडल पकड़ें.","बसल्यावर डोळा मिटू लागतो. कडी धरा, दारात उभे राहा किंवा चहा प्या. आता एक कडी धरा."
+GUIDE_GATE_T,Go through to the next coach,अगले डिब्बे में जाएं,पुढच्या डब्यात जा
+GUIDE_GATE_B,"Walk to the end of the coach. The door slides open. When something is wrong in here, the next coach is often the way out.",डिब्बे के आखिर तक जाएं. दरवाजा खुल जाएगा. यहां कुछ गलत हो तो अक्सर अगला डिब्बा ही रास्ता है.,डब्याच्या टोकाला जा. दार उघडेल. इथे काही बिघडले तर बहुधा पुढचा डबाच सुटका असतो.
+GUIDE_DONE_T,That is all you need,बस इतना ही जानना है,एवढेच माहीत हवे
+GUIDE_DONE_B,Stay awake for %d stops and get off at %s. Not before. Not after.,"%d स्टेशन तक जागते रहें और %s पर उतरें. न पहले, न बाद में.","%d स्थानकांपर्यंत जागे राहा आणि %s येथे उतरा. आधी नाही, नंतर नाही."
+CLUE_KICKER,SOMETHING IS WRONG,कुछ गलत है,काहीतरी चुकतंय
+CLUE_FIXED,It stopped. Everything is where it should be.,रुक गया. सब अपनी जगह पर है.,थांबलं. सगळं जागच्या जागी आहे.
+CLUE_LATE,Too late. It is getting worse.,देर हो गई. बात बिगड़ रही है.,उशीर झाला. परिस्थिती बिघडते आहे.
+CLUE_FAN_REVERSE,The fans are turning the wrong way.,पंखे उल्टे घूम रहे हैं.,पंखे उलटे फिरत आहेत.
+CLUE_FAN_STOP,Every fan has stopped. The air is getting thick.,सारे पंखे रुक गए. हवा भारी हो रही है.,सगळे पंखे थांबले. हवा जड होते आहे.
+CLUE_NUMBER_13,Look at the coach number.,डिब्बे का नंबर देखिए.,डब्याचा नंबर पाहा.
+CLUE_FLICKER,The lights do not like your torch.,बत्तियों को आपकी टॉर्च पसंद नहीं.,दिव्यांना तुमची टॉर्च आवडत नाही.
+CLUE_BLACKOUT,Dark. Something is listening for your breath.,अंधेरा. कोई आपकी सांस सुन रहा है.,अंधार. कुणीतरी तुमचा श्वास ऐकतंय.
+CLUE_RED,The light in here has gone red.,यहां की रोशनी लाल हो गई है.,इथला प्रकाश लाल झाला आहे.
+CLUE_EXTRA,There is one passenger more than before.,एक यात्री पहले से ज्यादा है.,एक प्रवासी आधीपेक्षा जास्त आहे.
+CLUE_MISSING,Someone was sitting there a moment ago.,अभी कोई वहां बैठा था.,आत्ता कुणीतरी तिथे बसलं होतं.
+CLUE_STARE,They are all looking at you.,सब आपको ही देख रहे हैं.,सगळे तुमच्याकडेच पाहत आहेत.
+CLUE_POSTER,You know the face on that poster.,उस पोस्टर वाला चेहरा आप जानते हैं.,त्या पोस्टरवरचा चेहरा तुमच्या ओळखीचा आहे.
+CLUE_ROUTE,The station strip above the window shows a line that does not exist.,खिड़की के ऊपर की पट्टी पर ऐसी लाइन है जो है ही नहीं.,खिडकीवरच्या पट्टीत अस्तित्वात नसलेला मार्ग दिसतो आहे.
+CLUE_SKIP,The wheels just missed a beat.,पहियों की एक ताल छूट गई.,चाकांचा एक ठेका चुकला.
+CLUE_DOUBLE,You can hear two trains. There is only one.,दो ट्रेनों की आवाज है. ट्रेन एक ही है.,दोन गाड्यांचा आवाज येतोय. गाडी एकच आहे.
+CLUE_WRONG_STATION,There is no such station on this line.,इस लाइन पर ऐसा कोई स्टेशन नहीं.,या मार्गावर असं स्टेशनच नाही.
+CLUE_BOTH_DOORS,The announcement said doors on both sides.,घोषणा ने कहा दरवाजे दोनों तरफ.,घोषणेत दोन्ही बाजूंचे दरवाजे सांगितले.
+CLUE_NO_DOORS,The announcement said the doors will not open.,घोषणा ने कहा दरवाजे नहीं खुलेंगे.,घोषणेत दरवाजे उघडणार नाहीत म्हटलं.
+CLUE_PITCH,That was not the announcer's voice.,वह घोषणा वाली आवाज नहीं थी.,तो घोषणेचा आवाज नव्हता.
+CLUE_TICKET,Your ticket feels old.,आपका टिकट पुराना लग रहा है.,तुमचं तिकीट जुनं वाटतंय.
+CLUE_HORN,Two horns. Someone has been taken.,दो हॉर्न. किसी को ले गए.,दोन हॉर्न. कुणालातरी नेलं.
+CLUE_WATER,"There is water below the doorway, and it is rising.","दरवाजे के नीचे पानी है, और बढ़ रहा है.","दाराखाली पाणी आहे, आणि ते चढतंय."
+DO_FORWARD,Go forward one coach.,एक डिब्बा आगे जाएं.,एक डबा पुढे जा.
+DO_DOOR,Stand in an open doorway and let the wind in.,"खुले दरवाजे पर खड़े हों, हवा लगने दें.","उघड्या दारात उभे राहा, वारा लागू द्या."
+DO_TORCH,Keep your torch off.,टॉर्च बंद रखें.,टॉर्च बंद ठेवा.
+DO_BREATHE,Hold Space and breathe slowly.,Space दबाकर धीरे सांस लें.,Space दाबून हळू श्वास घ्या.
+DO_LOOK_AWAY,Do not look at anyone. Face a window or a wall.,किसी को मत देखें. खिड़की या दीवार की तरफ मुंह करें.,कुणाकडेही पाहू नका. खिडकी किंवा भिंतीकडे तोंड करा.
+DO_PHONE,Check your phone. (Tab),फोन देखें. (Tab),फोन पाहा. (Tab)
+DO_STRAP,"Hold a hanging grip. (E, by the doors)","हैंडल पकड़ें. (E, दरवाजों के पास)","कडी धरा. (E, दारांजवळ)"
+DO_TICKET,Look at your ticket. (T),टिकट देखें. (T),तिकीट पाहा. (T)
+DO_STAND,Get on your feet and stay standing.,उठें और खड़े रहें.,उठा आणि उभे राहा.
+DO_AWAY_DOOR,Stay away from the open doors.,खुले दरवाजों से दूर रहें.,उघड्या दारांपासून लांब राहा.
+DO_STAY_ON,Do not step off at the next stop.,अगले स्टेशन पर मत उतरें.,पुढच्या स्टेशनला उतरू नका.
+DO_LOOK_DOWN,Look at the floor. Count nobody.,फर्श की तरफ देखें. किसी को न गिनें.,खाली जमिनीकडे पाहा. कुणालाही मोजू नका.
+TRIP_GET_OFF,Get off at %s,%s पर उतरें,%s येथे उतरा
+TRIP_LEFT,%d stops left  ·  about %d min,%d स्टेशन बाकी  ·  लगभग %d मिनट,%d स्थानके बाकी  ·  सुमारे %d मिनिटे
+TRIP_LEFT_ONE,Next stop is yours  ·  about %d min,अगला स्टेशन आपका  ·  लगभग %d मिनट,पुढचे स्टेशन तुमचे  ·  सुमारे %d मिनिटे
+TRIP_HERE,This is your stop. Get off now.,यही आपका स्टेशन है. अभी उतरें.,हेच तुमचे स्टेशन. आता उतरा.
+TRIP_DONE,%d%% of the night behind you,%d%% रात बीत चुकी,%d%% रात्र मागे पडली
+MISSION_LOST,Left behind on this train: %d of 3 found,इस ट्रेन में छूटी चीजें: 3 में से %d मिलीं,या गाडीत राहिलेल्या वस्तू: 3 पैकी %d सापडल्या
+MISSION_LOST_HINT,Something is lying on a seat in coach %02d,डिब्बा %02d की एक सीट पर कुछ पड़ा है,डबा %02d मधल्या बाकावर काहीतरी पडलंय
+MISSION_LOST_HERE,"It is in this coach, on a seat","वह इसी डिब्बे में है, एक सीट पर","ते याच डब्यात आहे, एका बाकावर"
+MISSION_LOST_DONE,You have all three. They were always yours.,तीनों मिल गईं. वे हमेशा से आपकी थीं.,तिन्ही सापडल्या. त्या कायम तुमच्याच होत्या.
+MISSION_TICKET,Show the checker your ticket  ·  T,टीसी को टिकट दिखाएं  ·  T,टीसीला तिकीट दाखवा  ·  T
+MISSION_TICKET_BLANK,He has no face. Show him nothing.,उसका चेहरा नहीं है. कुछ मत दिखाना.,त्याला चेहरा नाही. काहीही दाखवू नका.
+PROMPT_PICK_UP,[E] Pick up: %s,[E] उठाएं: %s,[E] उचला: %s
+PROMPT_READ_RULES,[E] Read the rules,[E] नियम पढ़ें,[E] नियम वाचा
+PROMPT_CLOSE,[E] Put it away,[E] वापस रखें,[E] परत ठेवा
+SAY_TC_ASK,Ticket.,टिकट.,तिकीट.
+SAY_TC_OK,Dated tomorrow. ...It is tomorrow. Fine.,कल की तारीख है. ...कल ही तो है. ठीक है.,उद्याची तारीख आहे. ...उद्याच तर आहे. ठीक.
+SAY_TC_OLD,This ran out ten years ago. Where did you get it?,यह दस साल पहले खत्म हो गया. कहां से मिला?,हे दहा वर्षांपूर्वीच संपलंय. कुठून आणलंत?
+SAY_TC_NONE,No ticket. I will remember you.,टिकट नहीं. मैं आपको याद रखूंगा.,तिकीट नाही. मी लक्षात ठेवीन.
+SAY_BLANK_TOOK,He takes your ticket. It comes back with your face on it.,वह टिकट ले लेता है. लौटता है तो उस पर आपका चेहरा है.,तो तिकीट घेतो. परत येतं तेव्हा त्यावर तुमचा चेहरा असतो.
+SAY_BLANK_LEFT,He waits. Then he forgets why he stopped.,वह रुकता है. फिर भूल जाता है क्यों रुका था.,तो थांबतो. मग का थांबलो तेच विसरतो.
+SAY_COP_1,"Side, please. Don't sleep, this is the last one.","जरा साइड. सोना मत, यह आखिरी है.","जरा बाजूला. झोपू नका, ही शेवटची आहे."
+SAY_COP_2,Twelve coaches. I count them every night. Twelve.,बारह डिब्बे. हर रात गिनता हूं. बारह.,बारा डबे. रोज रात्री मोजतो. बारा.
+SAY_COP_3,"If the fans turn backwards, walk forward. That's all I know.",पंखे उल्टे घूमें तो आगे चलो. बस इतना पता है.,पंखे उलटे फिरले तर पुढे चला. मला एवढंच माहीत.
+SAY_COP_4,Lost something? Look on the seats. People leave themselves behind.,कुछ खोया? सीटों पर देखो. लोग खुद को छोड़ जाते हैं.,काही हरवलं? बाकांवर पाहा. लोक स्वतःलाच विसरून जातात.
+SAY_COP_5,"The checker has a face. If he hasn't, he's not the checker.",टीसी का चेहरा होता है. न हो तो वह टीसी नहीं.,टीसीला चेहरा असतो. नसेल तर तो टीसी नाही.
+LOST_TIFFIN,Steel tiffin,स्टील का टिफिन,स्टीलचा डबा
+LOST_TIFFIN_BODY,"Three tiers, still warm. A note is taped to the lid: ""Dadar fast pakadna, 10:15 wali."" It is addressed to you.","तीन डिब्बे, अब भी गरम. ढक्कन पर चिट्ठी: ""दादर फास्ट पकड़ना, 10:15 वाली."" नाम आपका है.","तीन कप्पे, अजून गरम. झाकणावर चिठ्ठी: ""दादर फास्ट पकड, 10:15 ची."" नाव तुमचं आहे."
+LOST_GOT_TIFFIN,You eat standing up. You feel more awake.,आप खड़े-खड़े खाते हैं. नींद कम लगती है.,तुम्ही उभ्यानेच खाता. जरा जाग येते.
+NOTES_TITLE,YOUR NOTES,आपके नोट्स,तुमच्या नोंदी
+NOTES_RULES,The rules on the wall,दीवार पर लिखे नियम,भिंतीवरचे नियम
+NOTES_RULES_NONE,You have not read the sheet on the wall yet.,आपने दीवार का कागज अभी नहीं पढ़ा.,तुम्ही भिंतीवरचा कागद अजून वाचला नाही.
+NOTES_FOUND,Found on this train,इस ट्रेन में मिला,या गाडीत सापडलं
+NOTES_FOUND_NONE,Nothing yet.,अभी कुछ नहीं.,अजून काही नाही.
+NOTES_BROKEN,Rules broken tonight: %d,आज तोड़े गए नियम: %d,आज मोडलेले नियम: %d
+NOTES_CLOSE,J  Close,J  बंद करें,J  बंद करा
+HELP_TITLE,HOW TO PLAY,कैसे खेलें,कसे खेळायचे
+HELP_GOAL_T,Get home,घर पहुंचें,घरी पोहोचा
+HELP_GOAL_B,You are on the last local. Ride to your station and step off there. The line at the top left shows how many stops and minutes are left.,आप आखिरी लोकल में हैं. अपने स्टेशन तक जाएं और वहीं उतरें. ऊपर बाईं ओर की लाइन बचे स्टेशन और मिनट दिखाती है.,तुम्ही शेवटच्या लोकलमध्ये आहात. तुमच्या स्टेशनपर्यंत जा आणि तिथेच उतरा. वर डावीकडची रेघ उरलेली स्थानके आणि मिनिटे दाखवते.
+HELP_SLEEP_T,Stay awake,जागते रहें,जागे राहा
+HELP_SLEEP_B,"The eye at the bottom closes as you tire, fastest when you sit. If it shuts, you wake up in Coach 13. Grips, open doors, chai and water keep it open.","नीचे की आंख थकान से बंद होती है, बैठने पर सबसे तेज. बंद हुई तो आप कोच 13 में जागेंगे. हैंडल, खुला दरवाजा, चाय और पानी उसे खुला रखते हैं.","खालचा डोळा थकव्याने मिटत जातो, बसल्यावर सगळ्यात लवकर. पूर्ण मिटला तर तुम्ही डबा 13 मध्ये जागे व्हाल. कडी, उघडं दार, चहा आणि पाणी तो उघडा ठेवतात."
+HELP_WRONG_T,Notice what changes,"क्या बदला, देखें",काय बदललं ते पाहा
+HELP_WRONG_B,"When something in the coach is wrong, a card tells you what you noticed. The rules on the wall say what to do. Do it before the bar runs out.",डिब्बे में कुछ गलत हो तो एक कार्ड बताता है आपने क्या देखा. दीवार के नियम बताते हैं क्या करना है. पट्टी खत्म होने से पहले करें.,डब्यात काही चुकलं की कार्ड सांगतं तुम्हाला काय दिसलं. भिंतीवरचे नियम सांगतात काय करायचं. पट्टी संपायच्या आत करा.
+HELP_GATES_T,Move through the train,ट्रेन में आगे-पीछे जाएं,गाडीत पुढे-मागे जा
+HELP_GATES_B,The doors at both ends open when you walk up to them. Every coach has its own people. Three things left behind are waiting on seats along the way.,दोनों सिरों के दरवाजे पास जाने पर खुलते हैं. हर डिब्बे में अलग लोग हैं. रास्ते में सीटों पर तीन छूटी चीजें हैं.,दोन्ही टोकांची दारं जवळ गेल्यावर उघडतात. प्रत्येक डब्यात वेगळी माणसं आहेत. वाटेत बाकांवर तीन विसरलेल्या वस्तू आहेत.
+HELP_CONTROLS,CONTROLS,कंट्रोल,कंट्रोल
+HELP_SKIP,Skip the first-ride guide,पहली सवारी की गाइड छोड़ें,पहिल्या प्रवासाची माहिती वगळा
+HELP_BACK,Back to the train,ट्रेन में वापस,गाडीत परत
+KEY_MOVE,Walk,चलें,चाला
+KEY_LOOK,Look,देखें,पाहा
+KEY_RUN,Hurry,तेज चलें,घाई
+KEY_USE,"Use, sit, hold","इस्तेमाल, बैठें, पकड़ें","वापरा, बसा, धरा"
+KEY_PHONE,Phone,फोन,फोन
+KEY_TICKET,Ticket,टिकट,तिकीट
+KEY_TORCH,Torch,टॉर्च,टॉर्च
+KEY_BREATHE,Breathe,सांस लें,श्वास घ्या
+KEY_NOTES,Notes and rules,नोट्स और नियम,नोंदी आणि नियम
+KEY_ITEMS,"Chai, water","चाय, पानी","चहा, पाणी"
+KEY_HELP,Help,मदद,मदत
+KEY_PAUSE,Pause,रोकें,थांबवा
+KEY_CROUCH,Crouch,झुकें,वाका
+OBJ_COACH13,COACH 13  ·  Reach the far door before the lights do,कोच 13  ·  बत्तियां बुझने से पहले आखिरी दरवाजे तक पहुंचें,डबा 13  ·  दिवे विझायच्या आत शेवटच्या दारापर्यंत पोहोचा
+ITEM_CHAI,Cutting chai,कटिंग चाय,कटिंग चहा
+ITEM_WATER,Water,पानी,पाणी
+ITEM_VADA_PAV,Vada pav,वड़ा पाव,वडा पाव
+ITEM_POWER_BANK,Power bank,पावर बैंक,पॉवर बँक
+ITEM_SPARE_TICKET,Spare ticket,दूसरा टिकट,जादा तिकीट
+SET_GRAPHICS,GRAPHICS,ग्राफिक्स,ग्राफिक्स
+SET_AUDIO,AUDIO AND CONTROLS,ऑडियो और कंट्रोल,ऑडिओ आणि कंट्रोल
+SET_ACCESS,ACCESSIBILITY AND HELP,सुविधा और मदद,सुलभता आणि मदत
+SET_VOLUME,Volume,आवाज,आवाज
+SET_MOUSE,Mouse speed,माउस की गति,माउसचा वेग
+SET_SUBS,Subtitles and sound captions,सबटाइटल और ध्वनि कैप्शन,सबटायटल आणि ध्वनी मथळे
+SET_FLICKER,Reduce flicker and flashing,झिलमिलाहट कम करें,लुकलुक कमी करा
+SET_SWAY,Camera sway and head bob,कैमरे का हिलना,कॅमेरा हलणे
+SET_ARROWS,Arrow keys turn the view,ऐरो कुंजियां दृश्य घुमाएं,बाणाच्या कळांनी दृश्य फिरवा
+SET_METERS,Show the eye and heart,आंख और दिल दिखाएं,डोळा आणि हृदय दाखवा
+SET_HINTS,Tell me what to do when something is wrong,गड़बड़ी पर बताएं क्या करना है,काही चुकलं की काय करायचं ते सांगा
+SET_GUIDE,Show the first-ride guide again,पहली सवारी की गाइड फिर दिखाएं,पहिल्या प्रवासाची माहिती पुन्हा दाखवा
+SET_TITLE,SETTINGS,सेटिंग्स,सेटिंग्ज
+SET_BACK,BACK,वापस,मागे
+SET_LANGUAGE,LANGUAGE,भाषा,भाषा
+LOST_PASS,Faded season pass,पुराना सीज़न पास,जुना सीझन पास
+LOST_PASS_BODY,"CSMT to Kurla. Valid until: tomorrow. The photo is scratched cleanly off. On the back, in your handwriting: ""Night 3,653. Rule %d is the lie.""","सीएसएमटी से कुर्ला. वैधता: कल तक. फोटो पूरी तरह खुरची हुई. पीछे आपकी ही लिखावट में: ""रात 3,653. नियम %d झूठ है.""","सीएसएमटी ते कुर्ला. वैधता: उद्यापर्यंत. फोटो पूर्ण खरवडलेला. मागे तुमच्याच अक्षरात: ""रात्र 3,653. नियम %d खोटा आहे."""
+LOST_KEY,Brass cab key,पीतल की केबिन चाबी,पितळी केबिनची किल्ली
+LOST_KEY_BODY,"Stamped with a zero. No line code. It stays cold even inside your pocket, and your thumb already knows the worn side.","उस पर शून्य खुदा है. लाइन का कोड नहीं. जेब में भी ठंडी रहती है, और आपका अंगूठा घिसा हुआ हिस्सा पहले से जानता है.","तिच्यावर शून्य कोरलेलं आहे. मार्गाचा कोड नाही. खिशातही थंड राहते, आणि झिजलेली बाजू तुमच्या अंगठ्याला आधीच माहीत आहे."
+LOST_GOT_PASS,The false rule is struck out in your notes.  J,झूठा नियम आपके नोट्स में काट दिया गया है.  J,खोटा नियम तुमच्या नोंदीत खोडला आहे.  J
+LOST_GOT_KEY,"If you wake in Coach 13, the far door will not hold you.","अगर कोच 13 में जागें, तो आखिरी दरवाजा आपको नहीं रोकेगा.","डबा 13 मध्ये जागे झालात, तर शेवटचं दार तुम्हाला अडवणार नाही."
+NPC_CONSTABLE,CONSTABLE,सिपाही,शिपाई
+NPC_TC,TC,टीसी,टीसी
+HUD_CLASS,SECOND CLASS   ADULT   ×1,द्वितीय श्रेणी   वयस्क   ×1,द्वितीय वर्ग   प्रौढ   ×1
+PHONE_APP,PUDHIL STATION,पुढील स्टेशन,पुढील स्टेशन
+PHONE_NEXT,NEXT STATION,अगला स्टेशन,पुढील स्थानक
+PHONE_MESSAGES,MESSAGES,संदेश,संदेश
+PHONE_STOP_OF,stop %d of %d  ·  to %s,स्टेशन %d / %d  ·  %s तक,स्थानक %d / %d  ·  %s पर्यंत
+PHONE_TORCH_ON,Torch on  F,टॉर्च चालू  F,टॉर्च चालू  F
+PHONE_TORCH_OFF,Torch off  F,टॉर्च बंद  F,टॉर्च बंद  F
+TICKET_PUT_AWAY,T  put it away,T  वापस रखें,T  परत ठेवा
+TICKET_VALID,VALID,मान्य,वैध
+TICKET_DATE,DATE?,तारीख?,तारीख?
+PAUSE_TITLE,PAUSED,रुका हुआ,थांबवले
+PAUSE_LINE,"The train doesn't wait. But this time, it will.",ट्रेन रुकती नहीं. पर इस बार रुकेगी.,गाडी थांबत नाही. पण या वेळी थांबेल.
+CLUE_DO,What to do,क्या करें,काय करायचं
+KEYS_MOVE,W A S D  /  ↑ ↓ ← →,W A S D  /  ↑ ↓ ← →,W A S D  /  ↑ ↓ ← →
+KEYS_MOUSE,Mouse  /  touchpad,माउस  /  टचपैड,माउस  /  टचपॅड
+UI_TERMINUS,TERMINUS,आखिरी स्टेशन,शेवटचे स्थानक
+HUD_RULE_BROKEN,RULE BROKEN,नियम टूटा,नियम मोडला
+CAPTION_PHONE,[phone buzzing],[फोन की थरथराहट],[फोनची थरथर]
+ITEM_USED,Used: %s,इस्तेमाल किया: %s,वापरले: %s
+MENU_PLAY,PLAY,खेलें,खेळा
+MENU_PLAY_SUB,"CSMT → Kurla, about %d min","सीएसएमटी → कुर्ला, लगभग %d मिनट","सीएसएमटी → कुर्ला, सुमारे %d मिनिटे"
+MENU_ROUTE,CHOOSE ROUTE,रूट चुनें,मार्ग निवडा
+MENU_ROUTE_SUB,%d stations,%d स्टेशन,%d स्थानके
+MENU_HELP,HOW TO PLAY,कैसे खेलें,कसे खेळायचे
+MENU_PASS,SEASON PASS,सीज़न पास,सीझन पास
+MENU_PASS_SUB,%d nights,%d रातें,%d रात्री
+MENU_SETTINGS,SETTINGS,सेटिंग्स,सेटिंग्ज
+MENU_INTRO,WATCH THE INTRO,शुरुआत देखें,सुरुवात पाहा
+MENU_QUIT,GET OFF,उतर जाएं,उतरा
+MENU_KICKER,MUMBAI SUBURBAN  ·  LAST SERVICE,मुंबई उपनगरीय  ·  आखिरी सेवा,मुंबई उपनगरी  ·  शेवटची फेरी
+MENU_FOOT,"“Message me when you get home.”  Aai, 23:48","“घर पहुंच के मैसेज करना.”  आई, 23:48","“घरी पोहोचल्यावर मेसेज कर.”  आई, 23:48"
+MENU_HEADPHONES,headphones recommended,हेडफोन लगाएं,हेडफोन वापरा
+PASS_LINE,valid until you wake up,"जब तक आप जागते नहीं, तब तक मान्य",तुम्ही जागे होईपर्यंत वैध
+PASS_RUNS,Nights ridden,कितनी रातें,किती रात्री
+PASS_ESC,Escapes from Coach 13,कोच 13 से निकले,डबा 13 मधून सुटका
+PASS_STAMPS,Lines finished,पूरी की गई लाइनें,पूर्ण केलेले मार्ग
+PASS_LORE,Lost things found,मिली हुई चीजें,सापडलेल्या वस्तू
+PASS_ENDINGS,ENDINGS SEEN  ·  %d OF %d,देखे गए अंत  ·  %d / %d,पाहिलेले शेवट  ·  %d / %d
+ANNOUNCE_NEXT,Next station: %s,अगला स्टेशन: %s,पुढील स्थानक: %s
+SPEAKER_ANNOUNCEMENT,ANNOUNCEMENT,घोषणा,उद्घोषणा
+CAP_POWER_CUT,[the lights go out],[बत्तियां बुझ गईं],[दिवे गेले]
+CAP_DOOR_LOCKED,"[handle rattles, locked]","[हैंडल खड़खड़ाया, बंद है]","[हँडल खडखडले, बंद आहे]"
+CAP_WHISTLE,"[guard's whistle, train leaving]","[गार्ड की सीटी, ट्रेन छूट रही है]","[गार्डची शिट्टी, गाडी सुटते आहे]"
+CAP_HORN_ONE,"[horn, one long]","[हॉर्न, एक लंबा]","[हॉर्न, एक लांब]"
+CAP_HORN_TWO,"[horn, two long]","[हॉर्न, दो लंबे]","[हॉर्न, दोन लांब]"
+CAP_CHAIN,"[alarm chain, brakes]","[चेन खिंची, ब्रेक लगे]","[साखळी ओढली, ब्रेक लागले]"
+CAP_WHISPER,"[whispering, very close]","[फुसफुसाहट, बहुत पास]","[कुजबुज, अगदी जवळ]"
+CAP_THUNDER,[distant thunder],[दूर बादल गरजे],[दूरवर गडगडाट]
+FILM_AAI_1,Did you eat?,खाना खाया क्या?,जेवलास का?
+FILM_AAI_2,"It's getting late. You'll make the last train, na?",देर हो रही है। आख़िरी ट्रेन मिल जाएगी ना?,उशीर होतोय. शेवटची गाडी मिळेल ना?
+FILM_AAI_3,Message me when you reach home.,घर पहुँचकर मैसेज करना।,घरी पोहोचल्यावर मेसेज कर.
+FILM_SEEN,Seen 23:48,देखा गया 23:48,पाहिले 23:48
+FILM_OVERTIME,"00:21. Overtime, again.",00:21. आज फिर ओवरटाइम।,00:21. आज पुन्हा ओव्हरटाइम.
+FILM_APP_LOW,9%  ·  PUDHIL STATION,9%  ·  पुढील स्टेशन,9%  ·  पुढील स्टेशन
+FILM_APP,PUDHIL STATION,पुढील स्टेशन,पुढील स्टेशन
+FILM_APP_LAST,Last train from {ORIGIN}: 00:34. Walk time 11 min.,{ORIGIN} से आख़िरी ट्रेन: 00:34. पैदल 11 मिनट।,{ORIGIN} हून शेवटची गाडी: 00:34. चालत 11 मिनिटे.
+FILM_LAMPS,"Behind you, the street lamps go out. One by one.",पीछे सड़क की बत्तियाँ बुझ रही हैं। एक-एक करके।,मागे रस्त्यावरचे दिवे विझत आहेत. एकामागून एक.
+FILM_DOG,A stray dog follows you as far as the gate.,एक आवारा कुत्ता फाटक तक साथ आता है।,एक भटका कुत्रा गेटपर्यंत सोबत येतो.
+FILM_WINDOW,The window is shut. The machine still works.,खिड़की बंद है। मशीन अब भी चल रही है।,खिडकी बंद आहे. मशीन अजून चालू आहे.
+FILM_TICKET,"SECOND CLASS   ADULT   ×1
+
+FROM  {ORIGIN}
+TO    {DEST}
+DATE  {DATE}
+FARE  ₹ 10.00","SECOND CLASS   ADULT   ×1
+
+FROM  {ORIGIN}
+TO    {DEST}
+DATE  {DATE}
+FARE  ₹ 10.00","SECOND CLASS   ADULT   ×1
+
+FROM  {ORIGIN}
+TO    {DEST}
+DATE  {DATE}
+FARE  ₹ 10.00"
+FILM_DEPARTED,00:34  {ORIGIN} → {DEST}  ·  DEPARTED,00:34  {ORIGIN} → {DEST}  ·  निकल गई,00:34  {ORIGIN} → {DEST}  ·  सुटली
+FILM_CHAIWALA,CHAIWALA,चायवाला,चहावाला
+FILM_GO_HOME,"The last train has left, child. Go home.","आख़िरी गाड़ी निकल गई, बेटा। घर जाओ।","शेवटची गाडी गेली, बाळा. घरी जा."
+FILM_RAIN_STOPS,The rain stops. All at once. Completely.,बारिश रुक जाती है। एकदम। पूरी तरह।,पाऊस थांबतो. एकदम. पूर्णपणे.
+FILM_TRAIN,A train is coming. On platform zero. With no horn.,एक ट्रेन आ रही है। प्लैटफ़ॉर्म शून्य पर। बिना हॉर्न के।,एक गाडी येत आहे. प्लॅटफॉर्म शून्यवर. हॉर्न न देता.
+FILM_PA,ANNOUNCEMENT,उद्घोषणा,उद्घोषणा
+FILM_PA_LINE,The train arriving on platform number zero… will stop at all stations.,प्लैटफ़ॉर्म नंबर शून्य पर आने वाली गाड़ी… सभी स्टेशनों पर रुकेगी।,प्लॅटफॉर्म क्रमांक शून्य वर येणारी गाडी… सर्व स्थानकांवर थांबेल.
+FILM_DOORS,"Its doors, like all Mumbai locals, are open.","इसके दरवाज़े, हर मुंबई लोकल की तरह, खुले हैं।","तिचे दरवाजे, प्रत्येक मुंबई लोकलसारखे, उघडे आहेत."
+FILM_BOARD,Board the train,ट्रेन में चढ़ें,गाडीत चढा
+FILM_WALK_AWAY,Walk away,वापस जाएँ,परत जा
+FILM_SKIP,skip,छोड़ें,वगळा
+END_KICK_GOOD,You made it home,आप घर पहुंच गए,तुम्ही घरी पोहोचलात
+END_KICK_BAD,The night kept you,रात ने आपको रख लिया,रात्रीने तुम्हाला ठेवून घेतलं
+END_KICK_NEUTRAL,The night ran out,रात खत्म हो गई,रात्र संपली
+END_GHAR_HINT,"There are other lines, and other nights.","और भी लाइनें हैं, और भी रातें.","अजून लाइन आहेत, अजून रात्री आहेत."
+END_CARSHED_HINT,"Next time: when the top left says this is your stop, step off before the whistle.",अगली बार: ऊपर बाईं ओर आपका स्टेशन लिखा आए तो सीटी से पहले उतर जाएं.,पुढच्या वेळी: वर डावीकडे तुमचं स्टेशन दिसलं की शिट्टीआधी उतरा.
+END_PASS_HOLDER_HINT,"Next time: keep the eye open. Hold a grip, stand in the doorway, drink your chai. In Coach 13, run for the far door.","अगली बार: आंख खुली रखें. हैंडल पकड़ें, दरवाजे पर खड़े हों, चाय पिएं. डिब्बा 13 में दूर वाले दरवाजे तक दौड़ें.","पुढच्या वेळी: डोळा उघडा ठेवा. कडी धरा, दारात उभे राहा, चहा प्या. डबा 13 मध्ये लांबच्या दाराकडे धावा."
+END_FIRST_LOCAL_HINT,Next time: waste fewer hours. Every fall into Coach 13 costs half an hour of night.,अगली बार: कम समय गंवाएं. डिब्बा 13 में हर बार आधी रात का आधा घंटा जाता है.,पुढच्या वेळी: वेळ कमी घालवा. डबा 13 मध्ये प्रत्येक वेळी अर्धा तास जातो.
+END_GHOST_PLATFORM_HINT,"Next time: if you step out before your stop, be back inside before the whistle.",अगली बार: अपने स्टेशन से पहले उतरें तो सीटी से पहले वापस चढ़ जाएं.,पुढच्या वेळी: तुमच्या स्टेशनाआधी उतरलात तर शिट्टीआधी परत चढा.
+END_MESSAGE,"Reached home, Aai.","घर सही-सलामत, आई.","घरी सुखरूप, आई."
+END_STAT_ROUTE,Tonight's ride,आज की यात्रा,आजचा प्रवास
+END_STAT_STOPS,Stops ridden,पार किए स्टेशन,पार केलेली स्थानके
+END_STAT_TIME,Time on the train,ट्रेन में समय,गाडीतला वेळ
+END_STAT_LOST,Lost things found,मिली खोई चीजें,सापडलेल्या हरवलेल्या वस्तू
+END_STAT_RULES,Rules broken,टूटे नियम,मोडलेले नियम
+END_STAT_FOUND,Endings seen,देखे गए अंत,पाहिलेले शेवट
+END_OF,%d of %d,%d / %d,%d / %d
+END_AGAIN,Ride again,फिर सफर करें,पुन्हा प्रवास
+END_MENU,Main menu,मुख्य मेनू,मुख्य मेनू
+TRIP_HOME,You are home. Follow the dog to the stairs.,आप घर पहुंच गए. कुत्ते के पीछे सीढ़ियों तक जाएं.,तुम्ही घरी पोहोचलात. कुत्र्यामागे जिन्यापर्यंत जा.
+END_ROUTE,Choose another route,दूसरा रास्ता चुनें,दुसरा मार्ग निवडा
+MAP_TITLE,MUMBAI SUBURBAN NETWORK,मुंबई उपनगरीय नेटवर्क,मुंबई उपनगरीय जाळे
+MAP_FROM,FROM,कहां से,कुठून
+MAP_TO,TO,कहां तक,कुठे
+MAP_SLOW,SLOW  ·  all stations,धीमी  ·  सभी स्टेशन,धीमी  ·  सर्व स्थानके
+MAP_FAST,FAST  ·  [F],तेज  ·  [F],जलद  ·  [F]
+MAP_RATING,HOW HARD,कितनी कठिन,किती अवघड
+MAP_BOARD,BOARD THE 00:34  ↵,00:34 में चढ़ें  ↵,00:34 मध्ये चढा  ↵
+MAP_HINT,"Click a station to set  %s   ·   wheel to zoom, drag to pan","स्टेशन पर क्लिक करें: %s   ·   व्हील से ज़ूम, खींचकर घुमाएं","स्थानकावर क्लिक करा: %s   ·   व्हीलने झूम, ओढून हलवा"
+MAP_NONE,No train tonight,आज कोई ट्रेन नहीं,आज गाडी नाही
+MAP_NONE_SUB,Pick two different stations.,दो अलग स्टेशन चुनें.,दोन वेगळी स्थानके निवडा.
+MAP_STATS,%d stops    %.1f km    changes: %d    about %d min to play,%d स्टेशन    %.1f किमी    बदलाव: %d    खेल लगभग %d मिनट,%d स्थानके    %.1f किमी    बदल: %d    खेळ सुमारे %d मिनिटे
+RATING_0,Awake  ·  easy,जागता  ·  आसान,जागा  ·  सोपे
+RATING_1,Tired  ·  a fair night,थका हुआ  ·  ठीक-ठाक रात,थकलेला  ·  बरी रात्र
+RATING_2,Sleepy  ·  hard,नींद  ·  कठिन,झोपाळू  ·  अवघड
+RATING_3,Deep sleep  ·  very hard,गहरी नींद  ·  बहुत कठिन,गाढ झोप  ·  फार अवघड
+RATING_4,Coach 13  ·  the worst night,तेरहवां डिब्बा  ·  सबसे बुरी रात,तेरावा डबा  ·  सर्वात वाईट रात्र
+TICKET_HEAD,MUMBAI SUBURBAN  ·  UNRESERVED,मुंबई उपनगरीय  ·  अनारक्षित,मुंबई उपनगरीय  ·  अनारक्षित
+MAP_SUB,plan tonight's ride home,आज रात घर का सफर चुनें,आज रात्रीचा घरचा प्रवास ठरवा
+MAP_SWAP,swap,अदला-बदली,अदलाबदल
+UI_PROMPT_LET_GO,[E] Let go,[E] छोड़ें,[E] सोडा
+PROMPT_CHAI,"[E] Cutting chai, ₹10","[E] कटिंग चाय, ₹10","[E] कटिंग चहा, ₹10"
+SAY_CHAI_1,"Ten rupees. Drink it standing. When the guard whistles, run.",दस रुपये. खड़े-खड़े पीजिए. गार्ड की सीटी बजे तो दौड़िए.,दहा रुपये. उभ्यानेच प्या. गार्डची शिट्टी वाजली की पळा.
+SAY_CHAI_2,"You again. No, we have not met. I say that to everyone.","फिर आप. नहीं, हम मिले नहीं हैं. मैं सबसे यही कहता हूं.","परत तुम्ही. नाही, आपण भेटलो नाही. मी सगळ्यांना हेच म्हणतो."
+SAY_CHAI_3,It helps less every time. Everyone notices around the third glass.,हर बार असर कम होता है. तीसरे गिलास तक सबको पता चल जाता है.,दर वेळी असर कमी होतो. तिसऱ्या ग्लासला सगळ्यांना कळतं.
+SAY_CHAI_4,I have been closing for years. There is always one more train.,मैं बरसों से दुकान बंद कर रहा हूं. हमेशा एक और गाड़ी आ जाती है.,मी कित्येक वर्षं दुकान बंद करतोय. नेहमी अजून एक गाडी येते.

@@ -24,15 +24,15 @@
       "counters": ["hold_still", "stand_at_halt"]
     },
     {
-      "id": "ent_hawker",
-      "scene": "res://scenes/entities/hawker.tscn",
+      "id": "ent_constable",
+      "scene": "res://scenes/entities/constable.tscn",
       "min_rating": 0,
-      "max_per_run": 2,
-      "perception": { "sight_range_m": 6.0, "sight_fov_deg": 110.0, "hears_running": false, "attracted_by_phone_light": false },
+      "max_per_run": 3,
+      "perception": { "sight_range_m": 8.0, "sight_fov_deg": 120.0, "hears_running": true, "attracted_by_phone_light": false },
       "speed_mps": { "walk": 0.95, "follow": 1.0 },
-      "states": ["idle", "patrol", "offer", "act"],
-      "act": "steal_battery",
-      "counters": ["trade", "decline_once"]
+      "states": ["idle", "patrol", "speak"],
+      "act": "none",
+      "counters": ["let_him_pass", "answer_him"]
     },
     {
       "id": "ent_darwaza_wala",

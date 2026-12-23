@@ -15,6 +15,8 @@ Design notes
 """
 from __future__ import annotations
 
+import sys
+
 import argparse
 import shutil
 import subprocess
@@ -831,4 +833,8 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    # Kept for reference: it would write over the assets that tools/build_audio.py and tools/build_score.py make now.
+    if "--force" not in sys.argv:
+        raise SystemExit("Superseded by tools/build_audio.py and tools/build_score.py. Add --force to run it anyway.")
+    sys.argv.remove("--force")
     main()

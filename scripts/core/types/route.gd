@@ -14,15 +14,5 @@ var night_rating: int = 0
 
 
 ## Returns the human-readable Night Rating title.
-func get_rating_label() -> String:
-	match night_rating:
-		0:
-			return "Jaagta (Awake)"
-		1:
-			return "Thaka Hua (Tired)"
-		2:
-			return "Neend (Sleep)"
-		3:
-			return "Gehri Neend (Deep Sleep)"
-		_:
-			return "Terahwa Dabba"
+func get_rating_key() -> String:
+	return "RATING_%d" % clampi(night_rating, 0, 4)

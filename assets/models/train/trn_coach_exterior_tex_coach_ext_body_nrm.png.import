@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bng807ysaqn2e"
-path="res://.godot/imported/trn_coach_exterior_tex_coach_ext_body_nrm.png-cd65b8dc1c1a1cddcc2e3a18a9b239fc.ctex"
+path.s3tc="res://.godot/imported/trn_coach_exterior_tex_coach_ext_body_nrm.png-cd65b8dc1c1a1cddcc2e3a18a9b239fc.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "5ff8e3c350a46904657229f90bd0b30c"
@@ -14,18 +15,18 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/train/trn_coach_exterior_tex_coach_ext_body_nrm.png"
-dest_files=["res://.godot/imported/trn_coach_exterior_tex_coach_ext_body_nrm.png-cd65b8dc1c1a1cddcc2e3a18a9b239fc.ctex"]
+dest_files=["res://.godot/imported/trn_coach_exterior_tex_coach_ext_body_nrm.png-cd65b8dc1c1a1cddcc2e3a18a9b239fc.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
@@ -43,4 +44,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

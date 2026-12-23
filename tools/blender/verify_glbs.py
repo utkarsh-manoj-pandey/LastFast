@@ -4,10 +4,40 @@ from __future__ import annotations
 
 import json
 import struct
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 MODELS_DIR = ROOT / "assets/models"
+
+
+# Triangle budgets from specs.md §10.3. The first matching prefix wins.
+BUDGETS: list[tuple[str, int]] = [
+    ("trn_coach_interior", 100_000),
+    ("trn_coach_exterior", 15_000),
+    ("trn_coach_13_overlay", 5_000),
+    ("trn_cab_front", 5_000),
+    ("trn_", 1_500),
+    ("env_station", 55_000),
+    ("env_hero_", 80_000),
+    ("env_", 3_000),
+    ("scn_", 15_000),
+    ("chr_dog", 7_500),
+    ("chr_", 12_000),
+    ("prop_", 300),
+]
+
+# Replaced by the photo-real set; no scene, script or data file loads these any more.
+RETIRED: tuple[str, ...] = ("chr_hawker", "chr_passenger_", "env_")
+STILL_USED: tuple[str, ...] = ("env_station",)
+
+
+def budget_for(stem: str) -> int:
+    return next(limit for prefix, limit in BUDGETS if stem.startswith(prefix))
+
+
+def is_retired(stem: str) -> bool:
+    return stem.startswith(RETIRED) and stem not in STILL_USED
 
 
 def inspect_glb(path: Path) -> dict:
@@ -36,27 +66,7 @@ def inspect_glb(path: Path) -> dict:
     node_names = [n.get("name", "") for n in doc.get("nodes", [])]
     has_col = any("-col" in n for n in node_names)
 
-    stem = path.stem
-    if stem == "trn_coach_interior":
-        budget = 25000
-    elif stem == "trn_coach_13_overlay":
-        budget = 3000
-    elif stem == "trn_coach_exterior":
-        budget = 15000
-    elif stem.startswith("trn_"):
-        budget = 1500
-    elif stem.startswith("prop_"):
-        budget = 300
-    elif stem.startswith("chr_passenger"):
-        budget = 2500
-    elif stem.startswith("chr_"):
-        budget = 5000
-    elif stem.startswith("env_hero_"):
-        budget = 80000
-    elif stem.startswith("env_seg_"):
-        budget = 3000
-    else:
-        budget = 1500
+    budget = budget_for(path.stem)
 
     return {
         "file": str(path.relative_to(ROOT)),
@@ -72,36 +82,39 @@ def inspect_glb(path: Path) -> dict:
 
 def main() -> None:
     glbs = sorted(MODELS_DIR.rglob("*.glb"))
-    rows = [inspect_glb(p) for p in glbs]
-    failed = [r for r in rows if not r["pass"]]
+    live = [inspect_glb(p) for p in glbs if not is_retired(p.stem)]
+    old = [inspect_glb(p) for p in glbs if is_retired(p.stem)]
+    failed = [r for r in live if not r["pass"]]
+    lines = [
+        "# LAST FAST: 3D asset manifest",
+        "",
+        "Written by `tools/blender/verify_glbs.py`. Do not edit by hand.",
+        "",
+        f"- **Models the game loads:** {len(live)} ({sum(r['size_kb'] for r in live) / 1024.0:.1f} MB)",
+        f"- **Over their triangle budget:** {len(failed)}",
+        f"- **Retired, still in the repository:** {len(old)} ({sum(r['size_kb'] for r in old) / 1024.0:.1f} MB)",
+        "",
+        "Every model is built by a script in `tools/blender/` and saved next to its editable `.blend` in",
+        "`source_assets/blender/`. `python3 tools/blender/build_all.py --list` shows which script makes what.",
+        "",
+        "## Models in the game",
+        "| Asset | Triangles | Budget | Status | Materials | Collision | Size (KB) |",
+        "|---|---:|---:|:---:|---:|:---:|---:|",
+    ]
+    for r in live:
+        lines.append(
+            f"| `{r['file']}` | {r['tris']} | {r['budget']} | {'OK' if r['pass'] else 'OVER'} | {r['materials']} | {'Yes' if r['has_col'] else '-'} | {r['size_kb']} |"
+        )
+    if old:
+        lines += ["", "## Retired models", "Replaced by the set above and loaded by nothing.", ""]
+        lines += [f"- `{r['file']}`" for r in old]
     out_md = ROOT / "docs/assets_manifest.md"
     out_md.parent.mkdir(parents=True, exist_ok=True)
-    lines = [
-        "# LAST FAST — 3D Asset Manifest",
-        "",
-        f"Audited **{len(rows)}** glTF Binary (`.glb`) assets exported from Blender (`source_assets/blender/*.blend`) against `specs.md §10.3` budgets.",
-        f"- **Total GLB size on disk:** {sum(r['size_kb'] for r in rows) / 1024.0:.2f} MB",
-        f"- **Budget failures:** {len(failed)}",
-        "",
-        "## Source `.blend` Master Files (`source_assets/blender/`)",
-        "- `last_fast_master.blend` — unified Harbour night station showcase (coach + platform + characters + props)",
-        "- `coach_interior.blend` — Mumbai local interior, Coach 13 overlay, exterior EMU shell, fan rotor, grab strap",
-        "- `station_kit.blend` — all 24 modular station kit pieces (10 m / 0.5 m grid, bottom-centre pivots)",
-        "- `biomes_exterior.blend` — 12 exterior biome scroll segments (18 m) + hero Victorian-Gothic terminus bay",
-        "- `characters_props.blend` — 10 characters/entities + 15 small props",
-        "",
-        "## Exported `.glb` Assets",
-        "| Asset | Tris | Budget | Status | Materials | Images | `-col` | Size (KB) |",
-        "|---|---:|---:|:---:|---:|---:|:---:|---:|",
-    ]
-    for r in rows:
-        lines.append(
-            f"| `{r['file']}` | {r['tris']} | {r['budget']} | {'OK' if r['pass'] else 'OVER'} | {r['materials']} | {r['embedded_images']} | {'Yes' if r['has_col'] else '—'} | {r['size_kb']} |"
-        )
     out_md.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print(f"Audited {len(rows)} GLBs ({len(failed)} over budget). Total size: {sum(r['size_kb'] for r in rows)/1024.0:.2f} MB")
+    print(f"Audited {len(live)} models in use, {len(failed)} over budget; {len(old)} retired")
     for f in failed:
-        print("OVER BUDGET:", f)
+        print("OVER BUDGET:", f["file"], f["tris"], ">", f["budget"])
+    sys.exit(1 if failed else 0)
 
 
 if __name__ == "__main__":

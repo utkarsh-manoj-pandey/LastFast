@@ -62,12 +62,16 @@ var graphics_preset: StringName = &"low"
 var reduce_flicker: bool = false
 var camera_sway_enabled: bool = true
 var subtitles_enabled: bool = true
-var show_meter_icons: bool = false
+var show_meter_icons: bool = true
+## Clue cards also say what to do about it.
+var show_hints: bool = true
 var locale_code: String = "en"
 var master_volume: float = 0.85
 var voice_volume: float = 1.0
 var mouse_sensitivity: float = 0.0022
 var vsync_enabled: bool = true
+## Laptop scheme: ← → turn the view instead of side-stepping.
+var arrow_keys_turn: bool = false
 
 
 func _ready() -> void:
@@ -116,6 +120,8 @@ func load_settings() -> void:
 	var err: Error = cfg.load(SETTINGS_PATH)
 	if err != OK:
 		graphics_preset = detect_default_preset()
+		if OS.get_locale_language() in ["hi", "mr"]:
+			locale_code = OS.get_locale_language()
 		save_settings()
 		return
 	graphics_preset = StringName(str(cfg.get_value("graphics", "preset", String(detect_default_preset()))))
@@ -123,11 +129,20 @@ func load_settings() -> void:
 	reduce_flicker = bool(cfg.get_value("accessibility", "reduce_flicker", false))
 	camera_sway_enabled = bool(cfg.get_value("accessibility", "camera_sway", true))
 	subtitles_enabled = bool(cfg.get_value("accessibility", "subtitles", true))
-	show_meter_icons = bool(cfg.get_value("accessibility", "show_meter_icons", false))
+	show_meter_icons = bool(cfg.get_value("accessibility", "show_vitals", true))
+	show_hints = bool(cfg.get_value("accessibility", "show_hints", true))
 	locale_code = str(cfg.get_value("general", "locale", "en"))
 	master_volume = float(cfg.get_value("audio", "master_volume", 0.85))
 	voice_volume = float(cfg.get_value("audio", "voice_volume", 1.0))
 	mouse_sensitivity = float(cfg.get_value("controls", "mouse_sensitivity", 0.0022))
+	arrow_keys_turn = bool(cfg.get_value("controls", "arrow_keys_turn", false))
+
+
+## Switches the language of everything shown from now on, and remembers it.
+func set_language(code: String) -> void:
+	locale_code = code
+	TranslationServer.set_locale(code)
+	save_settings()
 
 
 ## Persists current settings to user://settings.cfg.
@@ -136,9 +151,11 @@ func save_settings() -> void:
 	cfg.set_value("graphics", "preset", String(graphics_preset))
 	cfg.set_value("graphics", "vsync", vsync_enabled)
 	cfg.set_value("accessibility", "reduce_flicker", reduce_flicker)
+	cfg.set_value("controls", "arrow_keys_turn", arrow_keys_turn)
 	cfg.set_value("accessibility", "camera_sway", camera_sway_enabled)
 	cfg.set_value("accessibility", "subtitles", subtitles_enabled)
-	cfg.set_value("accessibility", "show_meter_icons", show_meter_icons)
+	cfg.set_value("accessibility", "show_vitals", show_meter_icons)
+	cfg.set_value("accessibility", "show_hints", show_hints)
 	cfg.set_value("general", "locale", locale_code)
 	cfg.set_value("audio", "master_volume", master_volume)
 	cfg.set_value("audio", "voice_volume", voice_volume)

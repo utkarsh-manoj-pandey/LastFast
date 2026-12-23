@@ -6,8 +6,12 @@ signal anomaly_effect_requested(anomaly_def: Dictionary, active: bool)
 
 var active_anomalies: Array[Dictionary] = []
 var pending_anomalies: Array[Dictionary] = []
+## While true nothing new goes wrong (the first ride's lesson is still being given).
+var held: bool = false
 var _cooldowns: Dictionary = {}
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
+var _pending_s: float = 0.0
+var _pending_apply_s: float = 14.0
 
 
 ## Initializes the director with the run's dedicated anomaly RNG stream.
@@ -16,10 +20,13 @@ func setup(rng: RandomNumberGenerator) -> void:
 	active_anomalies.clear()
 	pending_anomalies.clear()
 	_cooldowns.clear()
+	_pending_apply_s = GameData.get_balance("guide", "pending_apply_s", 14.0)
 
 
 ## Picks anomalies for the newly started riding segment (specs §8.6).
 func on_segment_started(night_rating: int, neend: float, dhadkan: float) -> void:
+	if held:
+		return
 	for k_var: Variant in _cooldowns.keys():
 		var k: String = str(k_var)
 		var rem: int = int(_cooldowns[k]) - 1
@@ -52,10 +59,19 @@ func on_blink() -> void:
 	_activate(next_anom)
 
 
+## The player has just walked into another coach: whatever was waiting is already there.
+func flush_pending() -> void:
+	if not held and not pending_anomalies.is_empty():
+		_activate(pending_anomalies.pop_front() as Dictionary)
+
+
 ## Ticks timers on active anomalies and escalates ignored ones.
 func tick(delta: float, force_apply_pending: bool) -> void:
-	if force_apply_pending and not pending_anomalies.is_empty():
-		_activate(pending_anomalies.pop_front())
+	# Changes wait for a blink; an alert player who never blinks still gets them after a while.
+	_pending_s = _pending_s + delta if not pending_anomalies.is_empty() else 0.0
+	if not pending_anomalies.is_empty() and (force_apply_pending or _pending_s >= _pending_apply_s):
+		_pending_s = 0.0
+		_activate(pending_anomalies.pop_front() as Dictionary)
 
 	for i: int in range(active_anomalies.size() - 1, -1, -1):
 		var entry: Dictionary = active_anomalies[i]
@@ -83,6 +99,22 @@ func try_resolve_with_action(action: String) -> bool:
 			Events.anomaly_resolved.emit(str(def["id"]), true)
 			resolved_any = true
 	return resolved_any
+
+
+## The alarm chain: the train stops dead and so does everything that was wrong with it.
+func resolve_all() -> void:
+	pending_anomalies.clear()
+	while not active_anomalies.is_empty():
+		var def: Dictionary = active_anomalies.pop_back()["def"] as Dictionary
+		anomaly_effect_requested.emit(def, false)
+		Events.anomaly_resolved.emit(str(def["id"]), true)
+
+
+## Falling asleep wipes the slate: every effect stops, with neither praise nor blame.
+func clear() -> void:
+	pending_anomalies.clear()
+	while not active_anomalies.is_empty():
+		anomaly_effect_requested.emit(active_anomalies.pop_back()["def"] as Dictionary, false)
 
 
 ## Returns true if a specific anomaly id is currently active.

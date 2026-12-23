@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://clofntfpfagvk"
-path="res://.godot/imported/env_fob_span_10m_tex_platform_slab_orm.png-f8ec821b7dc2039dcb2354f61b453d51.ctex"
+path.s3tc="res://.godot/imported/env_fob_span_10m_tex_platform_slab_orm.png-f8ec821b7dc2039dcb2354f61b453d51.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "455d39704d8e30103804d5ef8e8ebdae"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/env/env_fob_span_10m_tex_platform_slab_orm.png"
-dest_files=["res://.godot/imported/env_fob_span_10m_tex_platform_slab_orm.png-f8ec821b7dc2039dcb2354f61b453d51.ctex"]
+dest_files=["res://.godot/imported/env_fob_span_10m_tex_platform_slab_orm.png-f8ec821b7dc2039dcb2354f61b453d51.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -43,4 +44,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

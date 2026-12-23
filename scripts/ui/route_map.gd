@@ -79,7 +79,7 @@ func _build_ui() -> void:
 	om.add_theme_constant_override("margin_top", 16)
 	om.add_child(overlay)
 	map_box.add_child(om)
-	overlay.add_child(UiTheme.label("MUMBAI SUBURBAN NETWORK", 13, UiTheme.TEXT_FAINT, UiTheme.FONT_BOLD))
+	overlay.add_child(UiTheme.label(tr("MAP_TITLE"), 13, UiTheme.TEXT_FAINT, UiTheme.FONT_BOLD))
 	_hint = UiTheme.label("", 15, UiTheme.TEXT_DIM, UiTheme.FONT_MEDIUM)
 	overlay.add_child(_hint)
 	var legend: HFlowContainer = HFlowContainer.new()
@@ -120,25 +120,25 @@ func _build_ui() -> void:
 	app.add_child(dot)
 	app.add_child(UiTheme.label("  PUDHIL STATION", 15, UiTheme.AMBER, UiTheme.FONT_BOLD))
 	col.add_child(app)
-	col.add_child(UiTheme.label("पुढील स्टेशन  ·  plan tonight's ride home", 13, UiTheme.TEXT_FAINT))
+	col.add_child(UiTheme.label("पुढील स्टेशन  ·  " + tr("MAP_SUB"), 13, UiTheme.TEXT_FAINT))
 
 	_origin_opt = _station_picker()
 	_dest_opt = _station_picker()
-	col.add_child(_field("FROM", _origin_opt))
+	col.add_child(_field(tr("MAP_FROM"), _origin_opt))
 	var swap: Button = Button.new()
-	swap.text = "⇅  swap"
+	swap.text = "⇅  " + tr("MAP_SWAP")
 	swap.flat = true
 	swap.add_theme_font_size_override("font_size", 13)
 	swap.size_flags_horizontal = Control.SIZE_SHRINK_END
 	swap.pressed.connect(_swap)
 	col.add_child(swap)
-	col.add_child(_field("TO", _dest_opt))
+	col.add_child(_field(tr("MAP_TO"), _dest_opt))
 
 	var modes: HBoxContainer = HBoxContainer.new()
 	modes.add_theme_constant_override("separation", 6)
 	var grp: ButtonGroup = ButtonGroup.new()
-	_mode_slow = _mode_button("SLOW  ·  all stations", grp, false)
-	_mode_fast = _mode_button("FAST  ·  [F]", grp, true)
+	_mode_slow = _mode_button(tr("MAP_SLOW"), grp, false)
+	_mode_fast = _mode_button(tr("MAP_FAST"), grp, true)
 	modes.add_child(_mode_slow)
 	modes.add_child(_mode_fast)
 	col.add_child(modes)
@@ -158,7 +158,7 @@ func _build_ui() -> void:
 
 	var rating_row: HBoxContainer = HBoxContainer.new()
 	rating_row.add_theme_constant_override("separation", 5)
-	rating_row.add_child(UiTheme.label("NIGHT RATING  ", 12, UiTheme.TEXT_FAINT, UiTheme.FONT_BOLD))
+	rating_row.add_child(UiTheme.label(tr("MAP_RATING") + "  ", 12, UiTheme.TEXT_FAINT, UiTheme.FONT_BOLD))
 	for i: int in range(RATING_PIPS):
 		var pip: ColorRect = ColorRect.new()
 		pip.custom_minimum_size = Vector2(22.0, 6.0)
@@ -180,12 +180,12 @@ func _build_ui() -> void:
 
 	var btns: HBoxContainer = HBoxContainer.new()
 	btns.add_theme_constant_override("separation", 10)
-	var back: Button = UiTheme.menu_button("BACK")
+	var back: Button = UiTheme.menu_button(tr("SET_BACK"))
 	back.custom_minimum_size = Vector2(110.0, 54.0)
 	back.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	back.pressed.connect(func() -> void: SceneRouter.change_to("res://scenes/menu/main_menu.tscn"))
 	btns.add_child(back)
-	_board_btn = UiTheme.menu_button("BOARD THE 00:34  ↵", true)
+	_board_btn = UiTheme.menu_button(tr("MAP_BOARD"), true)
 	_board_btn.custom_minimum_size = Vector2(0.0, 54.0)
 	_board_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_board_btn.alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -277,7 +277,7 @@ func _refresh_route() -> void:
 		return
 	var from_c: String = _codes[_origin_opt.selected]
 	var to_c: String = _codes[_dest_opt.selected]
-	_hint.text = "Click a station to set  %s" % ("FROM" if _pick_origin_next else "TO") + "   ·   wheel to zoom, drag to pan"
+	_hint.text = tr("MAP_HINT") % tr("MAP_FROM" if _pick_origin_next else "MAP_TO")
 	var mode: StringName = &"fast" if _fast else &"slow"
 	var pref: String = "HB" if from_c == "CSMT" and to_c == "CLA" else ""
 	_current_route = Network.find_route(from_c, to_c, mode, pref) if from_c != to_c else null
@@ -285,8 +285,8 @@ func _refresh_route() -> void:
 		c.queue_free()
 	if _current_route == null:
 		_map.set_route(PackedStringArray(), from_c, to_c)
-		_headline.text = "No train tonight"
-		_sub_headline.text = "Pick two different stations."
+		_headline.text = tr("MAP_NONE")
+		_sub_headline.text = tr("MAP_NONE_SUB")
 		_stats.text = ""
 		_rating_label.text = ""
 		for p: ColorRect in _rating_pips:
@@ -299,14 +299,12 @@ func _refresh_route() -> void:
 	var mr_from: String = str((Network.get_station(from_c).get("name", {}) as Dictionary).get("mr", ""))
 	var mr_to: String = str((Network.get_station(to_c).get("name", {}) as Dictionary).get("mr", ""))
 	_sub_headline.text = "%s  →  %s" % [mr_from, mr_to]
-	_stats.text = "%2d stops   %5.1f km   ~%d min   %d change%s" % [
-		maxi(0, _current_route.all_stops.size() - 1), _current_route.total_km,
-		int(round(_current_route.total_timetable_min)), _current_route.transfer_count,
-		"" if _current_route.transfer_count == 1 else "s"]
+	_stats.text = tr("MAP_STATS") % [maxi(0, _current_route.all_stops.size() - 1), _current_route.total_km,
+		_current_route.transfer_count, JourneyDirector.play_minutes(_current_route)]
 	var rating: int = clampi(_current_route.night_rating, 0, RATING_PIPS)
 	for i: int in range(RATING_PIPS):
 		_rating_pips[i].color = (UiTheme.DANGER if rating >= 3 else UiTheme.AMBER) if i <= rating else Color(0.15, 0.18, 0.22)
-	_rating_label.text = "  " + _current_route.get_rating_label()
+	_rating_label.text = "  " + tr(_current_route.get_rating_key())
 	_fill_stops()
 
 

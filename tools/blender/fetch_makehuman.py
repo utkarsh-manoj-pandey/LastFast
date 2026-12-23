@@ -27,7 +27,7 @@ def _get(url: str, dest: Path) -> None:
         return
     dest.parent.mkdir(parents=True, exist_ok=True)
     print("fetch", url, flush=True)
-    req = urllib.request.Request(url, headers={"User-Agent": "lastfast-asset-fetch"})
+    req = urllib.request.Request(url, headers={"User-Agent": "asset-fetch/1.0"})
     with urllib.request.urlopen(req, timeout=600) as r, open(dest.with_suffix(dest.suffix + ".part"), "wb") as f:
         while chunk := r.read(1 << 20):
             f.write(chunk)
@@ -39,7 +39,7 @@ def main() -> int:
     for rel in FILES:
         _get(RAW + rel, ROOT / "data" / rel)
     for d in TARGET_DIRS:
-        req = urllib.request.Request(API + d, headers={"User-Agent": "lastfast-asset-fetch"})
+        req = urllib.request.Request(API + d, headers={"User-Agent": "asset-fetch/1.0"})
         with urllib.request.urlopen(req, timeout=60) as r:
             entries = json.load(r)
         for e in entries:

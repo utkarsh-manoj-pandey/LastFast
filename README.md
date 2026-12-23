@@ -4,7 +4,7 @@
 
 # LAST FAST — *Aakhri Local*
 
-> 🚧 **Status: pre-production (design phase).** No playable build yet. Star/watch the repo to follow along.
+> 🚧 **Status: in development.** You can play it from source today (see [Play it now](#play-it-now)). There is no packaged download yet. Star/watch the repo to follow along.
 
 > *"Ghar pahunch ke message karna."*
 > *"Text me when you reach home."*
@@ -13,6 +13,34 @@
 You pick **any route, from any station**, across the Mumbai Suburban Rail network. Then you try to get home.
 
 The train has **13 coaches**. Mumbai locals have 9, 12 or 15.
+
+<table>
+  <tr>
+    <td><img src="docs/images/screens/platform.jpg" alt="A whole suburban train standing at a dim platform at night, seen from the far end, with a red weighing machine and a tea stall"></td>
+    <td><img src="docs/images/screens/coach.jpg" alt="Inside a second-class coach: wooden benches, hanging grips, tubelights and a few tired commuters"></td>
+  </tr>
+  <tr>
+    <td><img src="docs/images/screens/tea-stall.jpg" alt="The tea stall on the platform, a woman waiting on a bench, stairs to the foot over-bridge behind"></td>
+    <td><img src="docs/images/screens/coach-13.jpg" alt="Coach 13 under red lights: a ticket checker without a face walks down the aisle"></td>
+  </tr>
+</table>
+
+*Screenshots from the game itself, at 1920×1080.*
+
+### Play it now
+1. Install [Godot 4](https://godotengine.org) and clone this repository.
+2. Open the folder in Godot, wait for the first import to finish, and press **F5**.
+3. Choose **PLAY** for the first ride (CSMT → Kurla on the Harbour Line, about 13 minutes). A short guide teaches everything during that ride, and **H** opens *How to play* at any time.
+
+This README is also the design document, so it describes more than exists today:
+
+| Playable now | Still design |
+|---|---|
+| The intro film, the first-ride guide, route choice across the whole network map | Walking the foot over-bridge at interchanges ([§5.7](#57-interchanges--the-fob-sections)) |
+| Walk-through coaches, each with its own passengers; the checker, the constable, the door hanger, the sleeper, the trackwalker | The Crowd, the Asker, the stationmaster, the previous-selves system |
+| 15 rules, 20 anomalies, Coach 13, lost things to find | The full pool of about 60 rules |
+| Endings 1 to 5 | The secret endings and the True Ending |
+| English, Hindi and Marathi text, trilingual announcements with a stand-in voice | Recorded voice actors, AC local, Metro and Monorail interiors |
 
 ---
 
@@ -26,7 +54,7 @@ The train has **13 coaches**. Mumbai locals have 9, 12 or 15.
 6. [Entities — Who Rides the Last Local](#6-entities--who-rides-the-last-local)
 7. [Line Biomes — Every Line Feels Different](#7-line-biomes--every-line-feels-different)
 8. [The End Game & All Endings](#8-the-end-game--all-endings)
-9. [Graphics — Beautiful on a Potato](#9-graphics--beautiful-on-a-potato)
+9. [Graphics — Real, and Still Light](#9-graphics--real-and-still-light)
 10. [Audio — The Real Star](#10-audio--the-real-star)
 11. [Performance Budget](#11-performance-budget)
 12. [Technical Architecture](#12-technical-architecture)
@@ -53,8 +81,8 @@ The train has **13 coaches**. Mumbai locals have 9, 12 or 15.
 |---|---|
 | **Familiar first, then wrong** | Everything starts *exactly* like a real night ride: the tubelights, the fans, the open doors, the announcement in three languages. Horror comes from small things going wrong, not from jump-scares every 10 seconds. |
 | **Sound is half the game** | Players should be able to play with their eyes closed for stretches. The rhythm of the rail joints, the announcements and the silence carry information. |
-| **Runs on any laptop** | A 2016 laptop with integrated graphics and 4 GB RAM must run it smoothly. Low-poly, fog, strong art direction — never brute-force graphics. |
-| **The network is the level select** | Your chosen route *is* your difficulty, your story and your map. Dadar → Bandra is a 15-minute nightmare. Churchgate → Dahanu Road is a 2-hour descent. |
+| **Runs on any laptop** | A laptop with integrated graphics must run it smoothly. The realism comes from photographed materials and light baked in advance, never from brute-force graphics. |
+| **The network is the level select** | Your chosen route *is* your difficulty, your story and your map. CSMT → Kurla is a 13-minute nightmare. Vasai Road → Roha is three quarters of an hour in the dark. |
 | **Every run teaches you something** | Lore, rules and endings unlock across runs. Death is not "Game Over"; it is "You missed your stop." |
 
 ### Genre
@@ -62,7 +90,7 @@ First-person psychological horror · rule-based anomaly horror · light stealth 
 
 ### Target
 - **Platform:** Windows / Linux / macOS (later: Steam Deck verified).
-- **Session length:** 15 – 120 minutes per run depending on route.
+- **Session length:** about 10 – 50 minutes per run depending on route. The map shows the time before you choose.
 - **Players:** 1 (local single player).
 - **Engine:** Godot 4.x (MIT licensed, fully open source, very light).
 
@@ -70,15 +98,15 @@ First-person psychological horror · rule-based anomaly horror · light stealth 
 
 ## 2. The Intro Story
 
-The intro is a **rendered film (~1 minute, made in Blender from the game's own models)** that tells scenes 1–5 below — the office, the road, the dog, the ticket, the platform, the rain stopping and the train on platform zero — with Aai's messages, your ticket and the subtitles overlaid live by the game (so they show *your* stations and your language). It ends on the player's choice in scene 5. The run then teaches movement, the phone, the ticket, and the core idea: *stay awake.*
+The intro is a **rendered film of about a minute, made in Blender with the game's own station, train and people**. Ten shots tell scenes 1–5 below: the desk, the street, the ticket, the empty track, the chaiwala, the rain stopping, the indicator, the train on platform zero, the abandoned stove, the open door. Aai's messages, your ticket and the subtitles are laid over it live by the game, so they show *your* stations and your language. It ends on the player's choice in scene 5.
+
+![Stills from the intro film](docs/images/screens/film.jpg)
+
+After that the **first ride is the lesson**. Eight short steps, each done with your own hands (look, walk, rules, phone, ticket, staying awake, the connecting door), and then the game leaves you alone. A line at the top left always says where you are going, how many stops are left and roughly how many minutes.
 
 ### Scene 0 — Title screen
-- A **station indicator board** (the orange/red LED kind) glows in the dark.
-  It scrolls:
-  `00:00  S  ???  13`
-  (Time · Slow/Fast · Destination · Coaches)
-- Behind it: rain, a distant horn, the hum of a single tubelight.
-- Menu options are written *on the indicator board*: `NEW JOURNEY`, `CONTINUE`, `SEASON PASS` (meta-progression), `SETTINGS`, `GET OFF` (quit).
+- A night coach, seen from the inside while the train runs. The title stands on the left with the menu under it: `PLAY`, `CHOOSE ROUTE`, `HOW TO PLAY`, `SEASON PASS` (meta-progression), `SETTINGS`, `WATCH THE INTRO`, `GET OFF` (quit).
+- The line under the title is Aai's last message: *"Message me when you get home."*
 
 ### Scene 1 — "Overtime" (Office, 00:21)
 *Text on black, typed like a WhatsApp message:*
@@ -126,8 +154,8 @@ You can:
 2. **Walk away** → You walk out of the station… into the same platform. (Repeat up to 3 times; the third time, the dog is waiting on the platform, and the train doors are directly in front of you. You board.)
 
 ### Scene 6 — Inside the coach
-- Everything looks normal. A few tired passengers. Someone asleep with their head on the window. A hawker selling hairclips at 1 AM.
-- On the coach wall, scratched into the paint next to the "No Smoking" sign, there is a list: **"RULES OF THE LAST FAST"** (see [§5.6](#56-the-rules-sheet)).
+- Everything looks normal. A few tired passengers. Someone asleep with their head on the window. A railway constable walking his night round.
+- On the partition in the middle of the coach, next to the "No Smoking" sign, hangs a yellowed sheet: **"RULES OF THE LAST FAST"** (see [§5.6](#56-the-rules-sheet)).
 - Your phone buzzes with a message from **Aai** — sent *after* the "Seen" time, but showing as sent **years ago**:
   > *"Neend aa rahi hai toh khade raho. So mat jaana."*
   > *("If you're sleepy, stay standing. Don't fall asleep.")*
@@ -194,13 +222,15 @@ The game never confirms if you are dead, in a coma, or simply dreaming. That amb
 
 ### 4.2 Difficulty from distance and stops
 
-| Night Rating | Example route | Stops | Approx. real-time run |
+| Night Rating | Example route | Stops | Real time |
 |---|---|---|---|
-| Jaagta | Dadar → Bandra (WR) | 3 | 12–15 min |
-| Thaka Hua | CSMT → Kurla (Harbour) | ~10 | 25–30 min |
-| Neend | Churchgate → Borivali | ~22 | 40–50 min |
-| Gehri Neend | CSMT → Kalyan + change | ~26 + interchange | 60–70 min |
-| Terahwa Dabba | Churchgate → Dahanu Road, or Vasai Rd → Roha via Diva/Panvel | 36+ | 90–120 min |
+| Jaagta | Churchgate → Andheri (fast) | 5 | 9 min |
+| Thaka Hua | CSMT → Kurla (Harbour) | 11 | 13 min |
+| Neend | Churchgate → Borivali | 22 | 27 min |
+| Gehri Neend | CSMT → Panvel | 25 | 37 min |
+| Terahwa Dabba | the longest slow routes with changes | 36+ | 50 min and more |
+
+These are the game's own estimates (`JourneyDirector.play_minutes`), the same number the map shows before you choose.
 
 Longer routes = more entity events, more rules, more lore, better rewards (Season Pass stamps).
 
@@ -290,7 +320,7 @@ You are exhausted. Neend fills over time and faster when you sit, when the coach
 Ways to reduce Neend:
 - **Stand** and hold a hand-strap (slow reduction, but you can't hide while standing).
 - **Stand at the open door** — fast reduction from the wind and rain, but very dangerous (the *Darwaza Wala* entity, things on the tracks, things on the platforms).
-- **Chai** from a platform vendor (big reduction — but is the vendor real?).
+- **Chai** from the platform stall (big reduction — but is the chaiwala real?).
 - **Splash water** from a bottle (limited).
 - **Phone**: scrolling keeps you awake but drains battery (and the phone screen light attracts some entities).
 
@@ -306,14 +336,14 @@ Starts low (5–15% depending on route). Used for:
 - **Torch.**
 - **Camera** — some anomalies only show on the camera viewfinder (or *don't* show on camera, which is worse).
 - **Messages** — story beats, sometimes useful warnings.
-Recharge: a hawker sells a dodgy power bank; some stations have a working charging point on a pillar.
+Recharge: a power bank someone left behind; some stations have a working charging point on a pillar.
 
 ### 5.3 Ticket & Ticket Checker
 - You always carry a **ticket** (paper) and sometimes a **season pass** (unlockable).
-- The ticket shows origin, destination, class, date.
+- The ticket shows origin, destination, class, date. The date is tomorrow's: after midnight that makes it a good ticket.
 - Anomalies can **corrupt your ticket**: the destination changes, the class changes to "First", the date becomes a decade ago.
 - The **TC** (see [§6](#6-entities--who-rides-the-last-local)) checks tickets. Valid ticket = he walks past. Invalid = he follows you, coach by coach.
-- Fixing your ticket: buy a new one at a station ATVM during a halt (needs time — risk missing the train), or swap with a ticket found on a lost-item seat.
+- Fixing your ticket: do what the matching rule says and the true date comes back. Later: buy a new one at a station ATVM during a halt, or swap it with a ticket found on a seat.
 
 ### 5.4 Anomaly system (the "spot the difference" layer)
 Every ride segment, the **Anomaly Director** decides if one or more anomalies occur (probability scales with Night Rating, Neend and Dhadkan).
@@ -330,20 +360,20 @@ Examples (all built from cheap swaps of existing assets/materials — performanc
 - All passengers are reflected in the window glass — except one.
 - A handbag on a seat in the ladies' coach adjacent window… moving coach to coach with you.
 
-**What the player does about anomalies:** follows the matching **Rule** (e.g. "If the fans spin backward, move one coach toward the motorman at the next halt"). Correct response → the anomaly clears, small reward (lore, Dhadkan drop). Wrong response or ignoring → escalation (entity spawn, Neend spike, ticket corruption, or a "wrong station").
+**What the player does about anomalies:** a card names what changed and quotes the rule that covers it (this help can be switched off). The player follows the matching **Rule** (e.g. "If the fans spin backward, move one coach toward the motorman at the next halt"). Correct response → the anomaly clears, small reward (lore, Dhadkan drop). Wrong response or ignoring → escalation (entity spawn, Neend spike, ticket corruption, or a "wrong station").
 
 ### 5.5 Station halts
 - Halts are ~20–30 seconds; the **indicator** on the platform and the **sound** of the brake release tell you when it's leaving.
 - Mumbai locals mostly don't close their doors → you can step off and on freely. The platform glides in and stops right alongside your doorway; a banner names the station and the platform side, and a countdown shows when the train leaves (the guard's whistle is your last warning). Stay on the platform of a station that isn't yours and the train leaves without you.
-- **Connecting doors.** Real Mumbai locals have no doors between coaches. The Last Fast does — its first lie. Walk to either end of the coach and slide the door open to move up or down the 12-coach rake (the motorman's cab is always locked, and so is the door behind the last coach). **AC Local variants** (random, or chosen) have automatic doors: claustrophobic, and once closed, you're trapped with whatever is inside.
+- **Connecting doors.** Real Mumbai locals have no doors between coaches. The Last Fast does — its first lie. Walk up to either end of the coach and the door slides open, so you can move up or down the 12-coach rake (the motorman's cab is always locked, and so is the door behind the last coach). **AC Local variants** (random, or chosen) have automatic doors: claustrophobic, and once closed, you're trapped with whatever is inside.
 - On the platform you can:
   - Move to a different coach (escaping an entity, following a rule).
-  - Buy from vendors (chai, vada pav, water, power bank, ticket at ATVM).
+  - Buy chai at the stall (later: water, vada pav, a ticket at the ATVM).
   - Read the station's yellow name board — **always check it**; the board can be wrong in subtle ways (misspelling, wrong language order, a station that doesn't exist: *"Shunya Road"*).
 - **Getting off at a wrong / non-existent station** leads to a "Ghost Platform" sequence — a short exploration level where you must find your way back to a train before dawn.
 
 ### 5.6 The Rules Sheet
-Scratched into the coach wall at the start of every run. A run has 5–8 rules drawn from a pool of ~60, plus **1 false rule** (later runs: 2). Learning which rules are false is part of mastery.
+Printed on the sheet in every coach, and kept in your notes (**J**). A run has 5–8 rules drawn from a pool (15 today, ~60 planned), plus **1 false rule** (later runs: 2). Learning which rules are false is part of mastery.
 
 Example pool entries:
 1. *"Never sit in the window seat after the train crosses water."*
@@ -407,7 +437,7 @@ All entities are rooted in **railway archetypes**, never in religion, caste, eth
 | **The TC** (*Ticket Checker*) | Black coat, punching machine | Walks coach to coach. Checks tickets. If invalid, follows you, silently, getting closer each halt. Sometimes has no face. | Valid ticket; switch coaches on the platform; Rule #3. |
 | **Darwaza Wala** (*The Door Hanger*) | The guy always hanging at the door | Always at the door, back to you. If you stand at the door too long, he turns around. If he says "Aage chalo" ("move inside"), you must. | Don't linger at the door; obey him. |
 | **The Sleeper** | Passenger asleep on your shoulder | Sits next to you, head drops on your shoulder. If you wake them, they look at you with your own face. | Don't move; wait for your station; or stand up *during* a halt when the train jerks. |
-| **Pheriwala** (*The Hawker*) | Hawker selling clips, pens, chikki | Neutral. Sells real, useful items — at a price (battery, memories/lore, a station). Never refuse him twice. | Trade or politely decline once. |
+| **The Constable** (*Railway Police*) | The night guard who walks the coaches | Neutral. Walks his round through the coach, stops when you are in his way and waits for you to step aside. While he is in the coach your fear settles. | Step aside; stay near him while you can. |
 | **The Crowd** (*Gardi*) | Peak-hour rush | At certain stations a crowd of silhouettes floods in, packing the coach. You're pushed toward the door (or toward Coach 13). | Hold a strap; get to a seat before the halt; use the platform to switch. |
 | **Kaunsa Station?** (*The Asker*) | Elderly passenger | Asks "Kaunsa station aaya?" ("Which station is this?"). | Answer correctly (check board/app). Never "I don't know". |
 | **The Trackwalker** | Gangman with a lantern | Seen beside the tracks between stations, lantern swinging. Each time you see him, he's closer to the train. If he reaches the door… | Look away (Rule-dependent); pull the emergency chain (risky). |
@@ -449,7 +479,8 @@ The train interior is a single reusable kit; **the outside, the stations, the so
 
 #### Ending 1 — "Ghar" (Home) — *Good*
 Reach your chosen destination with a **valid ticket** and **Neend < 100%**, get off on the correct platform, follow the dog out of the station.
-- Final scene: walking up your building's stairs at dawn. You type: *"Pahunch gaya/gayi, Aai."* — the message shows ✓✓ (blue).
+- On the platform the dog gets up and walks ahead of you to the stairs. Follow it and you are out.
+- Final scene: your building's stairs at dawn. You type: *"Pohochlo, Aai."* — the message shows ✓✓ (blue).
 - Unlocks a Season Pass stamp for that line.
 
 #### Ending 2 — "Carshed" — *Bad*
@@ -491,43 +522,37 @@ At Neral, with the old *season pass* lost item, board the toy train waiting on t
 
 ---
 
-## 9. Graphics — Beautiful on a Potato
+## 9. Graphics — Real, and Still Light
 
-The goal: **"looks like a moody indie film, runs like a 2008 game."** We achieve atmosphere with *art direction*, not raw GPU power.
+The goal: **a Mumbai local you recognise at first glance, on a laptop without a graphics card.** The realism is worked out in Blender beforehand, so the game only has to show it.
 
-### 9.1 Art direction: "Monsoon PSX+"
-- **Low-poly models** (PS2-era counts) with **hand-painted / photo-sourced, low-res textures** (128–512 px), slightly **dithered**.
-- **Rendered at a low internal resolution** (default 540p–720p, upscaled with nearest/sharp bilinear) — looks intentional, saves huge GPU time.
-- **Colour palette** grounded in real Mumbai nights:
-  - Tubelight cyan-white inside coaches.
-  - Sodium-vapour orange on platforms.
-  - Indicator-board red/amber.
-  - Deep monsoon blue-black outside.
-  - The Coach 13 deep red.
-- **Fog everywhere** (monsoon haze) — hides draw distance *and* creates dread. Fog colour changes per biome.
-- **Rain**: a single GPU-particle layer near the camera + a screen-space "water on the lens" overlay when at the door. Cheap and effective.
-- **The open door** is our hero shot: the black world rushing past, rain blowing in, lights streaking.
+### 9.1 Art direction: the real thing, at 1 AM
+- **Real proportions and real layouts.** Coach, seats, racks, grips, doors, platform height, roof and signs follow the trains and stations people ride every day. Liveries, emblems and advertisements are our own.
+- **Photographed surfaces.** Painted steel, chequer plate, seat plywood, platform granite, wet plaster: CC0 photo scans, worn and dirtied per coach and per station.
+- **A whole train.** Twelve coaches with a cab at each end. You see all of it from the platform, you can board at any door, and through a connecting door you see the next coach with the people who are really in it.
+- **Real people.** Twenty-one commuters with their own faces, clothes and habits. No coach has the same people as its neighbour, everyone sits with room for their legs, and every hand holds something that is there.
+- **Colours of the night:** tubelight green-white in the coach, sodium orange on the road, LED amber on the indicators, blue-black monsoon sky, and the deep red of Coach 13.
+- **Rain and haze** hide the distance and carry the light. The open door is the hero shot: the city going past, wet and close.
 
-### 9.2 Tricks that keep it cheap
-| Trick | Why it's cheap |
+### 9.2 Why it stays light
+| How | Why it is cheap |
 |---|---|
-| **Static train, scrolling world** | The coach never moves; the outside scenery is made of **modular segments** (walls, poles, trees, buildings, bridges) on a conveyor that's recycled (object pooling). Only ~10–20 segments exist at once. No streaming of a huge world. |
-| **Modular station kit** | Every station = platform pieces + roof pieces + FOB + benches + stalls + **name boards generated from data**. ~150 stations from one ~40-piece kit, assembled from a per-station seed. Only "hero" stations are hand-built. |
-| **Baked lighting** | Coach and station lighting baked into lightmaps / vertex colours. Only **1–2 real-time lights** at once (player torch + one flickering tubelight). |
-| **No real-time shadows by default** | Fake blob shadows under characters; optional cheap shadows on "High". |
-| **Billboard/impostor crowds** | Distant passengers and crowds are animated 2D impostors (sprite sheets). Only nearby entities are full 3D. |
-| **Shared materials + texture atlases** | A handful of materials across the whole game = fewer draw calls. |
-| **Anomalies = swaps** | Anomalies swap materials, toggle meshes, change a shader parameter — no extra heavy assets. |
-| **Post-processing in one pass** | Film grain + vignette + slight chromatic aberration + colour LUT + dithering, all in **one** cheap fullscreen shader. |
-| **Station name boards in-engine** | Yellow boards rendered with `Label3D`/text meshes from the station data in **Marathi (Devanagari), Hindi and English** using an open font (Noto Sans Devanagari, OFL). No unique texture per station. |
+| **Light baked in Blender** | Tubes, bounces and shadows of coach and platform are computed once with Cycles and stored in one lightmap each. The game adds only the torch, flicker and passing lamps. |
+| **Static train, moving world** | The coach never moves. Outside, nine 24 m pieces of land run past and are reused. Fifteen kinds of land cover the network. |
+| **One station, 168 faces** | One detailed platform changes its name boards (Marathi, Hindi, English), indicators, clock, paint and waiting people at every stop. |
+| **One table of surfaces** | Every model takes its materials from `data/materials.json`, so textures are shared and never loaded twice. |
+| **Anomalies are swaps** | They change a material, a sound or a person that is already there. |
+| **Post-processing in one pass** | Grain, vignette, colour grading and water on the lens in a single shader. |
+
+Measured on the integrated graphics of a Ryzen 5 5600H laptop (1920×1080 window): about **185–254 fps on Low** and **115–171 fps on High**, 166–343 draw calls, 287–342 MB of video memory, 3 seconds to load a run.
 
 ### 9.3 Graphics presets
-| Preset | Internal res | Shadows | Fog/volumetrics | Target hardware |
+| Preset | Internal res | Shadows | Fog | Target hardware |
 |---|---|---|---|---|
 | **Potato** | 480p | Off (blob) | Simple fog | Intel HD 4000/520, 4 GB RAM |
 | **Low** (default on iGPU) | 540p | Off (blob) | Simple fog | Intel UHD 620, Vega 8 |
-| **Medium** | 720p | 1 cheap light | Height fog | GTX 750 Ti / MX250 |
-| **High** | Native | Few lights | Godot volumetric fog (Forward+ only) | GTX 1050+ |
+| **Medium** | 720p | Torch only | Height fog | GTX 750 Ti / MX250 |
+| **High** | Native | Torch and one key light | Height fog | Recent iGPU or GTX 1050+ |
 
 ---
 
@@ -541,9 +566,11 @@ Audio is where LAST FAST must be **best in class**. Good audio is cheap on hardw
 3. **Exterior** — per-biome ambience (sea, creek, city, forest, industrial), filtered through the coach walls (low-pass) and fully open at the doors.
 4. **Platform** — reverb per station type (covered terminus, open platform, FOB tunnel).
 5. **Announcements** — see below.
-6. **Entities** — each has a recognisable *sound signature* (the TC's ticket punch, the Trackwalker's lantern creak, the hawker's chant).
+6. **Entities** — each has a recognisable *sound signature* (the TC's ticket punch, the Trackwalker's lantern creak, the constable's boots).
 7. **Body** — heartbeat (Dhadkan), breathing, muffled "underwater" filter at high Neend.
-8. **Music** — *very little.* Sparse drones, a tanpura-like sustained tone for dread, a single harmonium phrase for the Home ending. Silence is a tool.
+8. **Music** — *very little.* A short original theme for piano, cello and flute over a tanpura-like figure and a low double beat, like a train that never quite leaves. Coach 13 has its own dark drone. Silence is a tool.
+
+**Everything you hear is a recording.** Effects and ambiences are cut from public-domain field recordings, placed in the room they are heard in. The score is written note by note and played on sampled real instruments. Sources are in `CREDITS.md`.
 
 ### 10.2 Announcement system
 The trilingual announcement is the single most iconic Mumbai-local sound, and our main storytelling channel.
@@ -551,7 +578,8 @@ The trilingual announcement is the single most iconic Mumbai-local sound, and ou
   *"Pudhil station: [Marathi name]. Agla station: [Hindi name]. Next station: [English name]. Darwaza [baayi/daayi] taraf khulega."*
 - Built from **modular voice clips**: one recording per phrase + one recording per station name per language → assembled at runtime. (~150 stations × 3 languages ≈ 450 short clips — small Ogg files.)
 - **Corruption effects at runtime** (no extra recordings): pitch shift, time-stretch, reversed syllables, wrong station name inserted, voice swapped with another speaker, **"Darwaza dono taraf khulega"** ("doors open on both sides") or **"Darwaza nahi khulega"** ("the doors will not open").
-- **All voices must be original recordings by volunteer/hired voice actors.** Do **not** use real railway announcement recordings (see [§19](#19-content-sensitivity--legal-notes)).
+- **Today all 168 stations are announced by a synthetic stand-in voice**, disclosed in `CREDITS.md`. Speakers of Marathi, Hindi and English are wanted: their clips replace the files one by one.
+- **The final voices must be original recordings by volunteer/hired voice actors.** Do **not** use real railway announcement recordings (see [§19](#19-content-sensitivity--legal-notes)).
 
 ### 10.3 Spatial audio
 - Godot's 3D audio with attenuation + per-area reverb buses (coach, platform, FOB, tunnel, Coach 13).
@@ -577,12 +605,12 @@ The authenticity will come from **real recordings made by the community**: rail 
 | Resource | Target (Low preset) | Hard limit |
 |---|---|---|
 | **System RAM** | ≤ 1.0 GB | 1.5 GB |
-| **VRAM** | ≤ 256 MB | 512 MB |
+| **VRAM** | ≤ 300 MB | 512 MB |
 | **Frame rate** | 60 fps @ 540p on Intel UHD 620 | 30 fps on Intel HD 4000 |
 | **Draw calls (per frame)** | ≤ 300 | 600 |
-| **Visible triangles** | ≤ 150k | 300k |
+| **Visible triangles** | ≤ 250k riding, ≤ 330k on a platform | 300k riding, 370k on a platform |
 | **Real-time lights** | 2 | 4 |
-| **Texture size** | 256–512 px (1024 px for hero assets only) | 2048 px (never in normal play) |
+| **Texture size** | 512–1024 px | 2048 px (shared atlases and lightmaps only) |
 | **Install size** | ≤ 800 MB | 1.5 GB |
 | **Load time (HDD)** | ≤ 10 s per run | 20 s |
 
@@ -613,11 +641,14 @@ The authenticity will come from **real recordings made by the community**: rail 
 | `NetworkGraph` | Loads `stations.json` + `lines.json`, builds the graph, pathfinding (Dijkstra with interchange penalty), Slow/Fast stopping patterns. |
 | `JourneyDirector` | Owns the run: current segment, next station, clock (00:34 → 04:00), Night Rating, endings. |
 | `TrainController` | Speed curve (accelerate → cruise → brake), drives the scrolling world & rail-rhythm audio, door states, emergency chain. |
-| `WorldScroller` | Object-pooled scenery segments per biome; spawns station kit at halts. |
-| `StationBuilder` | Assembles a station from the modular kit + station data + seed; generates trilingual name boards. |
+| `WorldScroller`, `SceneryBelt` | Moving, reused pieces of land per biome; brings the station alongside at halts. |
+| `StationSlot` | Turns the one platform model into the station you stop at: trilingual boards, indicators, clock, paint, people. |
+| `CoachBuilder`, `CoachCrowd` | One coach model that becomes coach 1 to 12, each with its own number, wear and people. |
+| `RestOfTrain` | The coaches ahead and behind, and the cabs at both ends. |
+| `RunGuide` | What keeps the player from being lost: the first-ride lesson, "something is wrong" cards, lost things, notes, the tea stall. |
 | `AnomalyDirector` | Chooses anomalies per segment from a data-driven pool, respecting difficulty, Neend & Dhadkan. |
 | `RulesSystem` | Picks the run's rules (incl. false ones), checks player behaviour against them. |
-| `EntityDirector` | Spawns/controls entities with simple state machines (idle → notice → follow → act). |
+| `CoachNpcs`, `RunEvents` | Constable, ticket checker, door hanger, sleeper: who comes when, and what they want. |
 | `PlayerState` | Neend, Dhadkan, battery, inventory, ticket. |
 | `AnnouncementSystem` | Assembles & corrupts trilingual announcements from clips. |
 | `AudioDirector` | Buses, reverb zones, biome ambience banks, adaptive mixing. |
@@ -634,14 +665,14 @@ Every tool below is free and runs on Linux, Windows and macOS, so any contributo
 |---|---|---|
 | Engine | **Godot 4.x** (pinned version in `project.godot`) | Compatibility renderer. Scenes (`.tscn`) and scripts (`.gd`) are plain text → easy to diff, review and edit with AI coding tools. |
 | Code editor | VS Code-based editor + **godot-tools** extension | GDScript language server, debugger. |
-| 3D modelling | **Blender** → export **glTF (`.glb`)** | Low-poly, baked vertex colours / lightmap UVs. Keep `.blend` sources in `source_assets/`. |
-| Characters | **MPFB2** (MakeHuman for Blender, CC0 output) + **Quaternius / Kenney** CC0 packs | Entities are mostly silhouettes and impostors — keeps animation needs small. Avoid assets whose license forbids redistribution in a public repo. |
-| Textures | **Krita** / GIMP, **Material Maker**, own photos, **ambientCG / Poly Haven** (CC0) | Downscale to 256–512 px. Own photos of tiles, grime, painted metal give the Mumbai look. |
+| 3D modelling | **Blender**, driven by the scripts in `tools/blender/` → **glTF (`.glb`)** | Every model can be rebuilt: `python3 tools/blender/build_all.py --list`. Light is baked with Cycles. `.blend` files are in `source_assets/blender/`. |
+| Characters | **MakeHuman** bodies and faces (CC0), our own clothes, poses and animation | Avoid assets whose licence forbids redistribution in a public repo. |
+| Textures | **ambientCG / Poly Haven** (CC0) photo scans, own renders, Krita / GIMP | 512–1024 px. Own photos of tiles, grime and painted metal are welcome. |
 | Audio editing | **Audacity** or **ocenaudio**; **Ardour** (open source DAW) | Cleanup, loops, Ogg export. |
-| Sound design / music | **Surge XT**, **Vital** (free) synths; **Freesound** (CC0/CC-BY only) | Drones, tanpura-like pads, horror textures. |
+| Sound design / music | **BigSoundBank** recordings, **VSCO 2 Community Edition** instruments (both free) | Cut and mixed by `tools/build_audio.py`; the score is played by `tools/build_score.py`. |
 | Field recording | A phone with a voice-memo app in lossless/WAV mode (optional: handheld recorder + windscreen) | Ambience only, from public spaces. |
 | Batch processing | **ffmpeg** scripts in `tools/` | Normalise, convert WAV → Ogg, trim announcement clips. |
-| Dialogue / messages | **Dialogic 2** (MIT) *or* our own JSON-driven system | For the phone messages and lore. |
+| Dialogue / messages | Our own JSON files in `data/` | Phone messages, lost things, notes, hints. |
 | Version control | **git** + **Git LFS** for binaries | Track `*.glb *.png *.ogg *.wav` with LFS; check your host's LFS quota. |
 | CI / builds | **GitHub Actions** + a Godot export Docker image | Automatic Windows / Linux / macOS builds on each tag. |
 | Distribution | **itch.io** (via `butler`) + **GitHub Releases**; Steam later | Free to publish; pay-what-you-want optional. |
@@ -707,51 +738,33 @@ Same idea: every rule, anomaly and entity is a data entry with tags (`line`, `mi
 
 ```
 last_fast/
-├── README.md
-├── LICENSE                 # Code license (GPL-3.0 or MIT — see §21)
-├── LICENSE-ASSETS          # CC BY-SA 4.0 for art/audio/writing
-├── CONTRIBUTING.md
-├── CREDITS.md              # Every contributor, every recording
+├── README.md               # This document
+├── CREDITS.md              # Every source and its licence
 ├── project.godot
-├── data/
-│   ├── lines.json
-│   ├── stations.json
-│   ├── rules.json
-│   ├── anomalies.json
-│   ├── entities.json
-│   └── lore/               # messages, passes, notes (localizable)
-├── scenes/
-│   ├── prologue/
-│   ├── train/              # coach kit, coach 13, AC local variant
-│   ├── stations/           # modular kit + hero stations
-│   ├── biomes/             # scrolling segments per biome
-│   ├── fob/                # interchange layouts
-│   ├── endings/
-│   └── ui/                 # menu (indicator board), phone, route map, season pass
+├── data/                   # Stations, lines, rules, anomalies, people, sounds, materials, balance
+│   └── lore/               # Messages, lost things, the prologue
+├── scenes/                 # boot, menu, route_map, prologue, run, endings
 ├── scripts/
-│   ├── core/               # NetworkGraph, JourneyDirector, SeasonPass
-│   ├── train/
-│   ├── directors/          # Anomaly, Rules, Entity, Audio
+│   ├── core/               # Data, network graph, settings, save file, materials
+│   ├── run/                # Journey, train, coach, crowd, station, scenery
+│   ├── directors/          # Anomalies, rules, announcements, sound
+│   ├── guide/              # First-ride lesson, hints, lost things, tea stall
 │   ├── player/
-│   └── ui/
+│   └── ui/                 # Menu, map, HUD, phone, ticket, endings
 ├── assets/
-│   ├── models/
-│   ├── textures/
-│   ├── shaders/            # post-process, dither, rain, fog
-│   ├── fonts/              # OFL fonts (Noto Sans / Devanagari)
-│   └── audio/
-│       ├── ambience/
-│       ├── sfx/
-│       ├── announcements/{mr,hi,en}/
-│       └── music/
-├── localization/           # en, hi, mr (CSV/PO)
-├── tools/                  # station-data validators, audio batch scripts
+│   ├── models/{train,env,scn,chr,props}/
+│   ├── textures/{surf,lightmaps,train,env,chr,props,lut}/
+│   ├── audio/{amb,sfx,mus,vo}/
+│   ├── video/              # The intro film
+│   ├── ui/                 # Pictures of the endings
+│   ├── shaders/
+│   └── fonts/              # Noto (OFL)
+├── localization/           # strings.csv: English, Hindi, Marathi
+├── source_assets/blender/  # Editable .blend files
+├── tests/unit/             # GUT tests
+├── tools/                  # Data checks, sound, score, film
+│   └── blender/            # Scripts that build every model, texture and film frame
 └── docs/
-    ├── images/             # README illustrations (SVG)
-    ├── design/             # this doc split into chapters over time
-    ├── art-guide.md
-    ├── audio-guide.md
-    └── performance.md
 ```
 
 ---
@@ -761,17 +774,19 @@ last_fast/
 Scope is the biggest risk: ~150 stations across 9 lines. **We build a small, excellent slice first, then let data + modular kits scale it.**
 
 ### Milestone 0 — Foundations
-- [ ] Godot project, Compatibility renderer, performance-test scene.
-- [ ] `NetworkGraph` with full station data (no visuals) + route picker UI (2D map).
-- [ ] Coach interior greybox; static-train + scrolling-world prototype.
+- [x] Godot project, Compatibility renderer, performance-test scene.
+- [x] `NetworkGraph` with full station data (no visuals) + route picker UI (2D map).
+- [x] Coach interior greybox; static-train + scrolling-world prototype.
 
 ### Milestone 1 — Vertical Slice: **Harbour Line, CSMT → Kurla** (≈10 stops)
-- [ ] Prologue (origin: CSMT).
-- [ ] Coach kit (final art), 1 biome (docks), station kit, 1 hero station (CSMT).
-- [ ] Neend + Dhadkan + Phone + Ticket.
-- [ ] 15 rules, 20 anomalies, 4 entities (TC, Sleeper, Hawker, Darwaza Wala).
-- [ ] Announcement system with 10 stations recorded in 3 languages.
-- [ ] Endings: Ghar, Carshed, Pass Holder (Coach 13).
+- [x] Prologue (origin: CSMT).
+- [x] Coach, station and land outside (final art, all biomes).
+- [ ] Hero station (CSMT).
+- [x] Neend + Dhadkan + Phone + Ticket.
+- [x] 15 rules, 20 anomalies, 4 entities (TC, Sleeper, Constable, Darwaza Wala).
+- [x] Announcement system, all 168 stations in 3 languages with a stand-in voice.
+- [ ] The same, recorded by real speakers.
+- [x] Endings: Ghar, Carshed, Pass Holder (Coach 13).
 - [ ] Hit the performance budget on an Intel UHD 620 laptop.
 - [ ] **Public demo release.**
 
@@ -799,28 +814,34 @@ Scope is the biggest risk: ~150 stations across 9 lines. **We build a small, exc
 
 | Action | Keyboard/Mouse | Gamepad |
 |---|---|---|
-| Move / Look | WASD / Mouse | L-stick / R-stick |
+| Move | WASD or the **arrow keys** | L-stick |
+| Look | Mouse or touchpad (or the arrow keys, if you switch that on in the settings) | R-stick |
 | Run | Shift | L3 |
 | Crouch | Ctrl / C | B / ○ |
-| Interact / Hold strap / Sit / Stand | E | A / ✕ |
-| Phone (toggle) | Tab | Y / △ |
-| Torch | F | D-pad Up |
-| Phone camera | Right Mouse (with phone) | LT |
-| Breathe (lower Dhadkan) | Hold Space | Hold RB |
-| Check ticket | T | D-pad Down |
-| Inventory | 1–4 / Mouse wheel | D-pad Left/Right |
+| Use / Hold a grip / Sit / Stand / Step off / Buy chai | E or Enter | A / ✕ |
+| Phone (next station, time left) | Tab | Y / △ |
+| Ticket | T | D-pad Up |
+| Torch | F | X / □ |
+| Notes and rules | J | Back / Select |
+| How to play | H | — |
+| Breathe (lower Dhadkan) | Hold Space | Hold LT |
+| Drink chai / water from your pocket | 1 / 2 | D-pad Left / Right |
 | Pause | Esc | Start |
+
+The doors between the coaches open by themselves when you walk up to them.
 
 ---
 
 ## 17. Accessibility & Settings
 
+- **Language**: English, Hindi or Marathi, at any time.
+- **Help you can turn off**: the first-ride guide, the "something is wrong" hints, the eye and heart icons.
 - **Subtitles** for all announcements and voices (with speaker + language tags), size & background options; **sound captions** for important cues (horn, heartbeat, footsteps behind).
 - **Visual cue mode**: important audio cues also shown as subtle icons (for Deaf/HoH players).
 - **Blink/flicker reduction** toggle (photosensitivity); reduces micro-sleep flashes and tubelight flicker.
 - **Motion**: head-bob off, FOV slider, camera sway off.
 - **Difficulty modifiers**: Neend speed, entity aggression, FOB timer length, "Commuter Mode" (no threats).
-- **Controls**: full remapping; hold-to-toggle options.
+- **Controls**: mouse speed, arrow keys to walk or to turn; full remapping later.
 - **Colour-blind safe** line colours on the route map (each line also has a pattern/icon, not colour alone).
 - **Graphics**: preset + individual sliders (internal resolution, fog, grain, chromatic aberration, rain on lens).
 

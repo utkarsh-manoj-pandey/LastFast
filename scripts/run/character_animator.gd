@@ -6,7 +6,8 @@ extends RefCounted
 ## Clips that loop. Everything else (turn_head) plays once and holds its last frame.
 const LOOPING: PackedStringArray = [
 	"idle", "sit", "sit_phone", "doze", "walk", "act",
-	"sit_call", "sit_read", "sit_look_window", "stand_strap", "stand_phone",
+	"sit_call", "sit_read", "sit_look_window", "sit_talk", "sit_watch",
+	"stand_strap", "stand_strap_look", "stand_strap_phone",
 ]
 const HEAD_BONE: StringName = &"head"
 

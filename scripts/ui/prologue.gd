@@ -1,5 +1,5 @@
 ## The prologue (README §2, scenes 1–5): the night you missed the last train. When the rendered
-## intro film exists (assets/video/intro_cinematic.ogv, tools/build_intro_video.py) it plays full
+## intro film exists (assets/video/intro_cinematic.ogv, tools/build_film_cut.py) it plays full
 ## screen and the story text (Aai's chat, the ticket with your stations, subtitles) is overlaid at
 ## the times in data/lore/prologue.json → video_cues, so it stays localisable and route-specific.
 ## Without the film, the same story is told on black from `beats`. Either way it ends in the
@@ -8,6 +8,13 @@ extends Control
 
 const DATA_PATH: String = "res://data/lore/prologue.json"
 const SFX: String = "res://assets/audio/sfx/"
+const FILM_RATIO: float = 1920.0 / 816.0
+const FILM_CHAT_AT: Vector2 = Vector2(44.0, -256.0)    # from the middle of the screen: over the dark monitor, clear of the phone
+const FILM_CHAT_W: float = 440.0
+const FILM_LINE_AT: Vector2 = Vector2(-590.0, -196.0)  # from the middle of the bottom edge: one wide row above the captions
+const FILM_LINE_W: float = 1180.0
+const LINE_OUTLINE_PX: int = 8
+const FILM_TICKET_AT: Vector2 = Vector2(-456.0, -150.0)  # from the middle of the right edge
 
 var _beats: Array = []
 var _cues: Array = []
@@ -91,22 +98,37 @@ func _start_video() -> void:
 		_run()
 		return
 	_video_mode = true
-	# Keep the picture clear: Aai's chat on the left, the ticket on the right.
-	_chat_box.set_anchors_preset(Control.PRESET_TOP_LEFT)
-	_chat_box.grow_vertical = Control.GROW_DIRECTION_END
-	_chat_box.position = Vector2(64.0, 104.0)
-	_chat_box.custom_minimum_size = Vector2(440.0, 0.0)
-	_ticket.set_anchors_preset(Control.PRESET_CENTER_RIGHT)
-	_ticket.position = Vector2(-520.0, -150.0)
+	# Keep the picture clear: Aai's chat beside the phone, the ticket on the right.
+	_chat_box.custom_minimum_size = Vector2(FILM_CHAT_W, 0.0)
+	_pin(_chat_box, Control.PRESET_CENTER, FILM_CHAT_AT)
+	_pin(_ticket, Control.PRESET_CENTER_RIGHT, FILM_TICKET_AT)
+	var line_box: Control = _line_speaker.get_parent() as Control
+	line_box.custom_minimum_size = Vector2(FILM_LINE_W, 0.0)
+	_pin(line_box, Control.PRESET_CENTER_BOTTOM, FILM_LINE_AT)
+	# The film is 2.35:1; the bars above and below are the screen's own black, never burned in.
+	var frame: AspectRatioContainer = AspectRatioContainer.new()
+	frame.ratio = FILM_RATIO
+	frame.set_anchors_preset(Control.PRESET_FULL_RECT)
+	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(frame)
+	move_child(frame, 1)  # above the ink background, below every overlay
 	_video = VideoStreamPlayer.new()
 	_video.stream = stream
 	_video.expand = true
-	_video.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_video.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(_video)
-	move_child(_video, 1)  # above the ink background, below every overlay
+	frame.add_child(_video)
 	_video.finished.connect(_end_video)
 	_video.play()
+
+
+## Puts the top left corner of `c` at `at`, measured from an anchor. (Setting `position` on a control that is
+## already on screen measures from the corner of the window instead.)
+func _pin(c: Control, anchor: Control.LayoutPreset, at: Vector2) -> void:
+	c.set_anchors_preset(anchor)
+	c.set_begin(at)
+	c.set_end(at)
+	c.grow_horizontal = Control.GROW_DIRECTION_END
+	c.grow_vertical = Control.GROW_DIRECTION_END
 
 
 ## Film over (or skipped): clear the overlays and offer the choice on the last, dark frame.
@@ -131,7 +153,7 @@ func _play_cue(b: Dictionary) -> void:
 	var hold: float = float(b.get("hold", 3.0))
 	match str(b.get("kind", "")):
 		"chat":
-			_add_chat(str(b.get("sender", "")), _fmt(str(b.get("text", ""))), str(b.get("sub", "")), str(b.get("time", "")))
+			_add_chat(str(b.get("sender", "")), _fmt(str(b.get("text", ""))), tr(str(b.get("sub", ""))), str(b.get("time", "")))
 		"seen", "clear", "ticket", "line":
 			_play_beat(b)
 		"caption":
@@ -180,10 +202,10 @@ func _play_beat(b: Dictionary) -> void:
 					_rain.stop()  # all at once, completely
 		"chat":
 			_play_sfx("phone_ping")
-			_add_chat(str(b.get("sender", "")), _fmt(str(b.get("text", ""))), str(b.get("sub", "")), str(b.get("time", "")))
+			_add_chat(str(b.get("sender", "")), _fmt(str(b.get("text", ""))), tr(str(b.get("sub", ""))), str(b.get("time", "")))
 			await _wait(2.6)
 		"seen":
-			var seen: Label = UiTheme.label(str(b.get("text", "")), 15, UiTheme.TEXT_FAINT, UiTheme.FONT_MEDIUM)
+			var seen: Label = UiTheme.label(tr(str(b.get("text", ""))), 15, UiTheme.TEXT_FAINT, UiTheme.FONT_MEDIUM)
 			seen.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 			_chat_box.add_child(seen)
 		"clear":
@@ -198,7 +220,7 @@ func _play_beat(b: Dictionary) -> void:
 		"board":
 			await _show_board(_fmt(str(b.get("text", ""))), hold, bool(b.get("flicker", false)))
 		"line":
-			await _show_line(str(b.get("speaker", "")), _fmt(str(b.get("text", ""))), str(b.get("sub", "")), hold)
+			await _show_line(tr(str(b.get("speaker", ""))), _fmt(str(b.get("text", ""))), tr(str(b.get("sub", ""))), hold)
 		"ticket":
 			if not _video_mode:
 				_play_sfx("ticket")  # the film has its own print sound
@@ -212,7 +234,7 @@ func _play_beat(b: Dictionary) -> void:
 		"choice":
 			_skipping = false
 			_choosing = true
-			_hint.text = "[E]  Board the train          [S]  Walk away"
+			_hint.text = "[E]  %s          [S / ↓]  %s" % [tr("FILM_BOARD"), tr("FILM_WALK_AWAY")]
 			await _fade_in(_hint, 0.8)
 
 
@@ -323,7 +345,7 @@ func _wait(s: float) -> void:
 
 
 func _fmt(text: String) -> String:
-	return text.format(_vars, "{_}")
+	return tr(text).format(_vars, "{_}")
 
 
 func _placeholders() -> Dictionary:
@@ -333,11 +355,10 @@ func _placeholders() -> Dictionary:
 	if route != null:
 		origin = str((Network.get_station(route.origin).get("name", {}) as Dictionary).get("en", route.origin)).to_upper()
 		dest = str((Network.get_station(route.destination).get("name", {}) as Dictionary).get("en", route.destination)).to_upper()
-	var tomorrow: Dictionary = Time.get_date_dict_from_unix_time(int(Time.get_unix_time_from_system()) + 86400)
 	return {
 		"ORIGIN": origin,
 		"DEST": dest,
-		"DATE": "%02d-%02d-%04d" % [tomorrow["day"], tomorrow["month"], tomorrow["year"]],
+		"DATE": str((GameData.balance.get("story", {}) as Dictionary).get("ticket_date", "")),
 	}
 
 
@@ -357,7 +378,7 @@ func _play_sfx(id: String) -> void:
 
 # --------------------------------------------------------------------------- build
 func _build_ui() -> void:
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var bg: ColorRect = ColorRect.new()
 	bg.color = UiTheme.INK
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -403,10 +424,12 @@ func _build_ui() -> void:
 	add_child(line_box)
 	_line_speaker = UiTheme.label("", 16, UiTheme.AMBER, UiTheme.FONT_BOLD)
 	_line_text = UiTheme.label("", 28, UiTheme.TEXT, UiTheme.FONT_MEDIUM)
-	_line_sub = UiTheme.label("", 18, UiTheme.TEXT_DIM)
+	_line_sub = UiTheme.label("", 18, UiTheme.TEXT)
 	for l: Label in [_line_speaker, _line_text, _line_sub]:
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		l.add_theme_color_override("font_outline_color", UiTheme.INK)  # readable over a bright picture
+		l.add_theme_constant_override("outline_size", LINE_OUTLINE_PX)
 		line_box.add_child(l)
 
 	_ticket = PanelContainer.new()
@@ -456,7 +479,7 @@ func _build_ui() -> void:
 	pv.add_child(_phone_title)
 	pv.add_child(_phone_text)
 
-	var skip: Label = UiTheme.label("Esc  skip", 14, UiTheme.TEXT_FAINT, UiTheme.FONT_MONO)
+	var skip: Label = UiTheme.label("Esc  %s" % tr("FILM_SKIP"), 14, UiTheme.TEXT_FAINT, UiTheme.FONT_MONO)
 	skip.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
 	skip.position = Vector2(-140, -48)
 	add_child(skip)

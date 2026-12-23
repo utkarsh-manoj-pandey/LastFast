@@ -9,7 +9,9 @@
       "condition": {
         "type": "reached_destination_valid",
         "value": true
-      }
+      },
+      "art": "res://assets/ui/endings/art_ending_ghar.webp",
+      "hint_key": "END_GHAR_HINT"
     },
     {
       "id": "ending_carshed",
@@ -19,7 +21,9 @@
       "condition": {
         "type": "past_destination_terminus",
         "value": true
-      }
+      },
+      "art": "res://assets/ui/endings/art_ending_carshed.webp",
+      "hint_key": "END_CARSHED_HINT"
     },
     {
       "id": "ending_pass_holder",
@@ -29,7 +33,9 @@
       "condition": {
         "type": "coach13_failed",
         "value": true
-      }
+      },
+      "art": "res://assets/ui/endings/art_ending_pass_holder.webp",
+      "hint_key": "END_PASS_HOLDER_HINT"
     },
     {
       "id": "ending_first_local",
@@ -39,7 +45,9 @@
       "condition": {
         "type": "clock_reached_dawn",
         "value": 240
-      }
+      },
+      "art": "res://assets/ui/endings/art_ending_first_local.webp",
+      "hint_key": "END_FIRST_LOCAL_HINT"
     },
     {
       "id": "ending_ghost_platform",
@@ -49,7 +57,9 @@
       "condition": {
         "type": "left_behind_on_platform",
         "value": true
-      }
+      },
+      "art": "res://assets/ui/endings/art_ending_ghost_platform.webp",
+      "hint_key": "END_GHOST_PLATFORM_HINT"
     }
   ]
 }
